@@ -1,4 +1,4 @@
-Bohrungen ohne Gegenstück im Nachbarteil: 0 offen, 62 gewollt
+Bohrungen ohne Gegenstück im Nachbarteil: 0 offen, 70 gewollt
 Bohrungen, die sich im selben Teil schneiden: 0
 gewollt P_links_Flachstange_40x15 -> P_links_winkel_fest (Ø8.0 bei 687.0, 710.0, 989.2): Senkung der Wagenschraube, wird vom Winkel überdeckt (erst Flachstange montieren)
 gewollt P_links_Flachstange_40x15 -> P_links_winkel_fest (Ø8.0 bei 687.0, 736.0, 989.2): Senkung der Wagenschraube, wird vom Winkel überdeckt (erst Flachstange montieren)
@@ -41,14 +41,22 @@ gewollt P_rechts_winkel_kasten -> Portalbruecke_80x40x4 (Ø7.5 bei 33.2, 768.0, 
 gewollt P_rechts_winkel_kasten -> Portalbruecke_80x40x4 (Ø7.5 bei 33.2, 788.0, 1005.0): Senkschraube M4 im Sattelboden, liegt unter der Brücke (vor der Brücke montieren)
 gewollt P_rechts_winkel_kasten -> Portalbruecke_80x40x4 (Ø3.4 bei 35.0, 751.5, 1055.0): M3 der X-Riemenklemme endet in der Mutter innen an der Sattelrückwand (Schraube nicht länger als Klemmplatte + Wand)
 gewollt P_rechts_winkel_kasten -> Portalbruecke_80x40x4 (Ø3.4 bei 35.0, 751.5, 1081.0): M3 der X-Riemenklemme endet in der Mutter innen an der Sattelrückwand (Schraube nicht länger als Klemmplatte + Wand)
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 663.5, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 671.5, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 710.7, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 718.7, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 663.5, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 671.5, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 710.7, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
-gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 718.7, 1092.8): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt R_UT_Fussleiste_1 -> R_UT_Laengsrohr_unten_L (Ø6.8 bei 10.0, 125.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_1 -> R_UT_Laengsrohr_unten_L (Ø6.8 bei 10.0, 205.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_2 -> R_UT_Laengsrohr_unten_R (Ø6.8 bei 710.0, 125.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_2 -> R_UT_Laengsrohr_unten_R (Ø6.8 bei 710.0, 205.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_3 -> R_UT_Laengsrohr_unten_L (Ø6.8 bei 10.0, 1311.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_3 -> R_UT_Laengsrohr_unten_L (Ø6.8 bei 10.0, 1391.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_4 -> R_UT_Laengsrohr_unten_R (Ø6.8 bei 710.0, 1311.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt R_UT_Fussleiste_4 -> R_UT_Laengsrohr_unten_R (Ø6.8 bei 710.0, 1391.0, 95.0): M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 663.5, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 671.5, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 710.7, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 336.4, 718.7, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 663.5, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 671.5, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 710.7, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
+gewollt X_x_motorbock -> X_Motor_X_NEMA23 (Ø5.5 bei 383.6, 718.7, 1092.7): Langloch zum Spannen: der Motor wird darin verschoben
 gewollt Y_hl_y_motorhalter -> Y_hl_Referenzschalter_Y (Ø12.2 bei 700.0, 48.0, 1048.0): Bohrung für den Schalter (Schalter steckt darin)
 gewollt Y_hr_y_motorhalter -> Y_hr_Referenzschalter_Y (Ø12.2 bei 20.0, 48.0, 1048.0): Bohrung für den Schalter (Schalter steckt darin)
 gewollt Z_z_halter -> Z_z_traeger (Ø9.5 bei 346.0, 889.2, 1089.0): Schraubenkopf in der Rückenplatte, vom Brennerträger überdeckt (Halter vor dem Träger montieren)

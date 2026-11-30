@@ -31,9 +31,9 @@ V = [
      "Spalt 2,5 zwischen Halter und Rolle mit Scheibe ausgleichen"),
     ("Rahmen", "Spritzschutz Y an den Längsträgern", [("Blindniet Ø4 × 8 Stahl", 12)], ""),
     ("Rahmen", "Geräteboden auf untere Längsrohre", [(ZS % "6 × 16", 6), (NM % 6, 6)], ""),
-    ("Rahmen", "Lenkrollen an den Eckplatten", [(SK % "8 × 16", 16)], "Länge an der Rollenplatte prüfen"),
+    ("Rahmen", "Lenkrollen an den Fußleisten", [(SK % "8 × 12", 16)], "Gewinde nur im Flacheisen 10: nicht länger als 12 (Längsrohr darüber)"),
     ("Rahmen", "Stellfüße", [(MU % 16, 8), ("DIN 439 M16", 4)],
-     "je Fuß 1 Schweißmutter auf der Eckplatte, 1 Mutter unten an der Stange, 1 Kontermutter"),
+     "je Fuß 1 Schweißmutter auf der Fußleiste, 1 Mutter unten an der Stange, 1 Kontermutter"),
 
     ("Portal", "Flachstange auf Y-Wagen", [(ZS % "4 × 12", 16)], ""),
     ("Portal", "Winkel auf Flachstange", [(ZS % "4 × 18", 8)], ""),

@@ -355,7 +355,7 @@ def main():
         for i, a in enumerate(teile):
             for c in teile[i + 1:]:
                 if a.Name.startswith("R_") and c.Name.startswith("R_") \
-                        and not any(k in a.Name + c.Name for k in ("Eckplatte", "Lenkrolle", "Stellfuss", "Schweissmutter")):
+                        and not any(k in a.Name + c.Name for k in ("Fussleiste", "Lenkrolle", "Stellfuss", "Schweissmutter")):
                     continue
                 paar = a.Name + c.Name
                 if "Riemen_HTD5M" in paar and ("Riemenscheibe" in paar or "Umlenkrolle" in paar):

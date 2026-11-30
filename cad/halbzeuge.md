@@ -12,6 +12,7 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | Stahl-Rechteckrohr 40 × 20 × 2 | 1.63 m | 1 × 3000 mm | 2.9 kg |
 | Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 5 × 3000 mm | 12.8 kg |
 | Flachstahl 50 × 3 | 14.71 m | 6 × 3000 mm | 17.3 kg |
+| Flachstahl 80 × 10 | 0.92 m | 1 × 1000 mm | 5.8 kg |
 | Gewindestange M16 | 0.80 m | 1 × 1000 mm | 1.0 kg |
 | Alu-Rechteckrohr 80 × 40 × 4 | 0.90 m | 1 × 1000 mm | 2.2 kg |
 | Alu-Rechteckrohr 40 × 20 × 2 | 0.75 m | 1 × 1000 mm | 0.5 kg |
@@ -23,12 +24,11 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | PVC-Kabelkanal 25 × 60 | 0.56 m | 1 × 2000 mm | – |
 | Stahlblech 3 | 0.53 m² | 1 × 1250 × 625 mm | 12.6 kg |
 | Stahlblech 1 | 0.00 m² | 1 × 100 × 100 mm | 0.0 kg |
-| Stahlplatte 10 | 0.12 m² | 1 × 400 × 400 mm | 9.6 kg |
 | Alu-Platte 12 | 0.04 m² | 1 × 500 × 150 mm | 1.4 kg |
 | Alu-Blech 0,5 | 2.03 m² | 1 × 2000 × 1250 mm | 2.7 kg |
 | Siebdruckplatte 9 | 0.74 m² | Zuschnitt auf Maß | 4.5 kg |
 
-Masse netto: Stahl 105 kg, Alu 10 kg.
+Masse netto: Stahl 101 kg, Alu 10 kg.
 
 ## Zuschnitt
 
@@ -124,6 +124,16 @@ Schnittplan (Schnitt 3 mm):
 - Stange 4: 524 + 524 + 524 + 524 + 524, Rest 365
 - Stange 5: 524 + 524 + 524 + 524 + 524, Rest 365
 - Stange 6: 524 + 524 + 524, Rest 1419
+
+### Flachstahl 80 × 10
+
+| Teil | Länge mm | Stk | Bemerkung |
+|---|---:|---:|---|
+| UT_Fussleiste | 230 | 4 |  |
+
+Schnittplan (Schnitt 3 mm):
+
+- Stange 1: 230 + 230 + 230 + 230, Rest 68
 
 ### Gewindestange M16
 
@@ -236,12 +246,6 @@ Schnittplan (Schnitt 3 mm):
 | Teil | Zuschnitt mm | Stk | Bemerkung |
 |---|---:|---:|---|
 | x_spritzschutz | 69 × 60 | 1 |  |
-
-### Stahlplatte 10
-
-| Teil | Zuschnitt mm | Stk | Bemerkung |
-|---|---:|---:|---|
-| UT_Eckplatte | 175 × 175 | 4 |  |
 
 ### Alu-Platte 12
 

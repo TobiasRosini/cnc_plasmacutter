@@ -32,8 +32,8 @@ Geprüft mit `python3 cad/live.py cad/pruefe_montage.py`. Die Prüfung meldet je
 | Stopfen links in der X-Ablage | 1× M4 × 18 mit Scheibe von unten durch die Ablage in eine Mutter, oben in den Stopfen eingelegt | **neu** |
 | Anschlussdose auf Rinnenhalter rechts | 2× M4 × 25 von innen durch Boden und Halter in Muttern (unten in den Halter eingepresst) | **neu** |
 | Deckel Anschlussdose | 2× M3 in seitlich eingeschobene Muttern in Ecksäulen | **neu** |
-| Stellfüße an Eckplatten | Gewindestange M16 in Schweißmutter M16 oben auf der Eckplatte (im Bein), Kontermutter flach unten | **neu** |
-| Lenkrollen an Eckplatten | 4× M8 von unten direkt in die Eckplatte 10 mm (Lochbild 80 × 60) | **neu** |
+| Stellfüße an Fußleisten | Gewindestange M16 in Schweißmutter M16 oben auf der Fußleiste (im Bein), Kontermutter flach unten | **neu** |
+| Lenkrollen an Fußleisten | 4× M8 × 12 von unten direkt in das Flacheisen 80 × 10 (nicht länger: außen liegt das Längsrohr darüber) (Lochbild 80 × 60) | **neu** |
 
 ## Portal und Wagen
 
