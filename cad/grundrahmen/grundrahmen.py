@@ -54,7 +54,8 @@ P = dict(
     platz_vorn=70.0,            # Schienenende bis Rahmenende mindestens (Umlenkung)
 
     # Höhe
-    hoehe_ok=850.0,             # Oberkante oberer Rahmen = Auflage der Schienen
+    hoehe_ok=950.0,             # Oberkante oberer Rahmen = Auflage der Schienen (30.11.2026: +100 für
+                                # den Schaltschrank 600 hoch unter der Haube)
     unten_uk=100.0,             # Unterkante unterer Rahmen = Unterkante Beine über z = 0
 
     # Eckplatten mit Lenkrolle und Stellfuß (Stand 17.11.2026). Die Beine enden an der
@@ -113,14 +114,14 @@ P = dict(
     qv_wand=4.0,
     or_ueberstand=40.0,
     # Querkanal (Unterbau): 2x M5 aus dem Kanal durch die Vorderwand in Nietmuttern im vorderen Bein rechts
-    kanal_bein=[(12.0, 627.5), (28.0, 627.5)],   # Rückseite (x, z)
+    kanal_bein=[(12.0, 727.5), (28.0, 727.5)],   # Rückseite (x, z), = unterbau kanal_bein (hoehe_ok - 222,5)
     nietmutter_m5_d=7.0,
     # Haube über dem Geräteraum (Unterbau): Seitenwände je 2x M5 in Nietmuttern in der
     # Innenseite der vorderen Beine (y ab Rahmenvorderkante, z) (= unterbau haube_bein)
     haube_bein=[(-20.0, 300.0), (-20.0, 560.0)],
     # Halter des Wannenablaufs: 2x M5 in Nietmuttern in der Innenseite des hinteren oberen
     # Querrohrs des Untertischs (x, z) (= unterbau ablauf_halter_m5)
-    ablauf_halter_m5=[(345.0, 790.0), (375.0, 790.0)],
+    ablauf_halter_m5=[(345.0, 890.0), (375.0, 890.0)],    # hoehe_ok - 60
     geraeteboden_y=[560.0, 1050.0, 1420.0],      # M6-Nietmuttern oben in den unteren Längsrohren (= unterbau boden_loch_y)
     # Spritzschutz Y-Schienen: Flachstahl 50 x 3 innen an den Längsträgern, steht über die
     # Rahmenoberkante (Bleche dann höchstens 634 breit); zwischen den Y-Motor- und Umlenkhaltern

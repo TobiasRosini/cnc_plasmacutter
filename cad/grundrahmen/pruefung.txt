@@ -1,13 +1,13 @@
-Außenmaß Rahmen: 720 x 1556 x 750 mm (X x Y x Z)
+Außenmaß Rahmen: 720 x 1556 x 850 mm (X x Y x Z)
 Lichtes Innenmaß zwischen den Rohren: 640 x 1436 mm (Wanne 600 x 1200)
 Schienenabstand Mitte-Mitte: 680 mm
-Masse Stahl (Rohre + Eckplatten): 56.6 kg
-Stirnöffnung zum Herausziehen der Wanne: 640 breit x 670 hoch
+Masse Stahl (Rohre + Eckplatten): 57.6 kg
+Stirnöffnung zum Herausziehen der Wanne: 640 breit x 770 hoch
 Überschneidungen gesamt: 0.000 mm³
 Wanne / Rahmen: 0.000 mm³
 
 Stellfüße und Rollen (z = 0: Bezugsebene, 100 unter der Rahmenunterkante)
-Betrieb: Boden bei z = -72, Rahmen-OK 922 mm über Boden, Räder 12 mm frei, Stange zwischen Fußmutter und Kontermutter 126 mm frei, Stange oben bei z = 143
+Betrieb: Boden bei z = -72, Rahmen-OK 1022 mm über Boden, Räder 12 mm frei, Stange zwischen Fußmutter und Kontermutter 126 mm frei, Stange oben bei z = 143
 Verfahren: Rad unten bei z = -60, Rahmenunterkante 160 über Boden, Füße 22 mm eingedreht (Teller 10 mm frei), Stange oben bei z = 165 (im Bein)
 Schwenkkreis Rolle R 109.0: 13.0 mm innerhalb der Außenkanten
 Radstand Verfahren: 476 (X) x 1272 (Y) mm, Füße 680 x 1476

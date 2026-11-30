@@ -19,11 +19,11 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 ## Aufbau
 
 - **Oben:** 2 Längsträger über die volle Länge (1320) tragen die HGR15-Schienen. M4-Gewinde direkt in die 3-mm-Oberwand, Teilung 60, 22 Löcher je Schiene. 2 Querträger stumpf dazwischen.
-- **Beine:** 4 Eckbeine stumpf unter die Längsträger, unten auf Rahmenunterkante gekürzt (Bein 710).
+- **Beine:** 4 Eckbeine stumpf unter die Längsträger, unten auf Rahmenunterkante gekürzt (Bein 810; Stand 30.11.2026 um 100 länger, damit der Schaltschrank 600 hoch unter die Haube passt).
 - **Eckplatten mit Rolle und Stellfuß** (Stand 17.11.2026): je Ecke ein Flachstahl 175 × 175 × 10, außen bündig unter Bein, Längs- und Querrohr geschweißt. Im Betrieb heben die Füße die Rollen vom Boden, zum Verfahren werden sie eingedreht.
   - **Lenkrolle Ø125 mit Bremse** (160 kg, Bauhöhe 150, Rad 36 breit, Platte 100 × 80, Lochbild 80 × 60, Langlöcher 9 × 14; Ausladung 45 angenommen): 4× M8 direkt in die Eckplatte. Lenkachse 122 mm von beiden Außenkanten, also diagonal vom Fuß weg: Der Schwenkkreis (R 109) bleibt 13 mm innerhalb der Außenkanten und 10 mm vom Fußteller entfernt. Radstand 476 × 1272.
   - **Stellfuß (Eigenbau):** Gewindestange M16 × 200 unter der Beinmitte (äußerste Ecke), Gewinde in einer **Schweißmutter M16** oben auf der Eckplatte, also im Bein (vor dem Bein anschweißen). Eingedreht taucht die Stange ins Bein. Unten eine aufgeschweißte Mutter M16 zum Drehen, darunter die Lagerung/der Teller (**offen**, Tobi entscheidet an der Drehmaschine; im Modell Platzhalter Ø50 × 15). Kontermutter M16 flach unter der Platte. Im Betrieb sind 126 mm Stange frei, daher M16.
-  - **Höhen:** z = 0 bleibt die Bezugsebene der Koordinaten (100 unter der Rahmenunterkante). Rad unten bei z −60. Betrieb: Boden bei z −72, Räder 12 mm frei, Rahmen-OK **922 mm über Boden**. Verfahren: Füße 22 mm eingedreht, Teller 10 mm frei, Rahmenunterkante 160 über Boden. Alle „über Boden“-Angaben der übrigen Baugruppen meinen z = 0 (+72 im Betrieb).
+  - **Höhen:** z = 0 bleibt die Bezugsebene der Koordinaten (100 unter der Rahmenunterkante). Rad unten bei z −60. Betrieb: Boden bei z −72, Räder 12 mm frei, Rahmen-OK **1022 mm über Boden**. Verfahren: Füße 22 mm eingedreht, Teller 10 mm frei, Rahmenunterkante 160 über Boden. Alle „über Boden“-Angaben der übrigen Baugruppen meinen z = 0 (+72 im Betrieb).
   - Tragkraft: Maschine im Betrieb grob 240 kg (mit Wasser), verfahren wird ohne Wasser (ca. 160 kg) → 4 × 160 kg reicht reichlich.
 - **Spritzschutz Y-Schienen:** Flachstahl 50 × 3 innen an beiden Längsträgern (y 80–1360, zwischen den Y-Haltern), 25 mm über die Rahmenoberkante, je 6 Blindnieten Ø4. Bleche dürfen damit höchstens 634 mm breit sein.
 - **Unten:** Längs- und Querrohre stumpf zwischen die Beine (Unterkante 100 über Boden), dazu 2 Mittelquerrohre als Auflage für den Wannenträger.
@@ -35,7 +35,7 @@ Die ganze Maschine darf **höchstens 800 mm breit** sein (Tür 820 mm). Stand Zu
 
 ## Annahmen (offen)
 
-- Oberkante Rahmen 850 mm (Schienenauflage). Arbeitshöhe Blech ergibt sich später aus Wannenträger und Opferleisten.
+- Oberkante Rahmen 950 mm über z = 0 (Schienenauflage; bis 29.11.2026 850). Arbeitshöhe Blech ergibt sich später aus Wannenträger und Opferleisten.
 - Schienen 1300 lang, mittig. Y-Hub mit Wagensatz 180 mm reicht für 1000 mm plus Endanschläge.
 - M4 in 3 mm Wand ergibt gut 4 tragende Gänge. Für die Schienen genügt das, die Rohroberseite sollte aber vor dem Bohren auf Ebenheit geprüft werden (ggf. unterlegen oder Schiene an einer Anschlagkante ausrichten).
 

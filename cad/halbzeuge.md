@@ -7,7 +7,7 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | Halbzeug | Bedarf netto | Bestellen | Masse netto |
 |---|---:|---|---:|
 | Stahl-Rechteckrohr 40 × 40 × 3 | 3.75 m | 2 × 3000 mm | 13.1 kg |
-| Stahl-Rechteckrohr 40 × 40 × 2 | 12.64 m | 5 × 3000 mm | 30.2 kg |
+| Stahl-Rechteckrohr 40 × 40 × 2 | 13.04 m | 5 × 3000 mm | 31.1 kg |
 | Stahl-Rechteckrohr 80 × 40 × 4 | 0.64 m | 1 × 1000 mm | 4.5 kg |
 | Stahl-Rechteckrohr 40 × 20 × 2 | 1.63 m | 1 × 3000 mm | 2.9 kg |
 | Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 5 × 3000 mm | 12.8 kg |
@@ -25,10 +25,10 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | Stahlblech 1 | 0.00 m² | 1 × 100 × 100 mm | 0.0 kg |
 | Stahlplatte 10 | 0.12 m² | 1 × 400 × 400 mm | 9.6 kg |
 | Alu-Platte 12 | 0.04 m² | 1 × 500 × 150 mm | 1.4 kg |
-| Alu-Blech 0,5 | 1.82 m² | 1 × 2000 × 1250 mm | 2.5 kg |
+| Alu-Blech 0,5 | 2.03 m² | 1 × 2000 × 1250 mm | 2.7 kg |
 | Siebdruckplatte 9 | 0.74 m² | Zuschnitt auf Maß | 4.5 kg |
 
-Masse netto: Stahl 104 kg, Alu 10 kg.
+Masse netto: Stahl 105 kg, Alu 10 kg.
 
 ## Zuschnitt
 
@@ -52,9 +52,9 @@ Schnittplan (Schnitt 3 mm):
 | UT_Laengsrohr_oben_L | 1436 | 1 |  |
 | UT_Laengsrohr_unten | 1436 | 2 |  |
 | UT_Laengsrohr_oben_R | 1436 | 1 |  |
-| UT_Bein | 710 | 2 |  |
-| UT_Bein_3 | 710 | 1 |  |
-| UT_Bein_4 | 710 | 1 |  |
+| UT_Bein | 810 | 2 |  |
+| UT_Bein_3 | 810 | 1 |  |
+| UT_Bein_4 | 810 | 1 |  |
 | UT_Querrohr_oben_H | 640 | 1 |  |
 | UT_Querrohr_unten | 640 | 4 |  |
 | UT_Querrohr_oben_V | 640 | 1 |  |
@@ -64,9 +64,9 @@ Schnittplan (Schnitt 3 mm):
 
 - Stange 1: 1436 + 1436, Rest 122
 - Stange 2: 1436 + 1436, Rest 122
-- Stange 3: 710 + 710 + 710 + 710, Rest 148
-- Stange 4: 640 + 640 + 640 + 640 + 220, Rest 205
-- Stange 5: 640 + 640, Rest 1714
+- Stange 3: 810 + 810 + 810 + 220, Rest 338
+- Stange 4: 810 + 640 + 640 + 640, Rest 258
+- Stange 5: 640 + 640 + 640, Rest 1071
 
 ### Stahl-Rechteckrohr 80 × 40 × 4
 
@@ -254,7 +254,7 @@ Schnittplan (Schnitt 3 mm):
 
 | Teil | Zuschnitt mm | Stk | Bemerkung |
 |---|---:|---:|---|
-| ub_haube | 1766 × 1031 | 1 | Abwicklung, gekantet |
+| ub_haube | 1966 × 1031 | 1 | Abwicklung, gekantet |
 
 ### Siebdruckplatte 9
 

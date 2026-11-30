@@ -20,4 +20,4 @@ Stand 18.11.2026. Zuschnitt millimetergenau im Shop, Längen auf den vollen Mill
 
 Platte 12 und Flach 40 × 15 bekommen Gewinde: feste Legierung wählen (EN AW-5083 oder 6082), kein Reinaluminium.
 
-Nicht hier bestellen: Haube aus Alu 0,5 (Abwicklung 1766 × 1031, gekantet), besser beim Blechbearbeiter vor Ort zuschneiden und kanten lassen.
+Nicht hier bestellen: Haube aus Alu 0,5 (Abwicklung 1966 × 1031, gekantet; Stand 30.11.2026), besser beim Blechbearbeiter vor Ort zuschneiden und kanten lassen.

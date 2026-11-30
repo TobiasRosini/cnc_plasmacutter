@@ -7,7 +7,7 @@ von der Y-Energiekette zum Schaltschrank.
 - Geräteboden: Siebdruckplatte 9 mm auf den unteren Längsrohren (vom ersten
   Mittelquerrohr bis vorn), 6x M6 in Nietmuttern. Darauf rechts das Plasmagerät
   (Front nach vorn, 250 mm hinter der Schrankfront: Platz für Schlauchpaket und
-  Stecker), links vorn der Schaltschrank 400 x 500 x 200.
+  Stecker), links vorn der Schaltschrank 400 x 600 x 200 (B x H x T).
 - Haube: U auf dem Kopf aus Alu 0,5 über dem Geräteraum, so lang wie der Geräteboden,
   Dach mit Gefälle nach hinten und Tropfkante. Der Querkanal geht durch die rechte Wand
   (Rosette). Der Wannenablauf (Tankdurchführung, HDPE-Rohr, Winkel-Kugelhahn, Schlauch
@@ -29,6 +29,8 @@ import FreeCAD as App
 import Part
 
 V = App.Vector
+OK = 950.0                      # Rahmen-OK (= grundrahmen hoehe_ok); alle Höhen über dem
+                                # unteren Rahmen hängen daran
 OUT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(OUT))
 import fc_dok  # noqa: E402
@@ -42,7 +44,7 @@ P = dict(
     mittelquer_y=1516.0 / 3 - 20.0,       # Hinterkante erstes Mittelquerrohr (Geräteboden liegt darauf)
     max_breite=800.0,
     # Wannenkäfig: Unterkante unterer Rahmen, Ablauf
-    kaefig_uk=710.0,            # Rahmen-OK 850 - 120 (Wannenboden) - 20 (Rohr)
+    kaefig_uk=OK - 140.0,       # Rahmen-OK - 120 (Wannenboden) - 20 (Rohr)
     kaefig_y=(238.4, 1473.6),
     ablauf=(360.0, 416.0),      # Rahmen x, y: Wannenmitte quer, hinter der Haube (440 hinter der
                                 # Wannenmitte, zwischen den Käfig-Querrohren, unter einer Aussparung
@@ -60,7 +62,7 @@ P = dict(
     # Druckluft-Einheit (Filter/Regler) hinten am Gerät, Platzhalter
     druckluft=(80.0, 60.0, 180.0),
     # Schaltschrank links neben dem Gerät
-    schrank=(400.0, 200.0, 500.0),      # Breite (x), Tiefe (y), Höhe
+    schrank=(400.0, 200.0, 600.0),      # Breite (x), Tiefe (y), Höhe (vorhandener Schrank, 30.11.2026)
     schrank_x1=675.0,
     # Haube über dem Geräteraum: U auf dem Kopf aus Alu 0,5, so lang wie der Geräteboden,
     # Dach mit Gefälle nach hinten (Tropfkante), Wände auf dem Geräteboden (Flansch nach
@@ -68,7 +70,7 @@ P = dict(
     # am unteren Rahmen des Wannenkäfigs (M5 in Nietmuttern)
     haube_t=0.5,
     haube_x=(40.0, 680.0),      # Außenseiten der Wände = Innenseiten der Beine
-    dach_z=(665.0, 700.0),      # Oberseite Dach hinten / vorn
+    dach_z=(OK - 185.0, OK - 150.0),    # Oberseite Dach hinten / vorn
     haube_kante=10.0,           # Tropfkante hinten nach unten
     haube_flansch=12.0,         # unten nach außen auf den Geräteboden
     haube_spax_y=[520.0, 810.0, 1150.0, 1450.0],    # Spax 3,5 x 8 durch den Flansch (zwischen den M6 des Bodens)
@@ -86,15 +88,15 @@ P = dict(
     # Kugelhahn (Klemm 25 x 3/4") und Schlauchtülle 3/4" bis an die Rahmenrückseite.
     # Gehalten von einem Halter (Druck) am hinteren oberen Querrohr des Untertischs.
     # Maße Platzhalter bis zum Kauf.
-    wanne_boden=730.0,          # Unterseite Wannenboden (Wand 3)
+    wanne_boden=OK - 120.0,     # Unterseite Wannenboden (Wand 3)
     ablauf_klemm=44.0,          # Ø Klemmverschraubungen
-    rohr_z=660.0,               # Achse des waagerechten Rohrs
+    rohr_z=OK - 190.0,          # Achse des waagerechten Rohrs
     hahn=45.0,                  # Gehäuse Kugelhahn (Würfel)
     hahn_y=60.0,                # Gehäuse hinten (dahinter Abgang 3/4" und Tülle bis y 0)
     schlauch=(27.0, -80.0),     # Außen-Ø, Ende (Schlauch hängt hinten herunter)
-    # Halter: Platte an der Innenseite des Querrohrs (y 40, z 770-810), Arm über den Hahn,
+    # Halter: Platte an der Innenseite des Querrohrs (y 40, z OK - 80 bis OK - 40), Arm über den Hahn,
     # Schelle ums Rohr, Deckel unten mit 2x M4 in eingepresste Muttern
-    ablauf_halter_m5=[(345.0, 790.0), (375.0, 790.0)],   # = grundrahmen ablauf_halter_m5
+    ablauf_halter_m5=[(345.0, OK - 60.0), (375.0, OK - 60.0)],   # = grundrahmen ablauf_halter_m5
     halter_b=50.0,              # Breite (x)
     halter_t=12.0,              # Platte (y) und Arm (z)
     halter_schelle=(165.0, 195.0),    # Schelle y von, bis
@@ -102,18 +104,18 @@ P = dict(
     # Kabelkanäle senkrecht und quer: derselbe Typ PVC 25 x 60 mit Deckel, Wand 2
     kanal_y=(1416.0, 1476.0),   # direkt hinter dem vorderen Bein (Rückseite 1476)
     kanal_x=(-65.0, -40.0),     # senkrecht außen auf der vorderen Kettenstütze (40 x 40, x -40 bis 0), Deckel außen
-    kanal_oben=1073.0,          # Oberkante Kabelkanal 40 x 40 auf dem Y-Kettenträger
-    traeger_ok=1033.0,          # Oberkante Y-Kettenträger (= Unterkante Kanal darauf)
+    kanal_oben=OK + 223.0,      # Oberkante Kabelkanal 40 x 40 auf dem Y-Kettenträger
+    traeger_ok=OK + 183.0,      # Oberkante Y-Kettenträger (= Unterkante Kanal darauf)
     traeger_x=(-34.0, 6.0),     # Y-Kettenträger und Kanal darauf
     traeger_h=20.0,
     # Kanalknoten (Druck) über der vorderen Kettenstütze
-    stuetze_ok=900.0,           # Oberkante vordere Kettenstütze (= energiekette stuetze_vorn_ok)
+    stuetze_ok=OK + 50.0,       # Oberkante vordere Kettenstütze (= energiekette stuetze_vorn_ok)
     knoten_muffe=25.0,          # Träger und Kanal Y stecken so tief im Knoten (enden bei y 1437,25)
     knoten_boden=15.0,          # unter dem Träger innen (über dem Umlenkhalter Y, OK 947)
     knoten_schuerze=30.0,       # Vorderwand reicht so weit über die Stütze
-    knoten_stuetze=[(-28.0, 885.0), (-12.0, 885.0)],   # M5 von vorn in die Stütze (= energiekette stuetze_knoten)
+    knoten_stuetze=[(-28.0, OK + 35.0), (-12.0, OK + 35.0)],   # M5 von vorn in die Stütze (= energiekette stuetze_knoten)
     knoten_traeger_y=[1419.0, 1431.0],                 # M5 von innen in den Träger (= energiekette traeger_knoten_y)
-    quer_z=(615.0, 640.0),      # Querkanal flach (Deckel unten), oben bündig unter der Schrankdecke
+    quer_z=(OK - 235.0, OK - 210.0),    # Querkanal flach (Deckel unten), 9 unter der Schrankdecke (749)
     kanal_t=2.0,
     # Übergangsteile (Druck): Muffen 15 tief über den Kanalenden, Wand 3,2, Spiel 0,25 je Seite
     ue_wand=3.2,
@@ -122,16 +124,16 @@ P = dict(
     bogen_ri=10.0,              # Bogen unten: Innenradius (Außenradius = + 25)
     ue_m3_tiefe=5.0,            # Deckelschrauben M3: Mutter so tief unter der Deckelauflage
     # Befestigung ohne Distanzstücke: je 2x M5 von innen aus dem Kanal in Nietmuttern
-    # senkrecht: in der vorderen Kettenstütze (= energiekette stuetze_kanal_*, Rahmen-z = 850 + z)
+    # senkrecht: in der vorderen Kettenstütze (= energiekette stuetze_kanal_*, Rahmen-z = OK + z)
     stuetze_y0=1436.0,
-    stuetze_uk=680.0,           # über der Muffe des unteren Bogens
+    stuetze_uk=OK - 170.0,      # über der Muffe des unteren Bogens
     stuetze_kanal_y=[10.0, 30.0],
-    stuetze_kanal_z=[720.0, 860.0],
+    stuetze_kanal_z=[OK - 130.0, OK + 10.0],
     # Durchgriffe in der Rückwand des senkrechten Kanals (Deckel offen) zu den M6 der Stütze
     # am Rahmen (Zugang Ø13, = energiekette, Rahmen-y, -z)
-    durchgriff=[(13.0, y, z) for y in (1446.0, 1466.0) for z in (790.0, 830.0)],
+    durchgriff=[(13.0, y, z) for y in (1446.0, 1466.0) for z in (OK - 60.0, OK - 20.0)],
     # quer: in der Rückseite des vorderen Beins (= grundrahmen kanal_bein)
-    kanal_bein=[(12.0, 627.5), (28.0, 627.5)],
+    kanal_bein=[(12.0, OK - 222.5), (28.0, OK - 222.5)],
 )
 
 
@@ -319,7 +321,7 @@ def ablauf_halter():
     x0, x1 = xa - b / 2, xa + b / 2
     ys0, ys1 = P["halter_schelle"]
     yq = P["rohr"]                                       # Innenseite Querrohr (y 40)
-    zq0, zq1 = P["unten_ok"] + 630.0, P["unten_ok"] + 670.0    # Querrohr oben z 770..810
+    zq0, zq1 = OK - 80.0, OK - 40.0                      # oberes Querrohr Untertisch
     za = zr + P["hahn"] / 2 + 2.5                        # Arm über dem Hahn
     rr = 12.5 + 0.1
     sp = P["halter_spalt"] / 2
@@ -470,12 +472,14 @@ def main():
     senk, quer = kanaele()
     pfad = os.path.join(OUT, "unterbau.FCStd")
     doc, offen = fc_dok.dokument(pfad)
+    if doc.getObject("Schaltschrank_400x500x200"):          # ersetzt (Schrank 600 hoch)
+        doc.removeObject("Schaltschrank_400x500x200")
     fc_dok.teil(doc, "ub_geraeteboden", bo, "zukauf")
     fc_dok.teil(doc, "ub_haube", hb, "alu", 60)
     fc_dok.teil(doc, "Ablauf_Kugelhahn_Schlauch", ab, "zukauf")
     fc_dok.teil(doc, "Plasmageraet_XPro_CUT_70CNC", ge, "dummy")
     fc_dok.teil(doc, "Druckluft_Einheit", dl, "dummy")
-    fc_dok.teil(doc, "Schaltschrank_400x500x200", sc, "dummy")
+    fc_dok.teil(doc, "Schaltschrank_400x600x200", sc, "dummy")
     fc_dok.teil(doc, "ub_kabelkanal_senkrecht", senk, "zukauf")
     fc_dok.teil(doc, "ub_kabelkanal_quer", quer, "zukauf")
     uu, uud = uebergang_unten()
