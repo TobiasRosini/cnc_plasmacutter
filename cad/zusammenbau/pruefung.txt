@@ -1,10 +1,10 @@
-Gesamtmaß: 796 (X) x 1636 (Y) x 1547 (Z) mm
+Gesamtmaß: 796 (X) x 1636 (Y) x 1647 (Z) mm
 Darstellung in FreeCAD um 180° um Z gedreht (Vorderansicht = vorn): x_FreeCAD = 720 − x, y_FreeCAD = 1556 − y (Maße in Doku und Prüfung: Skript-Koordinaten)
 Gesamtbreite 796 mm, Grenze 800 mm: ok
 Rahmen außen 720, Portal steht je Seite 38 mm über
-Portalbrücke: 768 mm lang, OK 987 mm über Boden
+Portalbrücke: 768 mm lang, OK 1087 mm über Boden
 Y-Hub (Schiene 1300 − Flachstange 180, vorn 2.0 mm weniger: Halter Spritzschutz an den Umlenkhaltern): 1118 mm, gefordert 1100
-Wanne: Unterkante 730, Oberkante 849 mm über Boden (im Wannenkäfig)
+Wanne: Unterkante 830, Oberkante 949 mm über Boden (im Wannenkäfig)
 Kollision Wanne / Rahmen: 0.000 mm³
 Kollision Wanne / Brücke: 0.000 mm³
 Abstand Brücke UK zu Rahmen OK: 57 mm
@@ -19,10 +19,10 @@ Y-Kette, Portal hinten, X-Wagen bei 78: Kollision 0.0 mm³
 Y-Kette, Portal hinten, X-Wagen bei 644: Kollision 0.0 mm³
 Y-Kette, Portal vorn, X-Wagen bei 78: Kollision 0.0 mm³
 Y-Kette, Portal vorn, X-Wagen bei 644: Kollision 0.0 mm³
-Y-Motor hinten: Oberkante 944.0 mm über Boden, innen bis x 694.1
+Y-Motor hinten: Oberkante 1044.0 mm über Boden, innen bis x 694.1
 X-Kette und Brennerleitung, X-Wagen bei 78, gegen Portal und Wagen: 0.0 mm³
 Fahrt in beiden Y-Endlagen, X-Wagen bei 78 (ohne Brenner), gegen Wanne und feste Teile: 0.0 mm³
 X-Kette und Brennerleitung, X-Wagen bei 644, gegen Portal und Wagen: 0.0 mm³
 Fahrt in beiden Y-Endlagen, X-Wagen bei 644 (ohne Brenner), gegen Wanne und feste Teile: 0.0 mm³
-Brenner im Softlimit X ±260, Düse 847 (Y hinten/Mitte/vorn) gegen Wanne und Schutzleisten: 0.0 mm³
-Hinweis: Brenner außerhalb des Softlimits (X 78/644, Z ganz unten, Düse 842) im Wannenbördel: 465 mm³ (Z referenziert zuerst, docs/AUFGABEN.md Punkt 19)
+Brenner im Softlimit X ±260, Düse 947 (Y hinten/Mitte/vorn) gegen Wanne und Schutzleisten: 0.0 mm³
+Hinweis: Brenner außerhalb des Softlimits (X 78/644, Z ganz unten, Düse 942) im Wannenbördel: 465 mm³ (Z referenziert zuerst, docs/AUFGABEN.md Punkt 19)

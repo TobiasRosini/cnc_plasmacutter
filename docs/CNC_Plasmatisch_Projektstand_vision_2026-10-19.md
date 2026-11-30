@@ -156,7 +156,7 @@ Die tatsächlichen Schienenlängen folgen aus der FreeCAD-Konstruktion, Wagenabs
 
 ### Unterbau, Schaltschrank und Kabelweg (Stand 03.11.2026)
 
-- Unter der Wanne ein Geräteboden (Stahlblech 3 mm, Oberkante 143) mit Plasmagerät vorn rechts und Schaltschrank 400 × 500 × 200 vorn links, beide Front nach vorn. Über dem Geräteboden mindestens 500 mm frei (Druckluft-Einheit hinten am Gerät).
+- Unter der Wanne ein Geräteboden (Stahlblech 3 mm, Oberkante 143) mit Plasmagerät vorn rechts und Schaltschrank 400 × 600 × 200 (B × H × T, Stand 30.11.2026) vorn links, beide Front nach vorn. Über dem Geräteboden mindestens 500 mm frei (Druckluft-Einheit hinten am Gerät).
 - Darüber eine Haube (Alu 0,5, U auf dem Kopf, Stand 15.11.2026) mit Gefälle nach hinten, damit Wasser aus der Wanne nicht auf die Elektronik tropft.
 - Leitungen vom festen Ende der Y-Kette im Kabelkanal auf dem Kettenträger nach vorn bis vor die vorderste Portalstellung, außen rechts senkrecht hinunter, quer über dem Plasmagerät in den Schaltschrank. Gesamtbreite damit 793 mm. Details `cad/unterbau/README.md`, Leitungen `docs/Kabelliste.md`.
 
