@@ -52,7 +52,7 @@ Summe 362 Stück.
 | Artikel | Bedarf | Bestellen |
 |---|---:|---:|
 | DIN 933 M5 × 45 | 2 | 4 |
-| DIN 933 M8 × 16 | 16 | 18 |
+| DIN 933 M8 × 12 | 16 | 18 |
 | DIN 933 M8 × 30 | 4 | 6 |
 
 Summe 22 Stück.
@@ -124,8 +124,8 @@ Summe 24 Stück.
 | Y-Umlenkrollen (Achse) | 2× DIN 933 M8 × 30, 2× ISO 4032 M8, 2× ISO 7089 M8 | Spalt 2,5 zwischen Halter und Rolle mit Scheibe ausgleichen |
 | Spritzschutz Y an den Längsträgern | 12× Blindniet Ø4 × 8 Stahl |  |
 | Geräteboden auf untere Längsrohre | 6× ISO 4762 M6 × 16, 6× Nietmutter M6 |  |
-| Lenkrollen an den Eckplatten | 16× DIN 933 M8 × 16 | Länge an der Rollenplatte prüfen |
-| Stellfüße | 8× ISO 4032 M16, 4× DIN 439 M16 | je Fuß 1 Schweißmutter auf der Eckplatte, 1 Mutter unten an der Stange, 1 Kontermutter |
+| Lenkrollen an den Fußleisten | 16× DIN 933 M8 × 12 | Gewinde nur im Flacheisen 10: nicht länger als 12 (Längsrohr darüber) |
+| Stellfüße | 8× ISO 4032 M16, 4× DIN 439 M16 | je Fuß 1 Schweißmutter auf der Fußleiste, 1 Mutter unten an der Stange, 1 Kontermutter |
 
 ### Portal
 

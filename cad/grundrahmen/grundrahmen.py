@@ -7,7 +7,7 @@ Konzept (nur gerade Schnitte, keine Gehrungen, alles stumpf verschweißt):
     M4-Gewinde direkt in die Rohroberseite geschnitten.
     2 Querträger (X) stumpf zwischen die Längsträger.
   - 4 Eckbeine stumpf unter die Längsträger bis zur Rahmenunterkante, darunter
-    je eine Eckplatte mit Lenkrolle und Stellfuß.
+    je ein Flacheisen 80 x 10 (Fußleiste) längs mit Lenkrolle und Stellfuß.
   - Unten: Längs- und Querrohre stumpf zwischen die Beine, dazu
     2 Mittelquerrohre als Auflage für den Wannenträger (folgt später).
   - Die Wanne (HDPE, ca. 600 x 1200 x 150) liegt innen zwischen den Beinen
@@ -58,22 +58,26 @@ P = dict(
                                 # den Schaltschrank 600 hoch unter der Haube)
     unten_uk=100.0,             # Unterkante unterer Rahmen = Unterkante Beine über z = 0
 
-    # Eckplatten mit Lenkrolle und Stellfuß (Stand 17.11.2026). Die Beine enden an der
-    # Rahmenunterkante, darunter je Ecke eine Platte unter Bein, Längs- und Querrohr.
+    # Fußleisten mit Lenkrolle und Stellfuß (Stand 01.12.2026, vorher Eckplatte 175 x 175).
+    # Die Beine enden an der Rahmenunterkante, darunter je Ecke ein Flacheisen 80 x 10 längs
+    # (Y) unter Bein und Längsrohr, außen und stirnseitig bündig. Stellfuß unter der
+    # Beinmitte, Lenkrolle mittig auf dem Flacheisen weiter innen in Y.
     # z = 0 bleibt Bezugsebene der Koordinaten (100 unter der Rahmenunterkante); der Boden
     # liegt im Betrieb tiefer (siehe pruefung.txt). Im Betrieb heben die Füße die Rollen um
     # rad_luft vom Boden, zum Verfahren werden sie eingedreht.
-    eckplatte=(175.0, 175.0, 10.0),              # x, y, Dicke; außen bündig
+    leiste=(80.0, 10.0),                         # Flacheisen Breite (x) x Dicke
+    leiste_ueber=15.0,          # Flacheisen über das Rollenplattenende hinaus (y)
     # Lenkrolle mit Bremse Ø125 (Datenblatt Tobi 17.11.2026): 160 kg, Bauhöhe 150, Rad 36
     # breit, Platte 100 x 80, Lochbild 80 x 60, Langlöcher 9 x 14; Ausladung angenommen.
-    # 4x M8 direkt in die Eckplatte.
+    # 4x M8 direkt ins Flacheisen (Platte 80 quer = Flacheisenbreite).
     rolle=dict(rad_d=125.0, rad_b=36.0, bauhoehe=150.0, ausladung=45.0,
                platte=(80.0, 100.0), lochbild=(60.0, 80.0), loch_d=9.0),
     m8_kern=6.8,
-    rolle_xy=122.0,             # Lenkachse ab beiden Außenkanten (diagonal vom Fuß weg)
+    rolle_x=40.0,               # Lenkachse ab Außenkante (Mitte Flacheisen)
+    rolle_y=165.0,              # Lenkachse ab Stirnkante (Schwenkkreis 10 mm vor dem Fußteller)
     rad_luft=12.0,              # Rad über Boden im Betrieb
     # Stellfuß (Eigenbau): Gewindestange M16 unter der Beinmitte, Schweißmutter oben auf
-    # der Eckplatte (im Bein), Kontermutter darunter, unten eine aufgeschweißte Mutter zum
+    # dem Flacheisen (im Bein), Kontermutter darunter, unten eine aufgeschweißte Mutter zum
     # Drehen und die Lagerung/der Teller (Platzhalter, wird an der Drehmaschine entschieden).
     # Eingedreht taucht die Stange ins Bein.
     fuss_loch=17.0,
@@ -176,7 +180,7 @@ def rahmen():
     """Zwei verschraubte Baugruppen:
     - Oberrahmen (OR_): Längsträger mit den Y-Schienen und Querträger, trägt das
       ganze Portal.
-    - Untertisch (UT_): Beine, Eckplatten, unterer Rahmen, Mittelquerrohre und ein
+    - Untertisch (UT_): Beine, Fußleisten, unterer Rahmen, Mittelquerrohre und ein
       eigener oberer Rahmen direkt unter dem Oberrahmen; daran hängt der Wannenkäfig.
     Verschraubt mit M8 senkrecht durch die aufeinanderliegenden Querrohre an beiden
     Enden (dort liegen keine Schienen und keine Halter)."""
@@ -298,13 +302,15 @@ def spritzschutz():
 
 
 def fuesse_rollen():
-    """Eckplatten mit Schweißmutter, Stellfüße (Betriebsstellung) und Lenkrollen.
+    """Fußleisten (Flacheisen) mit Schweißmutter, Stellfüße (Betriebsstellung) und Lenkrollen.
     Gibt (stahl, kauf, info) zurück."""
     r = P["rohr"]
     ax, ay = P["aussen_x"], P["aussen_y"]
-    ex, ey, et = P["eckplatte"]
-    z_pl = P["unten_uk"] - et
+    ex, et = P["leiste"]
     form, d = kt.lenkrolle(**P["rolle"])
+    ey = P["rolle_y"] + P["rolle"]["platte"][1] / 2 + P["leiste_ueber"]
+    P["leiste_l"] = ey
+    z_pl = P["unten_uk"] - et
     z_rad = z_pl - d["bauhoehe"]
     boden = z_rad - P["rad_luft"]                    # Boden im Betrieb
     sw, mh = P["fuss_mutter"]
@@ -317,8 +323,8 @@ def fuesse_rollen():
         c = V(x0 + r / 2, y0 + r / 2, 0)
         xp = 0.0 if links else ax - ex
         yp = 0.0 if hinten else ay - ey
-        xa = P["rolle_xy"] if links else ax - P["rolle_xy"]
-        ya = P["rolle_xy"] if hinten else ay - P["rolle_xy"]
+        xa = P["rolle_x"] if links else ax - P["rolle_x"]
+        ya = P["rolle_y"] if hinten else ay - P["rolle_y"]
         pl = box(xp, xp + ex, yp, yp + ey, z_pl, P["unten_uk"])
         pl = pl.cut(Part.makeCylinder(P["fuss_loch"] / 2, et + 2, V(c.x, c.y, z_pl - 1)))
         lx, ly = P["rolle"]["lochbild"]
@@ -326,7 +332,7 @@ def fuesse_rollen():
             for sy in (-1, 1):
                 pl = pl.cut(Part.makeCylinder(P["m8_kern"] / 2, et + 2,
                                               V(xa + sx * lx / 2, ya + sy * ly / 2, z_pl - 1)))
-        stahl["UT_Eckplatte_%d" % (i + 1)] = pl
+        stahl["UT_Fussleiste_%d" % (i + 1)] = pl
         m = kt.sechskant(sw, mh, P["unten_uk"]).cut(
             Part.makeCylinder(8.0, mh + 2, V(0, 0, P["unten_uk"] - 1)))
         m.translate(V(c.x, c.y, 0))
@@ -420,12 +426,13 @@ def main():
         for g_, name, l in ZUSCHNITT:
             if g_ == "80x40x4":
                 f.write("\nRechteckrohr 80x40x4 Stahl: %s %.1f mm, 1 Stk\n" % (name, l))
-        f.write("\nEckplatten: 4x Flachstahl %gx%gx%g unter Bein, Längs- und Querrohr, außen "
-                "bündig; Bohrung Ø%g unter der Beinmitte, 4x M8 (Kernloch Ø%g) im Lochbild %gx%g "
-                "für die Lenkrolle (Lenkachse %g von beiden Außenkanten)\n"
-                % (*P["eckplatte"], P["fuss_loch"], P["m8_kern"], *P["rolle"]["lochbild"],
-                   P["rolle_xy"]))
-        f.write("Schweißmuttern M16: 4 Stk oben auf die Eckplatten über die Bohrung (vor dem Bein "
+        f.write("\nFußleisten: 4x Flachstahl %gx%g, Länge %g, längs unter Bein und Längsrohr, "
+                "außen und stirnseitig bündig; Bohrung Ø%g unter der Beinmitte, 4x M8 (Kernloch "
+                "Ø%g) im Lochbild %gx%g für die Lenkrolle (Lenkachse %g von der Außenkante, "
+                "%g von der Stirnkante)\n"
+                % (*P["leiste"], P["leiste_l"], P["fuss_loch"], P["m8_kern"],
+                   *P["rolle"]["lochbild"], P["rolle_x"], P["rolle_y"]))
+        f.write("Schweißmuttern M16: 4 Stk oben auf die Fußleisten über die Bohrung (vor dem Bein "
                 "anschweißen)\n")
         f.write("Stellfüße: 4x Gewindestange M16 x %g, unten Mutter M16 aufgeschweißt, "
                 "Kontermutter M16 flach, Lagerung/Teller offen\n" % P["fuss_stange"])
@@ -438,7 +445,7 @@ def main():
                 % (len(schienen_loecher()), P["m4_kern"], P["schiene_teilung"], P["schiene_e"]))
 
     alle = Part.makeCompound(list(teile.values())
-                             + [v for k, v in fr_stahl.items() if "Eckplatte" in k])
+                             + [v for k, v in fr_stahl.items() if "Fussleiste" in k])
     bb = Part.makeCompound(list(teile.values())).BoundBox
     with open(os.path.join(OUT, "pruefung.txt"), "w") as f:
         f.write("Außenmaß Rahmen: %.0f x %.0f x %.0f mm (X x Y x Z)\n"
@@ -447,7 +454,7 @@ def main():
                 % (P["innen_x"], P["innen_y"], P["wanne_x"], P["wanne_y"]))
         f.write("Schienenabstand Mitte-Mitte: %.0f mm\n"
                 % (P["schiene_x"][1] - P["schiene_x"][0]))
-        f.write("Masse Stahl (Rohre + Eckplatten): %.1f kg\n"
+        f.write("Masse Stahl (Rohre + Fußleisten): %.1f kg\n"
                 % (alle.Volume * P["dichte"]))
         f.write("Stirnöffnung zum Herausziehen der Wanne: %.0f breit x %.0f hoch\n"
                 % (P["innen_x"], P["hoehe_ok"] - r - (P["unten_uk"] + r)))
@@ -477,14 +484,18 @@ def main():
                 % (fr["z_rad"], P["unten_uk"] - fr["z_rad"], fr["hub"], P["fuss_luft"],
                    fr["stange_oben"] + fr["hub"]))
         ax_, ay_ = P["aussen_x"], P["aussen_y"]
-        f.write("Schwenkkreis Rolle R %.1f: %.1f mm innerhalb der Außenkanten\n"
-                % (fr["huell_r"], P["rolle_xy"] - fr["huell_r"]))
+        ueber_x = fr["huell_r"] - P["rolle_x"]
+        f.write("Schwenkkreis Rolle R %.1f: steht seitlich %.1f mm über die Außenkante "
+                "(Breite über die Schwenkkreise %.0f mm), %.1f mm innerhalb der Stirnkante\n"
+                % (fr["huell_r"], ueber_x, ax_ + 2 * ueber_x, P["rolle_y"] - fr["huell_r"]))
+        f.write("Abstand Schwenkkreis / Fußteller: %.1f mm\n"
+                % (P["rolle_y"] - r / 2 - fr["huell_r"] - P["fuss_teller"][0] / 2))
         f.write("Radstand Verfahren: %.0f (X) x %.0f (Y) mm, Füße %.0f x %.0f\n"
-                % (ax_ - 2 * P["rolle_xy"], ay_ - 2 * P["rolle_xy"], ax_ - r, ay_ - r))
+                % (ax_ - 2 * P["rolle_x"], ay_ - 2 * P["rolle_y"], ax_ - r, ay_ - r))
         hinder_c = Part.makeCompound(list(teile.values()) + list(fr_stahl.values()))
         v_schw = 0.0
-        for xa in (P["rolle_xy"], ax_ - P["rolle_xy"]):
-            for ya in (P["rolle_xy"], ay_ - P["rolle_xy"]):
+        for xa in (P["rolle_x"], ax_ - P["rolle_x"]):
+            for ya in (P["rolle_y"], ay_ - P["rolle_y"]):
                 zyl = Part.makeCylinder(fr["huell_r"], fr["z_kranz"] - fr["z_rad"],
                                         V(xa, ya, fr["z_rad"]))
                 v_schw += zyl.common(hinder_c).Volume
@@ -496,7 +507,7 @@ def main():
             for n2, k2 in fr_stahl.items():
                 if n < n2 and k.BoundBox.intersect(k2.BoundBox):
                     v_k += k.common(k2).Volume
-        f.write("Füße/Rollen/Eckplatten gegen Rahmen und untereinander: %.3f mm³\n" % v_k)
+        f.write("Füße/Rollen/Fußleisten gegen Rahmen und untereinander: %.3f mm³\n" % v_k)
         f.write("Durchbiegung Längsträger (Spannweite %.0f mm, 200 N mittig): %.3f mm\n"
                 % ((P["aussen_y"] - r), durchbiegung(200.0, P["aussen_y"] - r)))
 

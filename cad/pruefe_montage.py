@@ -73,6 +73,8 @@ def GEWOLLT_GRUND(e):
         return "Schmierkanal des Nippels M6, endet an der Welle (gewollt)"
     if "motorbock" in na and "Motor_X" in nb:
         return "Langloch zum Spannen: der Motor wird darin verschoben"
+    if "Fussleiste" in na and "Laengsrohr" in nb:
+        return "M8 der Lenkrolle, Gewinde nur im Flacheisen (M8 x 12, Schraube endet vor dem Längsrohr)"
     if "Referenzschalter" in nb or "Schalter_Schwimmkopf" in nb:
         return "Bohrung für den Schalter (Schalter steckt darin)"
     return ""

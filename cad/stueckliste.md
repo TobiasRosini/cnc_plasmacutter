@@ -124,12 +124,15 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 126 | ub_ablauf_halter | 1 | Druck | 155 × 148 × 50 | Unterbau | unterbau/ub_ablauf_halter.step |  |
 | 127 | ub_ablauf_deckel | 1 | Druck | 50 × 30 × 18 | Unterbau | unterbau/ub_ablauf_deckel.step |  |
 | 128 | Lenkrolle_125 | 4 | Kaufteil | 187 × 125 × 80 | Untertisch |  |  |
-| 129 | UT_Eckplatte | 4 | Stahl | 175 × 175 × 10 | Untertisch |  |  |
 | 130 | UT_Schweissmutter_M16 | 4 | Stahl | 28 × 24 × 13 | Untertisch |  |  |
 | 131 | UT_Stellfuss_M16 | 4 | Stahl | 215 × 50 × 50 | Untertisch |  |  |
 | 132 | schutzleiste | 2 | Stahl | 1080 × 115 × 3 | Untertisch | auflage/schutzleiste.step |  |
 | 133 | ekx_rinnenhalter_3 | 1 | Druck | 183 × 28 × 22 | Energieketten | energiekette/ekx_rinnenhalter.step |  |
 | 134 | ekx_anschlussdose | 1 | Druck | 68 × 50 × 37 | Energieketten | energiekette/ekx_anschlussdose.step |  |
 | 135 | ekx_anschlussdose_deckel | 1 | Druck | 68 × 50 × 3 | Energieketten | energiekette/ekx_anschlussdose_deckel.step |  |
+| 136 | UT_Fussleiste | 4 | Stahl | 230 × 80 × 10 | Untertisch |  |  |
+| 137 | Antrieb_650 | 2 |  | 650 × 15 × 4 | Energieketten |  |  |
+| 138 | Antrieb_534 | 2 |  | 534 × 15 × 4 | Energieketten |  |  |
+| 139 | Antrieb_1364 | 2 |  | 1364 × 15 × 4 | Energieketten |  |  |
 
-127 verschiedene Teile, 209 Stück.
+130 verschiedene Teile, 215 Stück.
