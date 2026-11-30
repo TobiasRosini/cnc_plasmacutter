@@ -8,10 +8,23 @@ Port 9875), sonst headless per Flatpak-FreeCADCmd.
 import os
 import subprocess
 import sys
+import time
 import xmlrpc.client
 
 RPC = "http://127.0.0.1:9875"
 CAD = os.path.dirname(os.path.abspath(__file__))
+# Das Addon bricht execute_code ohne eigenen Timeout nach 90 s ab (das Skript läuft im
+# GUI-Thread weiter); Radien, Energiekette und Zusammenbau brauchen länger. 1800 s ist
+# die Obergrenze des Addons, danach wird mit get_task_status auf das Ende gewartet.
+TIMEOUT = 1800
+
+
+def gui_erreichbar():
+    try:
+        xmlrpc.client.ServerProxy(RPC).ping()
+        return True
+    except Exception:
+        return False
 
 
 def live(skript):
@@ -25,8 +38,17 @@ def live(skript):
         f"{{'__file__': {skript!r}, '__name__': '__main__'}})\n"
     )
     s = xmlrpc.client.ServerProxy(RPC, allow_none=True)
-    r = s.execute_code(code)
-    print(r.get("message", r))
+    r = s.execute_code(code, TIMEOUT)
+    while r.get("mutation_outcome") == "still_running" and r.get("task_id"):
+        time.sleep(10)
+        t = s.get_task_status(r["task_id"]).get("task", {})
+        if t.get("state") in ("done", "failed", "cancelled"):
+            r = t.get("result") if isinstance(t.get("result"), dict) else {"error": t}
+    if r.get("success"):
+        print(r.get("message", r))
+    else:
+        print(r.get("output", ""))
+        print("FEHLER:", r.get("error", r))
     return bool(r.get("success"))
 
 
@@ -41,11 +63,10 @@ def headless(skript):
 
 
 def main():
-    try:
-        xmlrpc.client.ServerProxy(RPC).ping()
+    if gui_erreichbar():
         lauf = live
         print("FreeCAD offen: live")
-    except Exception:
+    else:
         lauf = headless
         print("FreeCAD nicht erreichbar: headless")
     ok = True
@@ -54,4 +75,5 @@ def main():
     sys.exit(0 if ok else 1)
 
 
-main()
+if __name__ == "__main__":
+    main()
