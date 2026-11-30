@@ -20,6 +20,7 @@ Aufruf (nach dem Zusammenbau):
 """
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -102,23 +103,68 @@ def deckungsgleich(a, b):
     return False
 
 
+GLEICH_REL = 0.02          # Hauptmomente näher als 2 %: Achsen in der Ebene nicht eindeutig
+
+
 def aussenmasse(s):
-    """Größte Außenmaße, absteigend: kleinere Hülle aus achsparalleler Lage und
-    Lage entlang der Hauptachsen."""
-    c, ax, _ = rahmen(s)
-    ax = [ax[0], ax[1], ax[0].cross(ax[1])]
-    m = App.Matrix(ax[0].x, ax[1].x, ax[2].x, c.x, ax[0].y, ax[1].y, ax[2].y, c.y,
-                   ax[0].z, ax[1].z, ax[2].z, c.z, 0, 0, 0, 1)
-    k = s.copy()
-    k.transformShape(m.inverse())
-    huellen = []
-    for h in (s, k):
-        try:
-            bb = h.optimalBoundingBox()
-        except Exception:
-            bb = h.BoundBox
-        huellen.append((bb.XLength * bb.YLength * bb.ZLength, (bb.XLength, bb.YLength, bb.ZLength)))
-    return sorted(min(huellen)[1], reverse=True)
+    """Außenmaße absteigend: kleinere Hülle aus achsparalleler Lage in den Koordinaten
+    des Teile-Dokuments (s, ohne Einbaulage im Zusammenbau) und Lage entlang der
+    Hauptachsen. Sind zwei Hauptmomente fast gleich, liegen die beiden Achsen dazu
+    numerisch nicht fest; dann statt der Hauptachsen-Hülle die kleinste Hülle über die
+    Drehung um die eindeutige Achse (Raster 3°, auf 0,01° verfeinert). Hüllen exakt
+    (ohne Tessellierung), damit gleiche Geometrie in jeder Sitzung gleiche Maße gibt."""
+    bb = s.optimalBoundingBox(False, False)
+    achsparallel = (bb.XLength, bb.YLength, bb.ZLength)
+    return sorted(min((achsparallel, hauptachsen(s)), key=lambda h: h[0] * h[1] * h[2]),
+                  reverse=True)
+
+
+def hauptachsen(s):
+    c, ax, m = rahmen(s)
+    if abs(m[0] - m[1]) / m[1] < GLEICH_REL:
+        a = ax[2]
+    elif abs(m[1] - m[2]) / m[2] < GLEICH_REL:
+        a = ax[0]
+    else:
+        a = None
+
+    def huelle(e1, e2):
+        e3 = e1.cross(e2)
+        mat = App.Matrix(e1.x, e2.x, e3.x, c.x, e1.y, e2.y, e3.y, c.y,
+                         e1.z, e2.z, e3.z, c.z, 0, 0, 0, 1)
+        k = s.copy()
+        k.transformShape(mat.inverse())
+        bb = k.optimalBoundingBox(False, False)
+        return (bb.XLength, bb.YLength, bb.ZLength)
+
+    if a is None:
+        return huelle(ax[0], ax[1])
+
+    u = (ax[1] if a is ax[0] else ax[0])
+    w = a.cross(u)
+
+    def bei(grad):
+        r = math.radians(grad)
+        return huelle(a, u * math.cos(r) + w * math.sin(r))
+
+    def flaeche(grad):
+        _, y, z = bei(grad)
+        return y * z
+    g0 = min(range(0, 90, 3), key=flaeche)
+    lo, hi = g0 - 3.0, g0 + 3.0                        # Goldener Schnitt im besten Intervall
+    f = (math.sqrt(5) - 1) / 2
+    x1, x2 = hi - f * (hi - lo), lo + f * (hi - lo)
+    f1, f2 = flaeche(x1), flaeche(x2)
+    while hi - lo > 0.01:
+        if f1 < f2:
+            hi, x2, f2 = x2, x1, f1
+            x1 = hi - f * (hi - lo)
+            f1 = flaeche(x1)
+        else:
+            lo, x1, f1 = x1, x2, f2
+            x2 = lo + f * (hi - lo)
+            f2 = flaeche(x2)
+    return bei((lo + hi) / 2)
 
 
 def art(o):
@@ -159,6 +205,17 @@ def step_namen():
     return res
 
 
+def lokal(o, ziel, i, s):
+    """Körper i in den Koordinaten seines Teile-Dokuments (ohne Einbaulage)."""
+    try:
+        sol = ziel.Shape.Solids if o.TypeId == "App::Link" else o.Shape.Solids
+        if i < len(sol) and abs(sol[i].Volume - s.Volume) < 1e-6 * max(s.Volume, 1.0):
+            return sol[i]
+    except Exception:
+        pass
+    return s
+
+
 def basisname(n):
     """Objektname ohne die Vorsilben des Zusammenbaus."""
     return re.sub(r"^(R|W|P|X|Z|Y|EK|U)_(links_|rechts_|h[lr]_|v[lr]_)?", "", n)
@@ -197,7 +254,7 @@ def main():
         kn = kennung(s)
         ar = art(ziel)
         kauf = ar.startswith("Kaufteil")
-        km = (kaufname(basisname(ziel.Name)), tuple(round(x) for x in aussenmasse(s))) if kauf else None
+        km = (kaufname(basisname(ziel.Name)), tuple(round(x) for x in aussenmasse(lokal(o, ziel, i, s)))) if kauf else None
         gefunden = None
         for t in teile:
             if kauf or t["kauf"]:
@@ -228,7 +285,7 @@ def main():
     for t in teile:
         o, ziel, bg, i, s = t["glieder"][0]
         quelle = basisname(ziel.Name)
-        t["masse"] = aussenmasse(t["solid"])
+        t["masse"] = aussenmasse(lokal(o, ziel, i, s))
         t["datei"] = ""
         treffer = [(n, p) for kn, n, p in steps if not t["kauf"] and gleich_kennung(kn, t["kennung"])]
         if treffer:

@@ -139,12 +139,12 @@ Schnittplan (Schnitt 3 mm):
 
 | Teil | Länge mm | Stk | Bemerkung |
 |---|---:|---:|---|
-| Portalbruecke_80x40x4 | 769 | 1 |  |
+| Portalbruecke_80x40x4 | 768 | 1 |  |
 | x_schutz_halter | 65 | 2 | aus der Wand des Reststücks |
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 769 + 65 + 65, Rest 92
+- Stange 1: 768 + 65 + 65, Rest 93
 
 ### Alu-Rechteckrohr 40 × 20 × 2
 
