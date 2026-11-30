@@ -1,20 +1,20 @@
 Geräteboden: Oberkante 149 über Boden, y 485 bis 1516
-Haube (Alu 0.5): x 40 bis 680, y 485 bis 1516, Dach oben hinten 665, vorn 700 (Gefälle 3.4 %), unter dem Käfig vorn 11.4 mm Luft; Abwicklung ca. 1766 x 1031 mm; Gewicht ca. 2.4 kg
+Haube (Alu 0.5): x 40 bis 680, y 485 bis 1516, Dach oben hinten 765, vorn 800 (Gefälle 3.4 %), unter dem Käfig vorn 11.4 mm Luft; Abwicklung ca. 1966 x 1031 mm; Gewicht ca. 2.7 kg
 Abstandshalter bei y 600: 41.1 mm hoch (M5 x 55)
 Abstandshalter bei y 1350: 15.6 mm hoch (M5 x 30)
-Höhe über dem Geräteboden an der Geräterückseite (Druckluft-Einheit): 524 mm (gefordert 500): ok
+Höhe über dem Geräteboden an der Geräterückseite (Druckluft-Einheit): 624 mm (gefordert 500): ok
 Plasmagerät: x 45 bis 260, y 735 bis 1250, Oberkante 519; vor der Front 166 mm bis zum Querkanal, 250 mm bis zur Schrankfront
 Geräteboden liegt auf: Mittelquerrohr 1 (485-525), Mittelquerrohr 2 (991-1031), Querrohr vorn (1476-1516); größte freie Spannweite in y 465 mm
-Querkanal z 615 bis 640, Einführung in die rechte Seitenwand des Schranks 9 mm unter der Oberkante; Muffe des Bogens bis zur Kettenstütze vorn 15 mm frei
-Schaltschrank: x 275 bis 675, Oberkante 649, Haubendach darüber ab 692; Abstand zum Gerät 15 mm
-Ablauf: y 416 (440 hinter der Wannenmitte, 47 hinter der Tropfkante der Haube), Klemmwinkel 90° auf Rohrachse z 660, HDPE-Rohr d25 y 150 bis 371 (261 lang), Kugelhahn y 60 bis 105 (Hebel nach links), Tülle bis y 0 (Rahmenrückseite); Halter am hinteren Querrohr oben, Schelle y 165 bis 195
-Radien ub_uebergang_unten: R2 an 8 von 8 senkrechten Kanten, Fase an 6 von 6 waagerechten (12 s)
+Querkanal z 715 bis 740, Einführung in die rechte Seitenwand des Schranks 9 mm unter der Oberkante; Muffe des Bogens bis zur Kettenstütze vorn 15 mm frei
+Schaltschrank: x 275 bis 675, Oberkante 749, Haubendach darüber ab 792; Abstand zum Gerät 15 mm
+Ablauf: y 416 (440 hinter der Wannenmitte, 47 hinter der Tropfkante der Haube), Klemmwinkel 90° auf Rohrachse z 760, HDPE-Rohr d25 y 150 bis 371 (261 lang), Kugelhahn y 60 bis 105 (Hebel nach links), Tülle bis y 0 (Rahmenrückseite); Halter am hinteren Querrohr oben, Schelle y 165 bis 195
+Radien ub_uebergang_unten: R2 an 8 von 8 senkrechten Kanten, Fase an 6 von 6 waagerechten (11 s)
 Radien ub_uebergang_unten_deckel: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)
-Radien ub_kanalknoten: R2 an 11 von 11 senkrechten Kanten, Fase an 33 von 33 waagerechten (8 s)
+Radien ub_kanalknoten: R2 an 11 von 11 senkrechten Kanten, Fase an 33 von 33 waagerechten (7 s)
 Radien ub_rosette_kanal: R2 an 4 von 4 senkrechten Kanten, Fase an 12 von 12 waagerechten (4 s)
-Radien ub_abstand_hinten: R2 an 0 von 0 senkrechten Kanten, Fase an 2 von 2 waagerechten (1 s)
+Radien ub_abstand_hinten: R2 an 0 von 0 senkrechten Kanten, Fase an 2 von 2 waagerechten (2 s)
 Radien ub_abstand_vorn: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)
-Radien ub_ablauf_halter: R2 an 6 von 6 senkrechten Kanten, Fase an 11 von 24 waagerechten (15 s)
+Radien ub_ablauf_halter: R2 an 6 von 6 senkrechten Kanten, Fase an 11 von 24 waagerechten (14 s)
 Radien ub_ablauf_deckel: R2 an 4 von 4 senkrechten Kanten, Fase an 12 von 14 waagerechten (3 s)
 Wand an Bohrungen ub_uebergang_unten: ok (>= 3.0 mm)
 Wand an Bohrungen ub_uebergang_unten_deckel: ok (>= 3.0 mm)
@@ -24,6 +24,6 @@ Wand an Bohrungen ub_abstand_hinten: ok (>= 3.0 mm)
 Wand an Bohrungen ub_abstand_vorn: ok (>= 3.0 mm)
 Wand an Bohrungen ub_ablauf_halter: ok (>= 3.0 mm)
 Wand an Bohrungen ub_ablauf_deckel: ok (>= 3.0 mm)
-Bogen unten: Mitte x -30 z 650, R10 bis R35; senkrechter Kanal z 650 bis 900, Querkanal ab x -30
-Kanalknoten: x -68.45 bis 9.45, y 1412.55 bis 1479.45, z 870 bis 1076.45 (Druckhöhe 66.9 auf der Vorderseite); Träger und Kanal Y enden bei y 1437.30
+Bogen unten: Mitte x -30 z 750, R10 bis R35; senkrechter Kanal z 750 bis 1000, Querkanal ab x -30
+Kanalknoten: x -68.45 bis 9.45, y 1412.55 bis 1479.45, z 970 bis 1176.45 (Druckhöhe 66.9 auf der Vorderseite); Träger und Kanal Y enden bei y 1437.30
 Kabelkanal senkrecht außen rechts: x -65 bis -40, Übergangsteile bis x -68.45 -> Maschinenbreite höchstens 796 (Grenze 800, Portal links bis x 727,5)

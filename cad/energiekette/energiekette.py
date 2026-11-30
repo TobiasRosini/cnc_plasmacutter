@@ -83,8 +83,8 @@ P = dict(
     stuetze_vorn=(40.0, 40.0),
     stuetze_vorn_y0=1436.0,         # bis Rückseite Bein (1476) = Grundrahmen ek_stuetze_vorn_y
     stuetze_vorn_m6_z=[-20.0, -60.0],   # = Grundrahmen ek_stuetze_vorn_z
-    stuetze_vorn_uk=-170.0,         # Rahmen-z 680, über der Muffe des Kanalbogens (Unterbau)
-    stuetze_vorn_ok=50.0,           # Rahmen-z 900: darauf sitzt der Kanalknoten (statt Stützkopf)
+    stuetze_vorn_uk=-170.0,         # Rahmen-z 780, über der Muffe des Kanalbogens (Unterbau)
+    stuetze_vorn_ok=50.0,           # Rahmen-z 1000: darauf sitzt der Kanalknoten (statt Stützkopf)
     stuetze_knoten=[(-48.0, 35.0), (-32.0, 35.0)],  # M5-Nietmuttern in der Vorderwand (x, z; = Unterbau)
     stuetze_kanal_z=[-130.0, 10.0],     # M5-Nietmuttern außen für den senkrechten Kanal (= Unterbau)
     stuetze_kanal_y=[10.0, 30.0],

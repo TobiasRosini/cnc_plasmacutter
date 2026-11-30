@@ -4,8 +4,8 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 
 | Nr. | Teil | Stk. | Art | Maße (mm) | Baugruppe | Datei | Bemerkung |
 |---:|---|---:|---|---|---|---|---|
-| 001 | UT_Bein | 2 | Stahl | 710 × 40 × 40 | Untertisch |  |  |
-| 003 | UT_Bein_3 | 1 | Stahl | 710 × 40 × 40 | Untertisch |  |  |
+| 001 | UT_Bein | 2 | Stahl | 810 × 40 × 40 | Untertisch |  |  |
+| 003 | UT_Bein_3 | 1 | Stahl | 810 × 40 × 40 | Untertisch |  |  |
 | 004 | UT_Laengsrohr_oben_L | 1 | Stahl | 1436 × 40 × 40 | Untertisch |  |  |
 | 005 | UT_Laengsrohr_unten | 2 | Stahl | 1436 × 40 × 40 | Untertisch |  |  |
 | 006 | UT_Laengsrohr_oben_R | 1 | Stahl | 1436 × 40 × 40 | Untertisch |  |  |
@@ -24,7 +24,7 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 020 | flachstange_40x15 | 2 | Alu | 180 × 40 × 15 | Portal | y_portalwinkel/flachstange_40x15.step |  |
 | 021 | spannschlitten | 2 | Druck | 43 × 24 × 7 | Portal | y_portalwinkel/spannschlitten.step |  |
 | 022 | klemmplatte_fest | 2 | Druck | 48 × 40 × 6 | Portal | y_portalwinkel/klemmplatte_fest.step |  |
-| 023 | klemmplatte_schlitten | 2 | Druck | 35 × 28 × 17 | Portal | y_portalwinkel/klemmplatte_schlitten.step |  |
+| 023 | klemmplatte_schlitten | 2 | Druck | 36 × 28 × 17 | Portal | y_portalwinkel/klemmplatte_schlitten.step |  |
 | 024 | Wagen_HGH15CA | 8 | Kaufteil | 61 × 34 × 24 | Portal, X-Achse, Z-Achse |  |  |
 | 025 | winkel_fest | 1 | Druck | 180 × 94 × 52 | Portal | y_portalwinkel/winkel_fest.step |  |
 | 026 | x_klemmplatte | 2 | Druck | 40 × 36 × 5 | Portal | y_portalwinkel/x_klemmplatte.step |  |
@@ -104,18 +104,18 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 104 | ub_geraeteboden | 1 | Kaufteil | 1031 × 720 × 9 | Unterbau |  |  |
 | 106 | Plasmageraet_XPro_CUT_70CNC | 1 | Kaufteil | 515 × 370 × 215 | Unterbau |  |  |
 | 107 | Druckluft_Einheit | 1 | Kaufteil | 180 × 80 × 60 | Unterbau |  |  |
-| 108 | Schaltschrank_400x500x200 | 1 | Kaufteil | 500 × 400 × 200 | Unterbau |  |  |
+| 108 | Schaltschrank_400x600x200 | 1 | Kaufteil | 600 × 400 × 200 | Unterbau |  |  |
 | 109 | ub_kabelkanal_senkrecht | 1 | Kaufteil | 250 × 60 × 25 | Unterbau |  |  |
 | 110 | ub_kabelkanal_quer | 1 | Kaufteil | 305 × 60 × 25 | Unterbau |  |  |
-| 111 | ub_uebergang_unten | 1 | Druck | 64 × 54 × 54 | Unterbau | unterbau/ub_uebergang_unten.step |  |
-| 112 | ub_uebergang_unten_deckel | 1 | Druck | 54 × 54 × 3 | Unterbau | unterbau/ub_uebergang_unten_deckel.step |  |
-| 113 | ub_kanalknoten | 1 | Druck | 207 × 78 × 67 | Unterbau | unterbau/ub_kanalknoten.step |  |
+| 111 | ub_uebergang_unten | 1 | Druck | 64 × 53 × 53 | Unterbau | unterbau/ub_uebergang_unten.step |  |
+| 112 | ub_uebergang_unten_deckel | 1 | Druck | 53 × 53 × 3 | Unterbau | unterbau/ub_uebergang_unten_deckel.step |  |
+| 113 | ub_kanalknoten | 1 | Druck | 206 × 78 × 67 | Unterbau | unterbau/ub_kanalknoten.step |  |
 | 114 | ekx_umlenkkopf | 1 | Druck | 152 × 117 × 60 | Energieketten | energiekette/ekx_umlenkkopf.step |  |
 | 115 | ekx_distanzstueck | 1 | Druck | 80 × 44 × 14 | Energieketten | energiekette/ekx_distanzstueck.step |  |
 | 116 | ekx_mastwinkel | 1 | Druck | 106 × 94 × 38 | Energieketten | energiekette/ekx_mastwinkel.step |  |
 | 117 | ekx_schelle_einseitig | 1 | Druck | 53 × 17 × 15 | Energieketten | energiekette/ekx_schelle_einseitig.step |  |
-| 118 | UT_Bein_4 | 1 | Stahl | 710 × 40 × 40 | Untertisch |  |  |
-| 119 | ub_haube | 1 | Alu | 1031 × 664 × 551 | Unterbau | unterbau/ub_haube.step |  |
+| 118 | UT_Bein_4 | 1 | Stahl | 810 × 40 × 40 | Untertisch |  |  |
+| 119 | ub_haube | 1 | Alu | 1031 × 664 × 651 | Unterbau | unterbau/ub_haube.step |  |
 | 120 | Ablauf_Kugelhahn_Schlauch | 1 | Kaufteil | 520 × 147 × 101 | Unterbau |  |  |
 | 121 | ub_rosette_kanal | 1 | Druck | 77 × 42 × 5 | Unterbau | unterbau/ub_rosette_kanal.step |  |
 | 123 | ub_abstand_hinten | 2 | Druck | 42 × 30 × 20 | Unterbau | unterbau/ub_abstand_hinten.step |  |

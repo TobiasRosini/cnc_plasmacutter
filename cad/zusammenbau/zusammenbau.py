@@ -237,7 +237,7 @@ def main():
                  App.Placement(V(x, y, z_schiene_rahmen), r), g_y)
     # Y-Riemen: Obertrum Scheibe -> Winkel (hinten) und Winkel -> Umlenkung (vorn),
     # Rücktrum über die ganze Länge (Lage aus der Riemenscheibe)
-    sch = dya.getObject("Riemenscheibe_Y").Shape.BoundBox
+    sch = bbox(dya.getObject("Riemenscheibe_Y").Shape)   # aus Tessellierung: Shape.BoundBox ist an Rundungen zu grob
     za = z_schiene_rahmen + sch.Center.z
     ya = sch.Center.y
     teil_r = 24 * 5.0 / 3.141592653589793 / 2
@@ -297,6 +297,8 @@ def main():
     # (Koordinaten wie Grundrahmen)
     dub = fc_dok.quelle(UNTERBAU)
     g_ub = gruppe(doc, "Unterbau")
+    if doc.getObject("U_Schaltschrank_400x500x200"):        # ersetzt (Schrank 600 hoch)
+        doc.removeObject("U_Schaltschrank_400x500x200")
     for o in dub.Objects:
         if o.TypeId == "Part::Feature":
             link(doc, "U_" + o.Name, o, App.Placement(), g_ub)
