@@ -1,0 +1,73 @@
+Druckplatten (erzeugt von cad/druckplatten.py, nicht von Hand ändern)
+Bett x 0–217, y 11–220, Rand 4, Abstand 5 mm; Teile in Drucklage aus druckbarkeit.txt
+60 Teile auf 9 Platten (ASA 2, PETG 7)
+
+platte_01_asa.3mf  ASA, 4 Teile, max. Höhe 90 mm, Fläche 66 %
+     1 × x_motorbock                  -Y oben,  94 ×  84 ×  90 mm
+     1 × x_wagenkoerper               -X oben,  69 × 172 ×  60 mm
+     1 × z_kopf                       -Z oben, 110 ×  78 ×  20 mm
+     1 × z_mutterblock                +Z oben,  40 ×  46 ×  54 mm
+
+platte_02_asa.3mf  ASA, 5 Teile, max. Höhe 90 mm, Fläche 56 %
+     1 × z_halter                     +Z oben,  78 ×  50 ×  90 mm
+     1 × z_halter_oben                +Z oben,  78 ×  72 ×  15 mm
+     1 × z_klemmdeckel                -Y oben,  70 ×  60 ×  22 mm
+     1 × z_motorhalter                -Z oben,  84 ×  64 ×  53 mm
+     1 × z_traeger                    +Y oben,  70 ×  92 ×  22 mm
+
+platte_03_petg.3mf  PETG, 5 Teile, max. Höhe 106 mm, Fläche 85 %
+     1 × ekx_mastwinkel               +Z oben,  38 ×  94 × 106 mm
+     1 × ekx_schelle_einseitig        +Z oben,  53 ×  15 ×  17 mm
+     1 × klemmplatte_fest             +Z oben,  48 ×  40 ×   6 mm
+     1 × ub_ablauf_halter             -X oben, 155 × 148 ×  50 mm
+     1 × winkel_fest                  +Z oben,  52 × 180 ×  94 mm
+
+platte_04_petg.3mf  PETG, 5 Teile, max. Höhe 118 mm, Fläche 79 %
+     1 × ek_leitungsbogen_a           +X oben, 120 × 157 ×  28 mm
+     2 × ekx_leitungssockel           -Z oben,  32 ×  57 ×  15 mm
+     1 × ekx_rinnenhalter_3           +Z oben,  22 × 183 ×  28 mm
+     1 × winkel_kasten                +Z oben,  52 × 180 × 118 mm
+
+platte_05_petg.3mf  PETG, 4 Teile, max. Höhe 32 mm, Fläche 76 %
+     1 × ek_einsteckteil              +Y oben,  72 × 106 ×  32 mm
+     1 × ek_einsteckteil_links        +Y oben,  72 ×  58 ×  32 mm
+     1 × ek_leitungsbogen_b           -X oben, 120 × 157 ×  29 mm
+     1 × ekx_rinnenhalter_1           +Z oben,  20 × 183 ×  18 mm
+
+platte_06_petg.3mf  PETG, 7 Teile, max. Höhe 74 mm, Fläche 81 %
+     1 × ek_leitungsschelle           +Z oben,  57 ×  15 ×  17 mm
+     1 × ekx_distanzstueck            -Y oben,  80 ×  44 ×  14 mm
+     1 × ekx_halter                   -Y oben, 119 ×  44 ×  74 mm
+     1 × ekx_umlenkkopf               -X oben, 117 × 152 ×  60 mm
+     1 × klemmplatte_schlitten        +Z oben,  35 ×  28 ×  17 mm
+     1 × ub_ablauf_deckel             +Z oben,  50 ×  30 ×  18 mm
+     1 × y_motorhalter                -X oben,  64 × 108 ×  48 mm
+
+platte_07_petg.3mf  PETG, 3 Teile, max. Höhe 67 mm, Fläche 81 %
+     1 × ek_leitungsbogen_steg        +X oben, 107 × 130 ×   3 mm
+     1 × ub_kanalknoten               -Y oben, 206 ×  78 ×  67 mm
+     1 × y_motorhalter_l              +X oben,  64 × 108 ×  48 mm
+
+platte_08_petg.3mf  PETG, 10 Teile, max. Höhe 64 mm, Fläche 73 %
+     1 × ek_halter_y                  +Z oben,  66 ×  52 ×  20 mm
+     1 × ek_verbindungsplatte         +Z oben,  90 ×  60 ×  15 mm
+     1 × ekx_ablagehalter             +X oben,  64 ×  22 ×  40 mm
+     1 × ekx_anschlussdose            +Z oben,  50 ×  68 ×  37 mm
+     1 × ekx_anschlussdose_deckel     +Z oben,  50 ×  68 ×   3 mm
+     1 × ekx_rinnenhalter_2           +Z oben,  20 × 183 ×  18 mm
+     2 × x_klemmplatte                +Y oben,  36 ×  40 ×   5 mm
+     1 × y_umlenkhalter               +Y oben,  97 ×  48 ×  64 mm
+     1 × y_umlenkhalter_l             +Y oben,  97 ×  48 ×  64 mm
+
+platte_09_petg.3mf  PETG, 17 Teile, max. Höhe 64 mm, Fläche 54 %
+     4 × ek_leitungsschelle           +Z oben,  57 ×  15 ×  17 mm
+     1 × ek_stuetzen_kopf             -Z oben,  40 ×  60 ×  40 mm
+     1 × ekx_stopfen                  +Z oben,  25 ×  36 ×  16 mm
+     1 × klemmplatte_fest             +Z oben,  48 ×  40 ×   6 mm
+     1 × klemmplatte_schlitten        +Z oben,  35 ×  28 ×  17 mm
+     2 × spannschlitten               +Z oben,  43 ×  24 ×   7 mm
+     2 × ub_abstand_hinten            +X oben,  30 ×  42 ×  20 mm
+     2 × ub_abstand_vorn              -Z oben,  20 ×  30 ×  16 mm
+     1 × ub_rosette_kanal             +X oben,  77 ×  42 ×   5 mm
+     1 × ub_uebergang_unten           -Y oben,  53 ×  53 ×  64 mm
+     1 × ub_uebergang_unten_deckel    +Y oben,  53 ×  53 ×   3 mm

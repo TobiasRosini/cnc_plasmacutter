@@ -18,7 +18,7 @@ Kompakter, rollbarer CNC-Plasmaschneidtisch für die Werkstatt (Verfahrbereich D
   - einzeln: `python3 cad/live.py cad/<baugruppe>/<baugruppe>.py`
   - komplett: `python3 cad/alles.py` (Reihenfolge und Abhängigkeiten im Kopf des Skripts; `--ab <schritt>`, einzelne Schritte als Argumente, `--zusammenfassung`)
   - `live.py` fällt ohne FreeCAD auf headless zurück; so gespeicherte FCStd haben keine GuiDocument.xml (keine Farben) und `teilenummern.py` verliert die Materialspalte. `teilenummern.py` daher nur mit GUI, `alles.py` bricht ohne GUI ab.
-- Generiert, nicht von Hand ändern: `*.FCStd`, `*.step`, `*.stl`, `pruefung.txt`, `zuschnitt.txt`, `montage.txt`, `cad/stueckliste.md`, `cad/normteile.md`, `cad/halbzeuge.md`, `cad/teilenummern.json` (vergebene Nummern bleiben fest). Normteile und Halbzeuge: `python3 cad/normteile.py`, `python3 cad/halbzeuge.py` (ohne FreeCAD, nach der Stückliste).
+- Generiert, nicht von Hand ändern: `*.FCStd`, `*.step`, `*.stl`, `pruefung.txt`, `zuschnitt.txt`, `montage.txt`, `cad/stueckliste.md`, `cad/normteile.md`, `cad/halbzeuge.md`, `cad/druckplatten/`, `cad/teilenummern.json` (vergebene Nummern bleiben fest). Normteile, Halbzeuge und Druckplatten: `python3 cad/normteile.py`, `python3 cad/halbzeuge.py`, `python3 cad/druckplatten.py` (ohne FreeCAD, nach der Stückliste).
 - Druckteile: Radien/Fasen über `fc_dok.sexy()` mit den Nachbarn aus dem Zusammenbau (siehe `cad/README.md`); Drucklage aus `cad/druckbarkeit.txt`, bei neuer Drucklage zuerst `pruefe_druck.py`.
 
 ## Koordinaten
