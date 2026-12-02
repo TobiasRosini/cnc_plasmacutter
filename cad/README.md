@@ -11,6 +11,10 @@ Beschriftung im Zusammenbau. Vergebene Nummern bleiben in `cad/teilenummern.json
 
 Schrauben, Muttern, Nietmuttern und Scheiben stehen in `cad/normteile.md` (`python3 cad/normteile.py`), Einkauf und Zuschnitt der Halbzeuge in `cad/halbzeuge.md` (`python3 cad/halbzeuge.py`, nach der Stückliste).
 
+## Einpressmuster Muttern
+
+`python3 cad/live.py cad/einpressmuster/einpressmuster.py` erzeugt je Gewindegröße (M3, M4, M5, M6, M8, M12) eine Leiste mit drei Sechskanttaschen: 1 Punkt = aktuelles Maß der Taschen in den Teilen, 2 Punkte 0,1 mm enger, 3 Punkte 0,2 mm enger (`pruefung.txt`). Die Stufe, bei der die Mutter sicher hält, wird in `fc_dok.MUTTER` und den `*_mutter_sw`-Parametern der Teileskripte übernommen.
+
 ## Druckplatten
 
 `python3 cad/druckplatten.py` (ohne FreeCAD, nach Stückliste und `druckbarkeit.txt`) legt alle Druckteile in ihre Drucklage und verteilt sie auf Platten für den Klipper-Drucker in OrcaSlicer (Bett x 0–217, y 11–220): je Platte eine 3MF in `cad/druckplatten/`, Übersicht mit Teilen, Material und Höhe in `cad/druckplatten/druckplatten.txt`. Material je Teil in `MATERIAL` im Skript (Rest PETG, Teile am Brenner ASA). Eine STL mit mehreren Körpern (z. B. die drei Rinnenhalter) wird in einzelne Teile zerlegt. In Orca die 3MF öffnen (nur Geometrie), Drucker, Filament und Prozess wählen, slicen.

@@ -1,0 +1,8 @@
+Einpressmuster Muttern: Stufe 1 Punkt = aktuell, 2 Punkte = -0,1, 3 Punkte = -0,2 mm
+M3   Tiefe 2.7, Bohrung 3.4, SW 5.70 / 5.60 / 5.50   Leiste 32 × 18 × 4.7 mm
+M4   Tiefe 3.5, Bohrung 4.5, SW 7.20 / 7.10 / 7.00   Leiste 37 × 19 × 5.5 mm
+M5   Tiefe 4.3, Bohrung 5.5, SW 8.20 / 8.10 / 8.00   Leiste 40 × 20 × 6.3 mm
+M6   Tiefe 5.3, Bohrung 6.6, SW 10.20 / 10.10 / 10.00   Leiste 47 × 22 × 7.3 mm
+M8   Tiefe 6.5, Bohrung 9.0, SW 13.20 / 13.10 / 13.00   Leiste 58 × 25 × 8.5 mm
+M12  Tiefe 4.6, Bohrung 12.5, SW 17.40 / 17.30 / 17.20   Leiste 72 × 30 × 6.6 mm
+Platte 174 × 58 mm, alle Leisten gültig: True
