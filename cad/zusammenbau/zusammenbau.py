@@ -65,6 +65,7 @@ def gruppe(doc, name):
     m = doc.getObject("Maschine")
     if m is not None and g not in m.Group:
         m.addObject(g)
+    g.Visibility = True             # von Hand ausgeblendete Gruppen wieder zeigen
     return g
 
 
@@ -72,6 +73,7 @@ def link(doc, name, ziel, placement, grp):
     o = fc_dok.objekt(doc, "App::Link", name)
     o.setLink(ziel)
     o.LinkPlacement = placement
+    o.Visibility = True
     if o not in grp.Group:
         grp.addObject(o)
     return o
