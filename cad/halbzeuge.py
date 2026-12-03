@@ -30,6 +30,7 @@ STANGEN = {
     "Stahl-Vierkantrohr 20 × 20 × 2": ("Stahl", rohr(20, 20, 2), 6000.0),
     "Flachstahl 50 × 3": ("Stahl", 150.0, 6000.0),
     "Flachstahl 50 × 5": ("Stahl", 250.0, 6000.0),
+    "Flachstahl 80 × 5": ("Stahl", 400.0, 6000.0),
     "Flachstahl 80 × 10": ("Stahl", 800.0, 6000.0),
     "Gewindestange M16": ("Stahl", 157.0, 1000.0),
     "Alu-Rechteckrohr 80 × 40 × 4": ("Alu", rohr(80, 40, 4), 1000.0),
@@ -43,7 +44,6 @@ STANGEN = {
 }
 # Tafeln: Name -> (Werkstoff, Dicke mm, Format l × b mm, None = Zuschnitt auf Maß)
 TAFELN = {
-    "Stahlblech 5": ("Stahl", 5.0, (1250.0, 625.0)),
     "Stahlblech 3": ("Stahl", 3.0, (1250.0, 625.0)),
     "Stahlblech 1": ("Stahl", 1.0, (100.0, 100.0)),
     "Alu-Platte 12": ("Alu", 12.0, (500.0, 150.0)),
@@ -60,7 +60,7 @@ TEILE = [
     (r"OR_Spritzschutz|x_schutzstreifen", "Flachstahl 50 × 3", None, None, ""),
     (r"auflageleiste", "Flachstahl 50 × 5", None, None, ""),
     (r"UT_Stellfuss_M16", "Gewindestange M16", 200.0, None, "unten Mutter M16 aufschweißen"),
-    (r"kammtraeger", "Stahlblech 5", None, None, "lasern oder von Hand schneiden"),
+    (r"kammtraeger", "Flachstahl 80 × 5", None, None, "Schlitze 5,5 × 13 im Raster 25"),
     (r"schutzleiste", "Stahlblech 3", None, None, "lasern oder von Hand schneiden"),
     (r"y_ref_fahne(_rechts)?", "Stahlblech 3", None, (61.0, 32.0), "abgekantet, Zuschnitt ungefähr"),
     (r"z_ref_fahne", "Stahlblech 3", None, None, ""),

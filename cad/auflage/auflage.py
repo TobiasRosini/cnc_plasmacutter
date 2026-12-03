@@ -3,7 +3,7 @@
 Werkstückauflage in der Wanne: Kammträger und Auflageleisten (Opferleisten), lose
 gesteckt, ohne Schrauben im Wasser.
 
-- Kammträger: Stahlblech 5 mm hochkant, längs (Y) auf dem Wannenboden. Sie kreuzen
+- Kammträger: Flachstahl 80 x 5 hochkant, längs (Y) auf dem Wannenboden. Sie kreuzen
   alle Querrohre des Wannenkäfigs, die Last geht durch den PE-Boden direkt in die
   Rohre. Oben Schlitze im Raster 25 mm; normal steckt man jede zweite Position
   (Teilung 50), für kleine Teile alle. Unten Aussparungen für Wasser und Schlamm,
@@ -39,13 +39,13 @@ P = dict(
     wasser_z=-15.0,
     ablauf_d=32.0,
     # Kammträger
-    kt_t=5.0,                   # Blech 5 (Tafel vorhanden, seit 03.12.2026)
+    kt_t=5.0,                   # Flachstahl 80 x 5 (seit 03.12.2026)
     kt_x=[-200.0, 0.0, 200.0],
     kt_l=1080.0,
-    kt_oben=-30.0,
+    kt_oben=-37.0,              # Boden -117 + Flach 80
     kt_fase=10.0,               # unten an den Enden (Rundung Boden/Wand R8)
     schlitz_b=5.5,              # Leisten 5 + 0,5 Luft
-    schlitz_t=20.0,
+    schlitz_t=13.0,             # Leisten-OK = Rahmen-OK: -37 - 13 + 50 = 0
     raster=25.0,
     n_raster=43,                # y -525 ... 525
     aussparung=(60.0, 15.0),    # Länge, Höhe unten

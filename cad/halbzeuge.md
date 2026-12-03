@@ -13,6 +13,7 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). S
 | Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 2 × 6000 mm | 12.8 kg |
 | Flachstahl 50 × 3 | 3.18 m | 1 × 6000 mm | 3.7 kg |
 | Flachstahl 50 × 5 | 11.53 m | 2 × 6000 mm | 22.6 kg |
+| Flachstahl 80 × 5 | 3.24 m | 1 × 6000 mm | 10.2 kg |
 | Flachstahl 80 × 10 | 0.92 m | 1 × 6000 mm | 5.8 kg |
 | Gewindestange M16 | 0.80 m | 1 × 1000 mm | 1.0 kg |
 | Alu-Rechteckrohr 80 × 40 × 4 | 0.90 m | 1 × 1000 mm | 2.2 kg |
@@ -23,14 +24,13 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). S
 | Alu-U-Profil 20 × 60 × 20 × 2 | 1.39 m | 1 × 2000 mm | 0.7 kg |
 | PVC-Kabelkanal 40 × 40 | 0.58 m | 1 × 2000 mm | – |
 | PVC-Kabelkanal 25 × 60 | 0.56 m | 1 × 2000 mm | – |
-| Stahlblech 5 | 0.28 m² | 1 × 1250 × 625 mm | 11.1 kg |
 | Stahlblech 3 | 0.25 m² | 1 × 1250 × 625 mm | 6.0 kg |
 | Stahlblech 1 | 0.00 m² | 1 × 100 × 100 mm | 0.0 kg |
 | Alu-Platte 12 | 0.04 m² | 1 × 500 × 150 mm | 1.4 kg |
 | Alu-Blech 0,5 | 2.03 m² | 1 × 2000 × 1250 mm | 2.7 kg |
 | Siebdruckplatte 9 | 0.74 m² | Zuschnitt auf Maß | 4.5 kg |
 
-Masse netto: Stahl 115 kg, Alu 10 kg.
+Masse netto: Stahl 114 kg, Alu 10 kg.
 
 ## Zuschnitt
 
@@ -125,6 +125,16 @@ Schnittplan (Schnitt 3 mm):
 
 - Stange 1: 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524, Rest 203
 - Stange 2: 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524, Rest 203
+
+### Flachstahl 80 × 5
+
+| Teil | Länge mm | Stk | Bemerkung |
+|---|---:|---:|---|
+| kammtraeger | 1080 | 3 | Schlitze 5,5 × 13 im Raster 25 |
+
+Schnittplan (Schnitt 3 mm):
+
+- Stange 1: 1080 + 1080 + 1080, Rest 2751
 
 ### Flachstahl 80 × 10
 
@@ -231,12 +241,6 @@ Schnittplan (Schnitt 3 mm):
 Schnittplan (Schnitt 3 mm):
 
 - Stange 1: 305 + 250, Rest 1439
-
-### Stahlblech 5
-
-| Teil | Zuschnitt mm | Stk | Bemerkung |
-|---|---:|---:|---|
-| kammtraeger | 1080 × 87 | 3 | lasern oder von Hand schneiden |
 
 ### Stahlblech 3
 
