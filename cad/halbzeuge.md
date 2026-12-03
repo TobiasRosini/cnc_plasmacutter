@@ -1,19 +1,19 @@
 # Halbzeuge: Einkauf und Zuschnitt
 
-Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). Lagerlängen und Tafelformate sind Annahmen für den Transport im Auto und beim Händler zu prüfen; viele Händler sägen auch direkt nach dem Schnittplan. Rahmen: **Oberrahmen 40 × 40 × 3, Untertisch 40 × 40 × 2**.
+Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). Stahl kommt beim Händler in 6-m-Stangen; Alu-Lagerlängen und Tafelformate sind Annahmen für den Transport im Auto und beim Händler zu prüfen; viele Händler sägen auch direkt nach dem Schnittplan. Rahmen: **Oberrahmen 40 × 40 × 3, Untertisch 40 × 40 × 2**.
 
 ## Einkaufsliste
 
 | Halbzeug | Bedarf netto | Bestellen | Masse netto |
 |---|---:|---|---:|
-| Stahl-Rechteckrohr 40 × 40 × 3 | 3.75 m | 2 × 3000 mm | 13.1 kg |
-| Stahl-Rechteckrohr 40 × 40 × 2 | 13.04 m | 5 × 3000 mm | 31.1 kg |
-| Stahl-Rechteckrohr 80 × 40 × 4 | 0.64 m | 1 × 1000 mm | 4.5 kg |
-| Stahl-Rechteckrohr 40 × 20 × 2 | 1.63 m | 1 × 3000 mm | 2.9 kg |
-| Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 5 × 3000 mm | 12.8 kg |
-| Flachstahl 50 × 3 | 3.18 m | 2 × 3000 mm | 3.7 kg |
-| Flachstahl 50 × 5 | 11.53 m | 5 × 3000 mm | 22.6 kg |
-| Flachstahl 80 × 10 | 0.92 m | 1 × 1000 mm | 5.8 kg |
+| Stahl-Rechteckrohr 40 × 40 × 3 | 3.75 m | 1 × 6000 mm | 13.1 kg |
+| Stahl-Rechteckrohr 40 × 40 × 2 | 13.04 m | 3 × 6000 mm | 31.1 kg |
+| Stahl-Rechteckrohr 80 × 40 × 4 | 0.64 m | 1 × 6000 mm | 4.5 kg |
+| Stahl-Rechteckrohr 40 × 20 × 2 | 1.63 m | 1 × 6000 mm | 2.9 kg |
+| Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 2 × 6000 mm | 12.8 kg |
+| Flachstahl 50 × 3 | 3.18 m | 1 × 6000 mm | 3.7 kg |
+| Flachstahl 50 × 5 | 11.53 m | 2 × 6000 mm | 22.6 kg |
+| Flachstahl 80 × 10 | 0.92 m | 1 × 6000 mm | 5.8 kg |
 | Gewindestange M16 | 0.80 m | 1 × 1000 mm | 1.0 kg |
 | Alu-Rechteckrohr 80 × 40 × 4 | 0.90 m | 1 × 1000 mm | 2.2 kg |
 | Alu-Rechteckrohr 40 × 20 × 2 | 0.75 m | 1 × 1000 mm | 0.5 kg |
@@ -44,8 +44,7 @@ Masse netto: Stahl 115 kg, Alu 10 kg.
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 1556 + 640, Rest 798
-- Stange 2: 1556, Rest 1441
+- Stange 1: 1556 + 1556 + 640, Rest 2239
 
 ### Stahl-Rechteckrohr 40 × 40 × 2
 
@@ -64,11 +63,9 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 1436 + 1436, Rest 122
-- Stange 2: 1436 + 1436, Rest 122
-- Stange 3: 810 + 810 + 810 + 220, Rest 338
-- Stange 4: 810 + 640 + 640 + 640, Rest 258
-- Stange 5: 640 + 640 + 640, Rest 1071
+- Stange 1: 1436 + 1436 + 1436 + 1436 + 220, Rest 21
+- Stange 2: 810 + 810 + 810 + 810 + 640 + 640 + 640 + 640, Rest 176
+- Stange 3: 640 + 640, Rest 4714
 
 ### Stahl-Rechteckrohr 80 × 40 × 4
 
@@ -78,7 +75,7 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 640, Rest 357
+- Stange 1: 640, Rest 5357
 
 ### Stahl-Rechteckrohr 40 × 20 × 2
 
@@ -89,7 +86,7 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 1445 + 188, Rest 1361
+- Stange 1: 1445 + 188, Rest 4361
 
 ### Stahl-Vierkantrohr 20 × 20 × 2
 
@@ -104,11 +101,8 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 1235 + 1235 + 60 + 60 + 60 + 60 + 60 + 60, Rest 146
-- Stange 2: 1235 + 1235, Rest 524
-- Stange 3: 600 + 600 + 600 + 600, Rest 588
-- Stange 4: 600 + 600 + 600 + 600, Rest 588
-- Stange 5: 600 + 600, Rest 1794
+- Stange 1: 1235 + 1235 + 1235 + 1235 + 600 + 60 + 60 + 60 + 60 + 60 + 60, Rest 66
+- Stange 2: 600 + 600 + 600 + 600 + 600 + 600 + 600 + 600 + 600, Rest 573
 
 ### Flachstahl 50 × 3
 
@@ -119,8 +113,7 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 1280 + 1280, Rest 434
-- Stange 2: 620, Rest 2377
+- Stange 1: 1280 + 1280 + 620, Rest 2811
 
 ### Flachstahl 50 × 5
 
@@ -130,11 +123,8 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 2: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 3: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 4: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 5: 524 + 524, Rest 1946
+- Stange 1: 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524, Rest 203
+- Stange 2: 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524 + 524, Rest 203
 
 ### Flachstahl 80 × 10
 
@@ -144,7 +134,7 @@ Schnittplan (Schnitt 3 mm):
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 230 + 230 + 230 + 230, Rest 68
+- Stange 1: 230 + 230 + 230 + 230, Rest 5068
 
 ### Gewindestange M16
 
