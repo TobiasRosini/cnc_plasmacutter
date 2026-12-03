@@ -13,8 +13,8 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 008 | UT_Querrohr_unten | 4 | Stahl | 640 × 40 × 40 | Untertisch |  |  |
 | 009 | wannenkaefig | 1 | Stahl | 1235 × 640 × 100 | Untertisch | wannenkaefig/wannenkaefig.step |  |
 | 011 | Wanne | 1 | Stahl (Wanne) | 1194 × 597 × 119 | Untertisch |  |  |
-| 012 | kammtraeger | 3 | Stahl | 1080 × 87 × 3 | Untertisch | auflage/kammtraeger.step |  |
-| 013 | auflageleiste | 22 | Stahl | 524 × 50 × 3 | Untertisch | auflage/auflageleiste.step |  |
+| 012 | kammtraeger | 3 | Stahl | 1080 × 87 × 5 | Untertisch | auflage/kammtraeger.step |  |
+| 013 | auflageleiste | 22 | Stahl | 524 × 50 × 5 | Untertisch | auflage/auflageleiste.step |  |
 | 014 | Schiene_HGR15_1300 | 2 | Kaufteil | 1300 × 15 × 15 | Oberrahmen |  |  |
 | 015 | OR_Laengstraeger_L | 1 | Stahl | 1556 × 40 × 40 | Oberrahmen |  |  |
 | 016 | OR_Laengstraeger_R | 1 | Stahl | 1556 × 40 × 40 | Oberrahmen |  |  |

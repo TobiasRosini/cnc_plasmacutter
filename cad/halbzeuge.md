@@ -11,7 +11,8 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | Stahl-Rechteckrohr 80 × 40 × 4 | 0.64 m | 1 × 1000 mm | 4.5 kg |
 | Stahl-Rechteckrohr 40 × 20 × 2 | 1.63 m | 1 × 3000 mm | 2.9 kg |
 | Stahl-Vierkantrohr 20 × 20 × 2 | 11.30 m | 5 × 3000 mm | 12.8 kg |
-| Flachstahl 50 × 3 | 14.71 m | 6 × 3000 mm | 17.3 kg |
+| Flachstahl 50 × 3 | 3.18 m | 2 × 3000 mm | 3.7 kg |
+| Flachstahl 50 × 5 | 11.53 m | 5 × 3000 mm | 22.6 kg |
 | Flachstahl 80 × 10 | 0.92 m | 1 × 1000 mm | 5.8 kg |
 | Gewindestange M16 | 0.80 m | 1 × 1000 mm | 1.0 kg |
 | Alu-Rechteckrohr 80 × 40 × 4 | 0.90 m | 1 × 1000 mm | 2.2 kg |
@@ -22,13 +23,14 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). L
 | Alu-U-Profil 20 × 60 × 20 × 2 | 1.39 m | 1 × 2000 mm | 0.7 kg |
 | PVC-Kabelkanal 40 × 40 | 0.58 m | 1 × 2000 mm | – |
 | PVC-Kabelkanal 25 × 60 | 0.56 m | 1 × 2000 mm | – |
-| Stahlblech 3 | 0.53 m² | 1 × 1250 × 625 mm | 12.6 kg |
+| Stahlblech 5 | 0.28 m² | 1 × 1250 × 625 mm | 11.1 kg |
+| Stahlblech 3 | 0.25 m² | 1 × 1250 × 625 mm | 6.0 kg |
 | Stahlblech 1 | 0.00 m² | 1 × 100 × 100 mm | 0.0 kg |
 | Alu-Platte 12 | 0.04 m² | 1 × 500 × 150 mm | 1.4 kg |
 | Alu-Blech 0,5 | 2.03 m² | 1 × 2000 × 1250 mm | 2.7 kg |
 | Siebdruckplatte 9 | 0.74 m² | Zuschnitt auf Maß | 4.5 kg |
 
-Masse netto: Stahl 101 kg, Alu 10 kg.
+Masse netto: Stahl 115 kg, Alu 10 kg.
 
 ## Zuschnitt
 
@@ -114,16 +116,25 @@ Schnittplan (Schnitt 3 mm):
 |---|---:|---:|---|
 | OR_Spritzschutz | 1280 | 2 |  |
 | x_schutzstreifen | 620 | 1 |  |
-| auflageleiste | 524 | 22 |  |
 
 Schnittplan (Schnitt 3 mm):
 
 - Stange 1: 1280 + 1280, Rest 434
-- Stange 2: 620 + 524 + 524 + 524 + 524, Rest 269
+- Stange 2: 620, Rest 2377
+
+### Flachstahl 50 × 5
+
+| Teil | Länge mm | Stk | Bemerkung |
+|---|---:|---:|---|
+| auflageleiste | 524 | 22 |  |
+
+Schnittplan (Schnitt 3 mm):
+
+- Stange 1: 524 + 524 + 524 + 524 + 524, Rest 365
+- Stange 2: 524 + 524 + 524 + 524 + 524, Rest 365
 - Stange 3: 524 + 524 + 524 + 524 + 524, Rest 365
 - Stange 4: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 5: 524 + 524 + 524 + 524 + 524, Rest 365
-- Stange 6: 524 + 524 + 524, Rest 1419
+- Stange 5: 524 + 524, Rest 1946
 
 ### Flachstahl 80 × 10
 
@@ -231,11 +242,16 @@ Schnittplan (Schnitt 3 mm):
 
 - Stange 1: 305 + 250, Rest 1439
 
-### Stahlblech 3
+### Stahlblech 5
 
 | Teil | Zuschnitt mm | Stk | Bemerkung |
 |---|---:|---:|---|
 | kammtraeger | 1080 × 87 | 3 | lasern oder von Hand schneiden |
+
+### Stahlblech 3
+
+| Teil | Zuschnitt mm | Stk | Bemerkung |
+|---|---:|---:|---|
 | schutzleiste | 1080 × 115 | 2 | lasern oder von Hand schneiden |
 | y_ref_fahne | 61 × 32 | 1 | abgekantet, Zuschnitt ungefähr |
 | y_ref_fahne_rechts | 61 × 32 | 1 | abgekantet, Zuschnitt ungefähr |

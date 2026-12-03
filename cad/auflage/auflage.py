@@ -3,7 +3,7 @@
 Werkstückauflage in der Wanne: Kammträger und Auflageleisten (Opferleisten), lose
 gesteckt, ohne Schrauben im Wasser.
 
-- Kammträger: Stahlblech 3 mm hochkant, längs (Y) auf dem Wannenboden. Sie kreuzen
+- Kammträger: Stahlblech 5 mm hochkant, längs (Y) auf dem Wannenboden. Sie kreuzen
   alle Querrohre des Wannenkäfigs, die Last geht durch den PE-Boden direkt in die
   Rohre. Oben Schlitze im Raster 25 mm; normal steckt man jede zweite Position
   (Teilung 50), für kleine Teile alle. Unten Aussparungen für Wasser und Schlamm,
@@ -12,7 +12,7 @@ gesteckt, ohne Schrauben im Wasser.
   wände, lose auf dem Wannenboden zwischen Bördel und Leistenenden. Der PE-Bördel liegt
   über dem Wasser und 1 mm unter dem Blech; am Rand trifft Strahl und Schlacke so Stahl.
   Dazu Softlimit X (schnitt_x): nie direkt über dem Bördel schneiden.
-- Auflageleisten: Flachstahl 50 x 3, quer (X), 524 lang (zwischen den Schutzleisten).
+- Auflageleisten: Flachstahl 50 x 5, quer (X), 524 lang (zwischen den Schutzleisten).
   Oberkante 1 mm über dem Bördel = Rahmenoberkante = Blechunterseite. Bis auf die
   obersten 15 mm stehen sie im Wasser.
 
@@ -39,19 +39,19 @@ P = dict(
     wasser_z=-15.0,
     ablauf_d=32.0,
     # Kammträger
-    kt_t=3.0,
+    kt_t=5.0,                   # Blech 5 (Tafel vorhanden, seit 03.12.2026)
     kt_x=[-200.0, 0.0, 200.0],
     kt_l=1080.0,
     kt_oben=-30.0,
     kt_fase=10.0,               # unten an den Enden (Rundung Boden/Wand R8)
-    schlitz_b=3.5,
+    schlitz_b=5.5,              # Leisten 5 + 0,5 Luft
     schlitz_t=20.0,
     raster=25.0,
     n_raster=43,                # y -525 ... 525
     aussparung=(60.0, 15.0),    # Länge, Höhe unten
     aussparung_y=[0.0, -220.0, 220.0, -440.0, 440.0],   # zwischen den Käfig-Querrohren
     # Auflageleisten
-    l_t=3.0,
+    l_t=5.0,                    # Flachstahl 50 x 5 (seit 03.12.2026, 50 x 3 nicht lieferbar)
     l_h=50.0,
     l_x=524.0,                  # 3 mm Luft zu den Schutzleisten
     l_teilung=2,                # jede zweite Rasterposition
