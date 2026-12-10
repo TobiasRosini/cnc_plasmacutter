@@ -8,6 +8,9 @@ Stufen je Größe (Markierung: Punkte vorn auf der Oberseite):
   1 Punkt   = aktuelles Maß der Taschen in den Teilen
   2 Punkte  = 0,1 mm enger
   3 Punkte  = 0,2 mm enger
+Ergebnis erster Druck (Dez. 2026): 3 Punkte klemmt, außer M5 und M12 (zu lose).
+Die Werte sind in fc_dok.MUTTER übernommen; ein neuer Druck prüft damit Stufe 1
+gegen die neuen Maße.
 Taschen von oben offen, Achse senkrecht (wie die meisten Einpresstaschen), darunter
 Boden 2 mm mit Durchgangsbohrung. Taschentiefe wie in den Teilen.
 
@@ -36,8 +39,8 @@ GROESSEN = [
     ("M4", fc_dok.MUTTER[4][0], fc_dok.MUTTER[4][1], 4.5),
     ("M5", fc_dok.MUTTER[5][0], fc_dok.MUTTER[5][1], 5.5),
     ("M6", fc_dok.MUTTER[6][0], fc_dok.MUTTER[6][1], 6.6),
-    ("M8", 13.2, 6.5, 9.0),          # y_antrieb m8_mutter_sw / _tiefe
-    ("M12", 17.4, 4.6, 12.5),        # z_achse: Mutter M12 × 1 des Schalters LJ12A3
+    ("M8", fc_dok.MUTTER[8][0], fc_dok.MUTTER[8][1], 9.0),     # y_antrieb
+    ("M12", fc_dok.MUTTER[12][0], fc_dok.MUTTER[12][1], 12.5), # z_achse: Mutter M12 × 1 des LJ12A3
 ]
 STUFEN = [0.0, -0.1, -0.2]           # gegen das aktuelle Maß
 BODEN = 2.0

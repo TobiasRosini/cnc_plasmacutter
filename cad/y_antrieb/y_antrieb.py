@@ -41,10 +41,10 @@ P = dict(
     m6_senk_tiefe=4.0,
     basis_loecher=[(-10.0, -52.0), (10.0, -52.0), (-10.0, -14.0), (10.0, -14.0)],
     m5_durchgang=5.5,
-    m5_mutter_sw=8.2,
+    m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
     achse_d=8.4,
-    m8_mutter_sw=13.2,
+    m8_mutter_sw=fc_dok.MUTTER[8][0],
     m8_mutter_tiefe=6.5,
     # Motor
     motor_laenge=76.0,          # NEMA23 ca. 1,9 Nm (statt 3 Nm, 112 mm)

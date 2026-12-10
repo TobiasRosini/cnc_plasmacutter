@@ -114,7 +114,7 @@ P = dict(
     m5_kern=4.2,
     m5_senk_d=9.5,
     m5_senk_tiefe=5.5,
-    m5_mutter_sw=8.2,
+    m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
     m4_durchgang=4.5,
     m4_kern=3.3,
@@ -409,7 +409,7 @@ def halter_oben(g):
         s = s.cut(zyl(P["m5_senk_d"], P["m5_senk_tiefe"] + 1, x, y, o1 - P["m5_senk_tiefe"]))
     sx, sy = P["sk_schalter"]
     s = s.cut(zyl(12.2, o1 - o0 + 2, sx, sy, o0 - 1))
-    s = s.cut(sechskant(17.4, 4.6, sx, sy, o1 - 4.5))                # Mutter M12 eingepresst
+    s = s.cut(sechskant(*fc_dok.MUTTER[12], sx, sy, o1 - 4.5))        # Mutter M12 × 1 eingepresst
     return s.removeSplitter()
 
 

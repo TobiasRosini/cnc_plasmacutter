@@ -10,11 +10,11 @@ Schaltschrank: x 275 bis 675, Oberkante 749, Haubendach darüber ab 792; Abstand
 Ablauf: y 416 (440 hinter der Wannenmitte, 47 hinter der Tropfkante der Haube), Klemmwinkel 90° auf Rohrachse z 760, HDPE-Rohr d25 y 150 bis 371 (261 lang), Kugelhahn y 60 bis 105 (Hebel nach links), Tülle bis y 0 (Rahmenrückseite); Halter am hinteren Querrohr oben, Schelle y 165 bis 195
 Radien ub_uebergang_unten: R2 an 8 von 8 senkrechten Kanten, Fase an 6 von 6 waagerechten (11 s)
 Radien ub_uebergang_unten_deckel: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)
-Radien ub_kanalknoten: R2 an 11 von 11 senkrechten Kanten, Fase an 33 von 33 waagerechten (8 s)
+Radien ub_kanalknoten: R2 an 11 von 11 senkrechten Kanten, Fase an 33 von 33 waagerechten (7 s)
 Radien ub_rosette_kanal: R2 an 4 von 4 senkrechten Kanten, Fase an 12 von 12 waagerechten (4 s)
 Radien ub_abstand_hinten: R2 an 0 von 0 senkrechten Kanten, Fase an 2 von 2 waagerechten (1 s)
 Radien ub_abstand_vorn: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)
-Radien ub_ablauf_halter: R2 an 6 von 6 senkrechten Kanten, Fase an 11 von 24 waagerechten (14 s)
+Radien ub_ablauf_halter: R2 an 6 von 6 senkrechten Kanten, Fase an 11 von 24 waagerechten (13 s)
 Radien ub_ablauf_deckel: R2 an 4 von 4 senkrechten Kanten, Fase an 12 von 14 waagerechten (3 s)
 Wand an Bohrungen ub_uebergang_unten: ok (>= 3.0 mm)
 Wand an Bohrungen ub_uebergang_unten_deckel: ok (>= 3.0 mm)
