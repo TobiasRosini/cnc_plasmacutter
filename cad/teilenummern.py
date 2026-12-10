@@ -239,6 +239,8 @@ def main():
         if g.TypeId != "App::DocumentObjectGroup":
             continue
         for o in g.Group:
+            if o.TypeId == "App::DocumentObjectGroup":
+                continue                    # Untergruppe: zählt als eigene Baugruppe
             ziel = o.getLinkedObject(True) if o.TypeId == "App::Link" else o
             if ziel is None or any(a in ziel.Name for a in AUSLASSEN):
                 continue
