@@ -192,8 +192,14 @@ def fest(shape):
     return s.transformGeometry(m)
 
 
-# Muttern (Schlüsselweite + Druckspiel, Höhe + Spiel) für Taschen in Druckteilen
-MUTTER = {3: (5.7, 2.7), 4: (7.2, 3.5), 5: (8.2, 4.3), 6: (10.2, 5.3)}
+# Muttern: (Schlüsselweite der Tasche, Taschenhöhe) für eingepresste Muttern in
+# Druckteilen. Schlüsselweiten aus dem Einpressmuster (cad/einpressmuster, Dez. 2026):
+# Klemmpassung = Stufe 3 Punkte (Modell-SW 0,2 unter dem alten Maß), bei M5 und M12
+# war das noch zu lose (gedruckte Tasche ca. 0,1–0,15 kleiner als im Modell, gemessen
+# M5 7,9 bei Mutter 7,83, M12 17,05 bei Mutter 16,85), dort 0,1 bzw. 0,2 enger.
+# Alle Teileskripte nehmen ihre *_mutter_sw von hier.
+MUTTER = {3: (5.5, 2.7), 4: (7.0, 3.5), 5: (7.9, 4.3), 6: (10.0, 5.3),
+          8: (13.0, 6.5), 12: (17.0, 4.6)}
 
 
 def mutter(m, p, achse, schlitz=None, laenge=0.0):

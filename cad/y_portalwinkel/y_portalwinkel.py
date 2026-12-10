@@ -94,7 +94,7 @@ P = dict(
     m6_durchgang=6.4,
     m6_senk_d=11.0,
     m6_senk_tiefe=4.0,
-    m6_mutter_sw=10.2,          # SW10 + Druckspiel
+    m6_mutter_sw=fc_dok.MUTTER[6][0],
     m6_mutter_tiefe=5.0,
     m6_x=[-11.5, 11.5],
     m6_z=[18.0, 38.0],          # über Basisoberkante (oben frei für X-Riemenklemme)
@@ -121,7 +121,7 @@ P = dict(
     klemm_x=13.5,
     klemm_y=[-84.0, -56.0],
     klemm_platte_dicke=6.0,
-    m5_mutter_sw=8.2,
+    m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
 
     # Spannende (+Y): Schwalbenschwanznut 60°, nach außen offen. Spannschraube
@@ -137,7 +137,7 @@ P = dict(
     schl_schraube_x=12.5,       # 4x M3 Klemmplatte auf dem Schlitten
     schl_schraube_y=5.0,
     m3_durchgang=3.4,
-    m3_mutter_sw=5.7,
+    m3_mutter_sw=fc_dok.MUTTER[3][0],
     m3_mutter_tiefe=2.6,
     schl_platte_dicke=5.0,
     lasche_dicke=6.0,           # Lasche an der Schlitten-Klemmplatte

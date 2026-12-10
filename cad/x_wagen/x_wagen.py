@@ -103,7 +103,7 @@ P = dict(
     motor_kabel=270.0,          # Kabelaustritt nach hinten
     motor_lochabstand=47.14,
     motor_zentrier_d=38.1,
-    m5_mutter_sw=8.2,
+    m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
     # Motorbock (Druck)
     bock_x=42.0,                # halbe Breite hinten (begrenzt den X-Weg an den Sätteln)

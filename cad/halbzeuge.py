@@ -23,13 +23,15 @@ def rohr(a, b, t):
 
 # Stangenware: Name -> (Werkstoff, Querschnitt mm², Lagerlänge mm)
 STANGEN = {
-    "Stahl-Rechteckrohr 40 × 40 × 3": ("Stahl", rohr(40, 40, 3), 3000.0),
-    "Stahl-Rechteckrohr 40 × 40 × 2": ("Stahl", rohr(40, 40, 2), 3000.0),
-    "Stahl-Rechteckrohr 80 × 40 × 4": ("Stahl", rohr(80, 40, 4), 1000.0),
-    "Stahl-Rechteckrohr 40 × 20 × 2": ("Stahl", rohr(40, 20, 2), 3000.0),
-    "Stahl-Vierkantrohr 20 × 20 × 2": ("Stahl", rohr(20, 20, 2), 3000.0),
-    "Flachstahl 50 × 3": ("Stahl", 150.0, 3000.0),
-    "Flachstahl 80 × 10": ("Stahl", 800.0, 1000.0),
+    "Stahl-Rechteckrohr 40 × 40 × 3": ("Stahl", rohr(40, 40, 3), 6000.0),
+    "Stahl-Rechteckrohr 40 × 40 × 2": ("Stahl", rohr(40, 40, 2), 6000.0),
+    "Stahl-Rechteckrohr 80 × 40 × 4": ("Stahl", rohr(80, 40, 4), 6000.0),
+    "Stahl-Rechteckrohr 40 × 20 × 2": ("Stahl", rohr(40, 20, 2), 6000.0),
+    "Stahl-Vierkantrohr 20 × 20 × 2": ("Stahl", rohr(20, 20, 2), 6000.0),
+    "Flachstahl 50 × 3": ("Stahl", 150.0, 6000.0),
+    "Flachstahl 50 × 5": ("Stahl", 250.0, 6000.0),
+    "Flachstahl 80 × 5": ("Stahl", 400.0, 6000.0),
+    "Flachstahl 80 × 10": ("Stahl", 800.0, 6000.0),
     "Gewindestange M16": ("Stahl", 157.0, 1000.0),
     "Alu-Rechteckrohr 80 × 40 × 4": ("Alu", rohr(80, 40, 4), 1000.0),
     "Alu-Rechteckrohr 40 × 20 × 2": ("Alu", rohr(40, 20, 2), 1000.0),
@@ -55,9 +57,11 @@ TEILE = [
     (r"UT_(Bein|Laengsrohr|Querrohr).*", "Stahl-Rechteckrohr 40 × 40 × 2", None, None, ""),
     (r"ek_stuetzen_220", "Stahl-Rechteckrohr 40 × 40 × 2", None, None, "vordere Kettenstütze"),
     (r"ek_traeger_40x20|ek_stuetzen_188", "Stahl-Rechteckrohr 40 × 20 × 2", None, None, ""),
-    (r"OR_Spritzschutz|x_schutzstreifen|auflageleiste", "Flachstahl 50 × 3", None, None, ""),
+    (r"OR_Spritzschutz|x_schutzstreifen", "Flachstahl 50 × 3", None, None, ""),
+    (r"auflageleiste", "Flachstahl 50 × 5", None, None, ""),
     (r"UT_Stellfuss_M16", "Gewindestange M16", 200.0, None, "unten Mutter M16 aufschweißen"),
-    (r"kammtraeger|schutzleiste", "Stahlblech 3", None, None, "lasern oder von Hand schneiden"),
+    (r"kammtraeger", "Flachstahl 80 × 5", None, None, "Schlitze 5,5 × 13 im Raster 25"),
+    (r"schutzleiste", "Stahlblech 3", None, None, "lasern oder von Hand schneiden"),
     (r"y_ref_fahne(_rechts)?", "Stahlblech 3", None, (61.0, 32.0), "abgekantet, Zuschnitt ungefähr"),
     (r"z_ref_fahne", "Stahlblech 3", None, None, ""),
     (r"x_spritzschutz", "Stahlblech 1", None, None, ""),
@@ -189,7 +193,7 @@ def main():
         for name, m, n, bem in sorted(teile, key=lambda e: -e[1][0]):
             ab.append("| %s | %.0f × %.0f | %d | %s |" % (name, m[0], m[1], n, bem))
     z = ["# Halbzeuge: Einkauf und Zuschnitt", "",
-         "Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). Lagerlängen und Tafelformate sind "
+         "Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). Stahl kommt beim Händler in 6-m-Stangen; Alu-Lagerlängen und Tafelformate sind "
          "Annahmen für den Transport im Auto und beim Händler zu prüfen; viele Händler sägen auch direkt nach dem Schnittplan. "
          "Rahmen: **Oberrahmen 40 × 40 × 3, Untertisch 40 × 40 × 2**.", "",
          "## Einkaufsliste", "", "| Halbzeug | Bedarf netto | Bestellen | Masse netto |", "|---|---:|---|---:|"] + ein
