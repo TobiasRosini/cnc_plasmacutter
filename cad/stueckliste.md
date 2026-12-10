@@ -131,8 +131,5 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 134 | ekx_anschlussdose | 1 | Druck | 68 × 50 × 37 | Energieketten | energiekette/ekx_anschlussdose.step |  |
 | 135 | ekx_anschlussdose_deckel | 1 | Druck | 68 × 50 × 3 | Energieketten | energiekette/ekx_anschlussdose_deckel.step |  |
 | 136 | UT_Fussleiste | 4 | Stahl | 230 × 80 × 10 | Untertisch |  |  |
-| 137 | Antrieb_650 | 2 |  | 650 × 15 × 4 | Energieketten |  |  |
-| 138 | Antrieb_534 | 2 |  | 534 × 15 × 4 | Energieketten |  |  |
-| 139 | Antrieb_1364 | 2 |  | 1364 × 15 × 4 | Energieketten |  |  |
 
-130 verschiedene Teile, 215 Stück.
+127 verschiedene Teile, 209 Stück.

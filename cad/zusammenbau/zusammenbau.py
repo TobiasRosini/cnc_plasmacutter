@@ -65,6 +65,11 @@ def gruppe(doc, name):
     m = doc.getObject("Maschine")
     if m is not None and g not in m.Group:
         m.addObject(g)
+    # Baugruppen liegen direkt in der Maschine, nie in einer anderen Gruppe (sonst zählt
+    # teilenummern.py ihre Teile doppelt, z. B. Y_Antrieb in Energiekette_Y)
+    for h in doc.Objects:
+        if h is not g and h.TypeId == "App::DocumentObjectGroup" and g in h.Group:
+            h.removeObject(g)
     g.Visibility = True             # von Hand ausgeblendete Gruppen wieder zeigen
     return g
 

@@ -235,16 +235,32 @@ def main():
 
     # --- alle Körper einsammeln (Reihenfolge wie im Baum)
     koerper = []          # (objekt, quelle, baugruppe, index, solid)
+    gezaehlt = {}         # Objektname -> Baugruppe, in der es gezählt wurde
     for g in maschine.Group:
         if g.TypeId != "App::DocumentObjectGroup":
             continue
         for o in g.Group:
+            if o.TypeId == "App::DocumentObjectGroup":
+                print("Warnung: Gruppe %s steckt in %s, zählt nur als eigene Baugruppe"
+                      % (o.Name, g.Name))
+                continue
+            if o.Name in gezaehlt:
+                print("Warnung: %s steckt in %s und %s, nur einmal gezählt"
+                      % (o.Name, gezaehlt[o.Name], g.Name))
+                continue
+            gezaehlt[o.Name] = g.Name
             ziel = o.getLinkedObject(True) if o.TypeId == "App::Link" else o
             if ziel is None or any(a in ziel.Name for a in AUSLASSEN):
                 continue
             sh = Part.getShape(o)
             for i, s in enumerate(sh.Solids):
                 koerper.append((o, ziel, g.Name, i, s))
+
+    for o in maschine.Group:                                # Teile ohne Baugruppe fehlen sonst
+        if o.TypeId != "App::DocumentObjectGroup" and o.Name not in gezaehlt \
+                and not any(o in g.Group for g in maschine.Group
+                            if g.TypeId == "App::DocumentObjectGroup"):
+            print("Warnung: %s liegt in keiner Baugruppe, fehlt in der Stückliste" % o.Name)
 
     # --- gleiche Teile zusammenfassen. Kaufteile: gleiche Bezeichnung und Außenmaße
     # (Muttern, Kabelabgang usw. sitzen je nach Einbau anders)
