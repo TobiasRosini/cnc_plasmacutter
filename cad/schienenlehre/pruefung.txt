@@ -1,0 +1,6 @@
+Montagelehre Linearschiene
+Profil 39.89 breit (Öffnung 39.89, 20 tief), Schiene 14.96 × 15.20 (Nut 14.96 × 15.20), Spiel 0.00
+Lehre 79.89 breit × 55.2 hoch × 30 tief, Wände 20, Steg 20, Einführfase 1.0
+Radien R2: 4 von 4, Fasen 1: 16 von 16
+Druck: Öffnung oben, Höhe 55.2, Auflage 80 × 30 mm, Volumen 101.2 cm³
+gültig: True, Kollisionen mit Profil/Schiene: 0 [0.0, 0.0]
