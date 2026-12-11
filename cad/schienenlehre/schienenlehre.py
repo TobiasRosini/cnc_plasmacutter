@@ -10,7 +10,7 @@ Querschnitt (Einbaulage, X quer, Z oben, Y = Schienenrichtung, Tiefe der Lehre):
 Einführfase fase_ein an der Profilöffnung. Außenkanten nach fc_dok.verrunden
 (Drucklage Öffnung nach oben, Steg auf dem Bett: senkrechte Kanten R2, Oberseite Fase 1).
 Anlageflächen an Profil und Schiene bleiben scharf. spiel wird auf Profil- und
-Schienenmaß addiert (0 = Maße wie gemessen).
+Schienenmaß addiert (0 = Maße wie gemessen, negativ = enger).
 
 Erzeugt im selben Ordner: schienenlehre.stl (in Drucklage, Öffnung oben),
 schienenlehre.step (Einbaulage), pruefung.txt.
@@ -38,7 +38,7 @@ wand_b = 20.0         # Seitenwände
 steg_h = 20.0         # Steg oben über der Schiene
 wand_h = 20.0         # wie weit die Wände am Profil herunterreichen (halbe Profilhöhe)
 fase_ein = 1.0        # Einführfase an der Profilöffnung
-spiel = 0.0           # Zugabe auf Profil- und Schienenbreite
+spiel = -0.21         # Zugabe auf Profil- und Schienenbreite (nach dem 2. Probedruck)
 
 
 def lehre():
@@ -57,8 +57,9 @@ def lehre():
     s = s.removeSplitter()
     # Nachbarn: Profil und Schiene in Einbaulage (Profil-Oberseite bei z = wand_h), 0,1 kürzer
     # als die Lehre, damit Stirnseiten nicht als Anlageflächen gelten
-    profil = Part.makeBox(profil_b, tiefe - 0.2, 40, V(-profil_b / 2, 0.1, wand_h - 40))
-    schiene = Part.makeBox(schiene_b, tiefe - 0.2, schiene_h, V(-schiene_b / 2, 0.1, wand_h))
+    # (Breite wie die Öffnung, damit die Prüfung das gewollte Übermaß nicht als Kollision zählt)
+    profil = Part.makeBox(pb, tiefe - 0.2, 40, V(-pb / 2, 0.1, wand_h - 40))
+    schiene = Part.makeBox(sb, tiefe - 0.2, schiene_h, V(-sb / 2, 0.1, wand_h))
     return s, [profil, schiene], b, h
 
 
