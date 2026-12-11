@@ -38,7 +38,7 @@ wand_b = 20.0         # Seitenwände
 steg_h = 20.0         # Steg oben über der Schiene
 wand_h = 20.0         # wie weit die Wände am Profil herunterreichen (halbe Profilhöhe)
 fase_ein = 1.0        # Einführfase an der Profilöffnung
-spiel = -0.13         # Zugabe auf Profil- und Schienenbreite (nach dem 1. Probedruck)
+spiel = -0.21         # Zugabe auf Profil- und Schienenbreite (nach dem 2. Probedruck)
 
 
 def lehre():
