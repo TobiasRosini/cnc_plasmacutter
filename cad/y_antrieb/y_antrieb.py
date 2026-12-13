@@ -40,6 +40,10 @@ P = dict(
     m6_senk_d=11.0,
     m6_senk_tiefe=4.0,
     basis_loecher=[(-10.0, -52.0), (10.0, -52.0), (-10.0, -14.0), (10.0, -14.0)],
+    # Teil 15 (Längsträger hinten rechts) ist so gebohrt: die inneren Löcher liegen
+    # 12 statt 10 mm von der Innenkante, also 8 statt 10 mm innen von der Schienenmitte.
+    # Gilt nur für y_motorhalter (hinten rechts), nicht für die gespiegelten Teile.
+    basis_innen_x_hr=8.0,
     m5_durchgang=5.5,
     m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
@@ -93,7 +97,8 @@ def geo():
     return dict(x0=x0, x1=x0 + P["platte_dicke"])
 
 
-def halter(variante):
+def halter(variante, innen_x=None):
+    """innen_x: abweichende x-Lage der inneren Befestigungslöcher (+x)."""
     g = geo()
     r = P["rohr"] / 2
     ya, yv = P["rahmen_ende"] + 4, P["y_vorn"]
@@ -107,6 +112,8 @@ def halter(variante):
     s = s.fuse(Part.Face(Part.makePolygon(pts)).extrude(V(0, rp, 0)))
     # Befestigung auf dem Längsträger: 4x M6, gesenkt
     for x, y in P["basis_loecher"]:
+        if innen_x is not None and x > 0:
+            x = innen_x
         s = s.cut(Part.makeCylinder(P["m6_durchgang"] / 2, P["basis_dicke"] + 2, V(x, y, -1)))
         s = s.cut(Part.makeCylinder(P["m6_senk_d"] / 2, P["m6_senk_tiefe"] + 1,
                                     V(x, y, P["basis_dicke"] - P["m6_senk_tiefe"])))
@@ -161,6 +168,8 @@ def main():
     }
     for n in list(teile):
         teile[n + "_l"] = (gespiegelt(teile[n][0]), teile[n][1])
+    # hinten rechts sitzt der Halter auf Teil 15 mit den abweichend gebohrten Löchern
+    teile["y_motorhalter"] = (halter("motor", P["basis_innen_x_hr"]), "druck")
 
     pfad = os.path.join(OUT, "y_antrieb.FCStd")
     log = []                                            # Radien und Fasen an den Druckteilen

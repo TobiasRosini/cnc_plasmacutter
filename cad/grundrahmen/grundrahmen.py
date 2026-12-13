@@ -107,6 +107,7 @@ P = dict(
     zugang_m8_d=16.0,           # Zugangsloch für Stecknuss/Inbus mit Scheibe
     # Befestigungen am Oberrahmen
     halter_loecher=[(-10.0, 52.0), (10.0, 52.0), (-10.0, 14.0), (10.0, 14.0)],  # (x ab Schiene, Abstand vor/hinter Schienenende)
+    halter_innen_x_hr=8.0,      # Teil 15 so gebohrt: hinten innen 12 statt 10 mm von der Innenkante
     nietmutter_m6_d=9.0,        # M6-Nietmutter: 3 mm Wand trägt kein gutes M6-Gewinde
     ek_stuetze_y=[10.0, 30.0],                   # M6-Nietmuttern außen (Kettenstütze hinten rechts), ab Rahmenende
     ek_stuetze_z=-20.0,                          # ab Rahmen-OK
@@ -203,8 +204,11 @@ def rahmen():
         y_a, y_e = P["schiene_y0"], P["schiene_y0"] + P["schiene_laenge"]
         for dx, dy in P["halter_loecher"]:
             for y in (y_a - dy, y_e + dy):
+                xx = dx
+                if i == 0 and y == y_a - dy and dx > 0:      # hinten rechts innen (Ist-Maß)
+                    xx = P["halter_innen_x_hr"]
                 lt = lt.cut(Part.makeCylinder(P["nietmutter_m6_d"] / 2, P["wand"] + 2,
-                                              V(x0 + r / 2 + dx, y, z_ok - P["wand"] - 1)))
+                                              V(x0 + r / 2 + xx, y, z_ok - P["wand"] - 1)))
         # M6 quer für die Stützen der Y-Energiekette (nur rechts): hinten am Rahmenende,
         # vorn hinter dem Bein
         if i == 0:
