@@ -122,6 +122,11 @@ def halter(variante, innen_x=None):
         x0, x1, y0, y1, z0, z1 = P["ref_block"]
         s = s.fuse(box(x0, x1, y0, y1, z0, z1))
         s = s.fuse(box(x1 - 0.01, g["x0"] + 0.01, y0, y1, z0, P["ref_steg_oben"]))   # Steg zur Platte
+        # 45°-Schräge unter dem Block bis zur Außenseite der Platte (Druckbett): der Block
+        # steht über die Plattenoberkante hinaus und hing in Drucklage (Platte unten) frei
+        xa, xb, zu = x1 - 0.01, g["x1"], P["ref_steg_oben"] - 8.0
+        pts = [V(xa, y0, z1), V(xb, y0, z1 - (xb - xa)), V(xb, y0, zu), V(xa, y0, zu), V(xa, y0, z1)]
+        s = s.fuse(Part.Face(Part.makePolygon(pts)).extrude(V(0, y1 - y0, 0)))
         s = s.cut(Part.makeCylinder(6.1, y1 - y0 + 2, V(P["ref_x"], y0 - 1, P["ref_z"]), V(0, 1, 0)))
         s = s.cut(zyl_x(38.1 + 1, t + 2, g["x0"] - 1, ya_, za))
         a = 47.14 / 2
