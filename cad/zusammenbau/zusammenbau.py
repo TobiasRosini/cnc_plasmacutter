@@ -187,7 +187,7 @@ def main():
     unten.translate(V(xs0, yc, z0))
     sch = fc_dok.fest(oben).fuse(fc_dok.fest(unten))
     # Brücke: M4-Gewinde für die X-Schienen oben/unten; an den Enden die Bohrungen der
-    # Portalanbindung (Boden Ø6,6 / Deckel Ø11 für die M6 von oben, Rückwand Ø7 für die
+    # Portalanbindung (Boden Ø6,6 / Deckel Ø8 für den Inbus SW5, Rückwand Ø7 für die
     # Nietmuttern des X-Klemmblocks, aus y_portalwinkel), rechts Ø4,5 im Deckel für die
     # Sicherung des Einsteckteils (M4, energiekette einsteck_m4_x). Maße wie dort (m6_x/m6_y,
     # deckel_loch, xb_m5_z - 29): ändern sie sich, hier nachziehen.
@@ -200,7 +200,7 @@ def main():
     for xs in sx:
         for (ddx, ddy) in [(a * 13.5, b_ * 9.0) for a in (-1, 1) for b_ in (-1, 1)]:
             br_l = br_l.cut(Part.makeCylinder(3.3, P["bruecke_wand"] + 2, V(xs + ddx, yc + ddy, z0 - 1)))
-            br_l = br_l.cut(Part.makeCylinder(5.5, P["bruecke_wand"] + 2,
+            br_l = br_l.cut(Part.makeCylinder(4.0, P["bruecke_wand"] + 2,
                                               V(xs + ddx, yc + ddy, z1 - P["bruecke_wand"] - 1)))
         for ddz in (21.0, 37.0):
             br_l = br_l.cut(Part.makeCylinder(3.5, P["bruecke_wand"] + 2, V(xs, y0 - 1, z0 + ddz),

@@ -3,31 +3,31 @@
 <text x="15" y="18" font-size="6">Bohrbild Portalbrücke Alu 80x40x4, L = 768.5</text>
 <text x="15" y="26" font-size="3.3">Maße in mm: längs ab der jeweiligen Stirn, quer ab Rohrmitte (+ = vorn), Höhe ab Brücken-UK. Skizze unten rechts 1:1 (100-mm-Strich prüfen).</text>
 <text x="15" y="38.0" font-size="3.6">Links (Stirn bündig mit der Außenkante der Flachstange):</text>
-<text x="15" y="44.5" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø11: 6.5 ab Stirn, quer ±9</text>
-<text x="15" y="51.0" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø11: 33.5 ab Stirn, quer ±9</text>
+<text x="15" y="44.5" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø8: 6.5 ab Stirn, quer ±9</text>
+<text x="15" y="51.0" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø8: 33.5 ab Stirn, quer ±9</text>
 <text x="15" y="57.5" font-size="3.6">   Rückwand Ø7 für Nietmutter M5 (X-Klemmblock): 20.0 ab Stirn, Höhe 21 und 37</text>
 <text x="15" y="64.0" font-size="3.6">Rechts (Stirn am Kettenturm):</text>
-<text x="15" y="70.5" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø11: 55.0 ab Stirn, quer ±9</text>
-<text x="15" y="77.0" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø11: 82.0 ab Stirn, quer ±9</text>
+<text x="15" y="70.5" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø8: 55.0 ab Stirn, quer ±9</text>
+<text x="15" y="77.0" font-size="3.6">   Boden Ø6.6 und darüber Deckel Ø8: 82.0 ab Stirn, quer ±9</text>
 <text x="15" y="83.5" font-size="3.6">   Rückwand Ø7 für Nietmutter M5 (X-Klemmblock): 68.5 ab Stirn, Höhe 21 und 37</text>
 <text x="15" y="90.0" font-size="3.6">   Deckel Ø4,5 (M4, Sicherung Einsteckteil): 39.5 ab Stirn, quer 0</text>
 <text x="15" y="96.5" font-size="3.6">M4-Gewinde der X-Schienen oben und unten wie bisher (Teilung 60).</text>
 <text x="15" y="103.0" font-size="3.6">Keine Querbohrungen Ø6,6 mehr (die alten Sattel-M6 entfallen).</text>
 <rect x="190.0" y="140.0" width="70" height="40" fill="none" stroke="black" stroke-width="0.3"/>
 <text x="170.0" y="137.0" font-size="3">linkes Ende von oben, 1:1 (Stirn rechts, vorn unten)</text>
-<circle cx="253.50" cy="151.00" r="5.50" fill="none" stroke="green" stroke-width="0.25"/>
+<circle cx="253.50" cy="151.00" r="4.00" fill="none" stroke="green" stroke-width="0.25"/>
 <circle cx="253.50" cy="151.00" r="3.30" fill="none" stroke="black" stroke-width="0.2"/>
 <line x1="250.50" y1="151.00" x2="256.50" y2="151.00" stroke="black" stroke-width="0.15"/>
 <line x1="253.50" y1="148.00" x2="253.50" y2="154.00" stroke="black" stroke-width="0.15"/>
-<circle cx="253.50" cy="169.00" r="5.50" fill="none" stroke="green" stroke-width="0.25"/>
+<circle cx="253.50" cy="169.00" r="4.00" fill="none" stroke="green" stroke-width="0.25"/>
 <circle cx="253.50" cy="169.00" r="3.30" fill="none" stroke="black" stroke-width="0.2"/>
 <line x1="250.50" y1="169.00" x2="256.50" y2="169.00" stroke="black" stroke-width="0.15"/>
 <line x1="253.50" y1="166.00" x2="253.50" y2="172.00" stroke="black" stroke-width="0.15"/>
-<circle cx="226.50" cy="151.00" r="5.50" fill="none" stroke="green" stroke-width="0.25"/>
+<circle cx="226.50" cy="151.00" r="4.00" fill="none" stroke="green" stroke-width="0.25"/>
 <circle cx="226.50" cy="151.00" r="3.30" fill="none" stroke="black" stroke-width="0.2"/>
 <line x1="223.50" y1="151.00" x2="229.50" y2="151.00" stroke="black" stroke-width="0.15"/>
 <line x1="226.50" y1="148.00" x2="226.50" y2="154.00" stroke="black" stroke-width="0.15"/>
-<circle cx="226.50" cy="169.00" r="5.50" fill="none" stroke="green" stroke-width="0.25"/>
+<circle cx="226.50" cy="169.00" r="4.00" fill="none" stroke="green" stroke-width="0.25"/>
 <circle cx="226.50" cy="169.00" r="3.30" fill="none" stroke="black" stroke-width="0.2"/>
 <line x1="223.50" y1="169.00" x2="229.50" y2="169.00" stroke="black" stroke-width="0.15"/>
 <line x1="226.50" y1="166.00" x2="226.50" y2="172.00" stroke="black" stroke-width="0.15"/>

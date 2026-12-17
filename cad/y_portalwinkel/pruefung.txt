@@ -11,9 +11,9 @@ Distanzleisten gültig: True
 Distanzplatte gültig: True
 Druckplatte gültig: True
 
-Radien y_klemmturm: R2 an 2 von 4 senkrechten Kanten, Fase an 12 von 12 waagerechten (6 s)
-Radien y_spannturm: R2 an 5 von 9 senkrechten Kanten, Fase an 27 von 27 waagerechten (11 s)
-Radien x_klemmblock: R2 an 4 von 4 senkrechten Kanten, Fase an 16 von 16 waagerechten (9 s)
+Radien y_klemmturm: R2 an 2 von 4 senkrechten Kanten, Fase an 12 von 12 waagerechten (7 s)
+Radien y_spannturm: R2 an 5 von 9 senkrechten Kanten, Fase an 27 von 27 waagerechten (12 s)
+Radien x_klemmblock: R2 an 4 von 4 senkrechten Kanten, Fase an 16 von 16 waagerechten (10 s)
 Radien x_klemmblock_schalter: R2 an 15 von 15 senkrechten Kanten, Fase an 17 von 17 waagerechten (15 s)
 Radien spannschlitten: R2 an 4 von 4 senkrechten Kanten, Fase an 18 von 18 waagerechten (14 s)
 Radien klemmplatte_fest: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)

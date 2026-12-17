@@ -8,8 +8,9 @@ Aufbau (von unten nach oben):
   HGR15-Schiene -> 2x HGH15CA-Wagen -> Alu-Flachstange 40x15 (gesenkte M4) ->
   Distanzstück 14 hoch (2 Leisten Alu-Flach 12x10, dazwischen der Kanal für das
   Rücktrum Y, darauf Platte Alu-Flach 40x4) -> Brückenboden -> Druckplatte Flachstahl
-  30x10 im Rohr. 4x M6x40 von oben durch die Zugangslöcher im Brückendeckel, Gewinde
-  in der Flachstange (nachspannbar von oben).
+  30x10 im Rohr. 4x M6x40, durch das offene Rohrende eingeschoben, im Rohr aufgerichtet
+  und durch Druckplatte und Boden gesteckt; Gewinde in der Flachstange, angezogen und
+  nachgespannt von oben mit Inbus SW5 durch die Deckellöcher Ø8.
   Riemen HTD5M/15 genau über der Schienenmitte wie bisher: Obertrum an zwei kleinen
   Druckteilen an den Enden der Flachstange (hinten Klemmturm mit Zahnprofil, vorn
   Spannturm mit Schwalbenschwanz und Spannschlitten), Rücktrum unter der Brücke durch
@@ -99,7 +100,9 @@ P = dict(
     m6_y=9.0,
     m6_durchgang=6.6,
     m6_kern=5.0,
-    deckel_loch=11.0,           # Zugang im Brückendeckel (Kopf Ø10 fällt durch)
+    deckel_loch=8.0,            # Zugang im Brückendeckel nur für den Schlüssel: Inbus SW5
+                                # (Eckmaß 5,8) auch als Kugelkopf; Kopf Ø10 passt nicht durch,
+                                # die Schrauben kommen durch die offenen Rohrenden
     dp_breite=30.0,             # Druckplatte Flachstahl 30 x 10, 40 lang
     dp_dicke=10.0,
     m6_stirn_tiefe=12.0,        # M6 in Druckplatten-Stirn und Flachstangen-Seite (Platte links)
@@ -339,7 +342,7 @@ def schutzstreifen():
 
 def bruecke_bohrungen():
     """Bohrungen der Brücke an einem Ende (x ab Schienenmitte, wie links): Boden Ø6,6,
-    Deckel Ø11 (Zugang), Rückwand Ø7 für die Nietmuttern M5 des X-Klemmblocks."""
+    Deckel Ø8 (Schlüssel SW5), Rückwand Ø7 für die Nietmuttern M5 des X-Klemmblocks."""
     z0, h, w = z_basis(), P["br_hoehe"], P["br_wand"]
     hb = P["br_breite"] / 2
     res = []

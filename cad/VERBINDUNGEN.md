@@ -40,7 +40,7 @@ Geprüft mit `python3 cad/live.py cad/pruefe_montage.py`. Die Prüfung meldet je
 | Verbindung | Ausführung | Stand |
 |---|---|---|
 | Flachstange auf Y-Wagen | 4× M4 von oben, gesenkt | ok |
-| Brücke an Flachstange | 4× M6×40 8.8 je Seite von oben durch Deckelloch Ø11, Druckplatte Flachstahl 30 × 10 im Rohr, Brückenboden Ø6,6 und Distanzstück (Alu 12 × 10 + 40 × 4) in Gewinde 12 tief in der Flachstange | **neu** (17.12.2026), ganz aus Metall, nachspannbar von oben |
+| Brücke an Flachstange | 4× M6×40 8.8 je Seite durch das offene Rohrende eingesetzt, angezogen mit Inbus SW5 von oben durch Deckelloch Ø8, Druckplatte Flachstahl 30 × 10 im Rohr, Brückenboden Ø6,6 und Distanzstück (Alu 12 × 10 + 40 × 4) in Gewinde 12 tief in der Flachstange | **neu** (17.12.2026), ganz aus Metall, nachspannbar von oben |
 | Riementürme Y auf Flachstange | Klemmturm 4× M5×60 durch Turm und Klemmplatte, Spannturm 4× M5×40 gesenkt, je in Gewinde 12 tief | **neu** |
 | X-Klemmblock an Brücke | 2× M5×16 gesenkt in Nietmuttern M5 in der Brückenrückwand; X-Klemmplatte 4× M3×16 in eingepresste Muttern | **neu** |
 | Kettenturm an Einsteckteil (rechts) | 4× M6 in Muttern, seitlich in Schlitze geschoben; Einsteckteil 1× M4×10 von oben durch den Deckel gesichert | **neu** gekürzt |

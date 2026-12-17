@@ -133,7 +133,7 @@ Summe 24 Stück.
 | Verbindung | Normteile | Bemerkung |
 |---|---|---|
 | Flachstange auf Y-Wagen | 16× ISO 4762 M4 × 12 |  |
-| Brücke an Flachstange (durch Druckplatte und Distanzstück) | 8× ISO 4762 M6 × 40 8.8 | von oben durch die Zugangslöcher Ø11 im Brückendeckel, Gewinde 12 in der Flachstange, nachspannbar |
+| Brücke an Flachstange (durch Druckplatte und Distanzstück) | 8× ISO 4762 M6 × 40 8.8 | durch die Rohrenden eingesetzt, Inbus SW5 von oben durch Deckelloch Ø8, Gewinde 12 in der Flachstange, nachspannbar |
 | Feste Y-Riemenklemme (Klemmturm) | 8× ISO 4762 M5 × 60 | nicht länger: Gewinde nur 12 tief |
 | Spannturm auf Flachstange | 8× ISO 4762 M5 × 40 | Köpfe im Schwalbenschwanzboden gesenkt |
 | Y-Spannschlitten, Klemmplatte | 8× ISO 4762 M3 × 12, 8× ISO 4032 M3 |  |
