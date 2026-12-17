@@ -65,6 +65,10 @@ def GEWOLLT_GRUND(e):
         return "M3 der X-Riemenklemme endet in der Mutter innen an der Sattelrückwand (Schraube nicht länger als Klemmplatte + Wand)"
     if "winkel" in na and "Portalbruecke" in nb:
         return "Senkschraube M4 im Sattelboden, liegt unter der Brücke (vor der Brücke montieren)"
+    if "Flachstange" in na and ("klemmturm" in nb or "spannturm" in nb):
+        return "Senkung der Wagenschraube, wird vom Riementurm überdeckt (erst Flachstange montieren)"
+    if "x_klemmblock" in na and "Portalbruecke" in nb and d < 4.0:
+        return "M3 der X-Riemenklemme endet in der Mutter auf der Brückenseite des Blocks (M3 x 16, 0,4 mm vor der Brücke)"
     if "spannschlitten" in na:
         return "Muttertasche/Schraube endet im Schlitten"
     if "z_halter" in na and "z_traeger" in nb:
