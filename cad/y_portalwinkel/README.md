@@ -1,7 +1,6 @@
-# Y-Portalwinkel
+# Y-Portalanbindung
 
-Verbindet die Portalbrücke (Alu-Rechteckrohr 80×40×4, 80 hoch, 40 tief) mit den zwei HGH15-Wagen einer Y-Schiene.
-Je Seite ein Satz: Alu-Flachstange 40×15 + 3D-gedruckter Winkel.
+Verbindet die Portalbrücke (Alu-Rechteckrohr 80×40×4, 80 hoch, 40 tief) mit den zwei HGH15-Wagen einer Y-Schiene, **direkt und ganz aus Metall** (Konzept A, 17.12.2026). Ersetzt die gedruckten Winkel `winkel_fest` / `winkel_kasten` mit Sattel und Quer-M6 sowie das linke Einsteckteil.
 
 Alles wird parametrisch aus `y_portalwinkel.py` erzeugt (Parameter oben im Skript):
 
@@ -13,52 +12,55 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 
 | Datei | Inhalt |
 |---|---|
-| `y_portalwinkel.FCStd` | Baugruppe inkl. Dummy-Schiene, -Wagen, -Brücke, -Riemen |
-| `winkel_druckteil.step/.stl` | Winkel (Druck), Unterseite aufs Bett |
-| `spannschlitten.step/.stl` | Spannschlitten für die Schwalbenschwanznut, Unterseite aufs Bett |
-| `klemmplatte_fest.step/.stl`, `klemmplatte_schlitten.step/.stl` | Riemenklemmplatten |
-| `flachstange_40x15.step` | Alu-Flachstange |
-| `flachstange_bohrschablone_1zu1.svg` | Anreißschablone A4 quer, 1:1 drucken |
-| `pruefung.txt` | Gültigkeit, Bauraum, Kollisionsprüfung |
+| `y_portalwinkel.FCStd` | Baugruppe beider Seiten inkl. Dummy-Schiene, -Wagen, -Brücke, -Riemen |
+| `flachstange_40x15.step` | Alu-Flachstange 40 × 15, 180 lang |
+| `distanzleiste_12x10.step` | Alu-Flach 12 × 10, 40 lang (2 je Seite) |
+| `distanzplatte_40x4.step` | Alu-Flach 40 × 4, 40 lang |
+| `druckplatte_30x10.step` | Flachstahl 30 × 10, 40 lang, liegt im Brückenrohr |
+| `y_klemmturm.step/.stl` | festes Ende Y-Riemen (hinten), Druck |
+| `y_spannturm.step/.stl` | Spannende Y-Riemen (vorn) mit Schwalbenschwanz, Druck |
+| `spannschlitten`, `klemmplatte_fest`, `klemmplatte_schlitten` | Y-Riemenklemmung, Druck |
+| `x_klemmblock.step/.stl` | X-Riemenende links an der Brückenrückwand, Druck |
+| `x_klemmblock_schalter.step/.stl` | dasselbe rechts, mit Block für den Referenzschalter X |
+| `x_klemmplatte`, `x_klemmplatte_rechts` | X-Riemenklemmplatten, Druck |
+| `flachstange_bohrschablone_1zu1.svg` | Anreißschablone Flachstange, 1:1 drucken |
+| `bruecke_bohrbild.svg` | Bohrbild der Brückenenden (Boden, Deckel, Rückwand) |
+| `pruefung.txt` | Kollisionen, Wandstärken, Bauraum |
 
-## Festlegungen und Annahmen
+## Aufbau (von unten)
 
-- Wagen **HGH15CA** (bestätigt): 34 breit, 61,4 lang, Lochbild 26×26, 4× M4, Gewindetiefe 5 mm.
-- Brücke 80×40×4 hochkant im Sattel, 4× **M6×60** quer (Kopf-Senkung −Y, Muttertasche +Y).
-- Wagenabstand 110 mm Mitte–Mitte, Flachstange 180 mm lang.
-- Flachstange: 8× Ø4,5 mit Senkung Ø8×7,5 für ISO 4762 **M4×12** (4,5 mm Einschraubtiefe, steht nicht über), 8× M5-Gewinde 12 tief.
-- Winkel: Basis 14 mm, Türme 48 mm breit (je 4 mm über die Flachstange), Kettenlasche außen; gesamt 52 mm quer. Zugangslöcher Ø9 über den M4-Schrauben.
+1. **Wagen HGH15CA** (2 je Seite, 110 mm Mitte–Mitte) – Lage unverändert.
+2. **Flachstange 40 × 15**, 180 lang: 8× Ø4,5 mit Senkung Ø8 × 7,5 für **M4×12** (Wagen), 4× **M6-Gewinde** (Kernloch Ø5 durch) bei x ±13,5 / y ±9 für die Brücke, 8× M5-Gewinde 12 tief für die Riementürme, seitlich außen 1× M6 12 tief (Platte links), vorn 2× M4 (Halter Spritzschutz X).
+3. **Distanzstück 14 hoch**, aus Halbzeug ohne Fräsen: zwei Leisten Alu-Flach 12 × 10 an den Außenkanten (x ±8…±20), dazwischen der 16 breite Kanal für das Rücktrum Y; darauf Alu-Flach 40 × 4.
+4. **Brücke** auf dem Distanzstück. Brückenboden 4× Ø6,6, Brückendeckel 4× Ø11 (Zugang für Kopf und Schlüssel).
+5. **Druckplatte** Flachstahl 30 × 10 im Rohr auf dem Brückenboden, 4× Ø6,6; verteilt die Schraubenkraft auf den 4-mm-Boden.
+6. **4× M6×40 8.8** je Seite von oben durch Deckelloch, Druckplatte, Brückenboden und Distanzstück in die Flachstange (12 mm Gewinde). Nachspannbar von oben.
 
-## Riemen HTD5M/15 über der Schienenmitte
+Riemen Y und Fahne Y liegen wie bisher; Lage der Wagen, des Brückenprofils und des X-Riemens unverändert.
 
-- **Obertrum** mit Zähnen nach unten, Kanal 15,6 × 1,0 mm auf zwei Türmen an den Enden (Kanalboden 57 mm über Unterseite Flachstange = Rücktrum + Teilkreis der 24er-Scheibe). Der Riemenrücken steht 0,7 mm über, die Klemmplatten pressen ihn.
-- **Rücktrum** läuft durch einen Tunnel 16,4 × 9 mm unten im Winkel, 2 mm über der Flachstange.
-- **Festes Ende (−Y):** HTD5M-Zahnlücken eingeprägt, Klemmplatte mit 4× **M5×60** durch Turm und Basis direkt in die Flachstange.
-- **Spannende (+Y):** Schwalbenschwanznut 60°, 30,6 mm oben, 7 mm tief, nach außen offen. Reicht der Spannweg nicht, den Schlitten zahnweise versetzt neu einschieben. Spannschlitten 30 mm lang mit Zahnlücken, Klemmplatte mit 4× **M4×12** (Muttern unten im Schlitten). Spannschraube **M5×45 Sechskant (DIN 933)** auf Zug: Der Kopf liegt verdrehsicher in einer Tasche im Widerlager direkt am Sattel (von oben eingelegt), gespannt wird mit der Mutter vor der Lasche der Klemmplatte. Spannweg 20 mm.
-- Zahnlückenform vereinfacht (Breite 3,3, Tiefe 2,2, runder Grund). Vor dem Druck mit einem Riemenstück abgleichen.
-- Basis zur Flachstange: 2× M5×18 auf der festen Seite (gesenkt), 2× **M5×55** von der Turmoberkante auf der Spannseite.
+## Riemen Y (HTD5M/15 über der Schienenmitte)
 
-## Varianten und X-Riemen
+- **Obertrum** mit Zähnen nach unten auf zwei Türmen an den Enden der Flachstange (Kanalboden 57 über Flachstangen-UK). **Rücktrum** unter der Brücke durch den Kanal im Distanzstück und die Tunnel 16 × 9 der Türme.
+- **Klemmturm (hinten, −Y):** Zahnlücken eingeprägt, Klemmplatte mit 4× **M5×60** durch den Turm in die Flachstange. Darauf die Referenzfahne Y wie bisher.
+- **Spannturm (vorn, +Y):** 4× **M5×40** in die Flachstange, Köpfe im Boden des Schwalbenschwanzes gesenkt. Schwalbenschwanz 60°, 36 oben, 7 tief, nach außen offen; Spannschlitten mit Klemmplatte (4× M3, Muttern im Schlitten). Spannschraube **M5×45 DIN 933** auf Zug, Kopf verdrehsicher im Widerlager (Taschendecke als 45°-Giebel), gespannt mit der Mutter vor der Lasche. **Spannweg 25 mm**; reicht er nicht, Schlitten zahnweise versetzt neu einschieben.
+- Zahnlückenform vereinfacht (Breite 3,3, Tiefe 2,2). Vor dem Druck mit einem Riemenstück abgleichen.
 
-- **winkel_fest** (links) und **winkel_kasten** (rechts, gespiegelt gedruckt). Beide Y-Spannseiten zeigen nach vorn (+Y).
-- X-Riemen (Omega auf dem X-Wagen) hinten an beiden Sätteln: Zahnprofil in der Sattelrückwand, flache **x_klemmplatte** mit 4× M4 in Gewindeeinsätze (je Seite eine, rechts gespiegelt).
-- Kastenseite: Lasche für die Y-Energiekette außen, 2× M4-Einsätze hinten für die X-Energiekette. Die Leitung des X-Referenzschalters wird in der Anschlussdose auf dem rechten Rinnenhalter gelötet (`cad/energiekette/README.md`).
+## Riemen X und Referenzschalter X
+
+- X-Riemen (Omega auf dem X-Wagen) hinten an den **X-Klemmblöcken**: Zahnseite in der alten Lage der Sattelrückwand, Klemmplatte 40 × 36 mit 4× **M3×16** in eingepresste Muttern auf der Brückenseite.
+- Block mit 2× **M5×16** (Kopf gesenkt) in **Nietmuttern M5** in der Brückenrückwand (4 mm Wand: Klemmbereich beachten).
+- Rechts trägt der Block (`x_klemmblock_schalter`) oben den Referenzschalter X (Lage wie bisher, Ziel ist der Stahlstift im X-Wagen).
+
+## Brückenenden und Energiekette
+
+- **Rechts** (Kastenseite) ist die Brücke um 48,5 mm verlängert; dort steckt das gekürzte Einsteckteil (`cad/energiekette`) mit den Muttern für den Kettenturm, gesichert mit 1× M4×10 von oben durch den Deckel.
+- **Links** reicht die Platte an der Brückenstirn bis zur Unterkante der Flachstange: 2× **M6×16** in die Seitenfläche der Flachstange und in die Stirn der Druckplatte. Ein Einsteckteil links entfällt.
 
 ## Spritzschutz untere X-Schiene
 
-- Fester Schutzstreifen Flachstahl 50 × 3 von Winkel zu Winkel (x 50–670 Rahmen, 620 lang), 12–62 mm über dem Blech, direkt vor den Haltern. Er läuft zwischen der Z-Grundplatte und dem Brenner unter dem Z-Schlitten durch und deckt jeden Weg vom Einstich zur unteren X-Schiene ab, über die ganze Länge.
-- Halter je Seite Alu 4 mm (aus dem Reststück der Brücke) an der vorderen Stirn der Flachstange (2× M4 in Gewinde), innen eine Lasche nach unten über Y-Schiene und Y-Schutzstreifen hinweg; Streifen mit 2× M4 und Mutter daran.
-- Der Halter steht 4 mm vor der Flachstange und stößt vorn an die Y-Umlenkhalter: Y-Hub vorn 2 mm kürzer (1118 statt 1120, Düse bis 1414, Wannenboden bis 1406).
+- Schutzstreifen Flachstahl 50 × 3 (x 50–670 Rahmen, 620 lang) an Haltern aus Alu 4 mm vorn an den Flachstangen (2× M4 in Gewinde), Streifen mit 2× M4 und Mutter daran. Y-Hub vorn 1118 statt 1120.
 
-## Energiekette
+## Prüfungen
 
-- Senkrechter Befestigungsflansch außen an der Basis (8 mm dick, 30 mm über Basis, y −45…−5) mit 4× M5 waagerecht (Lochbild 20 × 12 mm), Muttertaschen innen. Der Kettenhalter wird ein eigenes Teil.
-- Der Flansch sitzt an jedem Winkel, damit rechts und links dasselbe Teil passt (um 180° gedreht). Abschaltbar mit `ek_flansch=False`.
-
-## Stand 20.10.2026 abends
-
-- Basis zur Flachstange: 4× **M4×18** im Sattelboden (Senkung Ø7,5), Gewinde M4 in der Flachstange. Keine Zugangslöcher mehr zu den Wagenschrauben: erst Flachstange auf die Wagen, dann den Winkel aufsetzen.
-- Türme 52 mm breit, Schwalbenschwanz 36 mm oben; Klemmplatte des Spannschlittens mit 4× **M3** (Muttern unten im Schlitten).
-- X-Riemenklemme: 4 Zahnlücken mittig in der Sattelrückwand, Klemmplatte 40 × 36 mit 4× **M3** in Gewindeeinsätze.
-- M6 durch Sattel und Brücke bei x ±11,5; Mittelrippe 5 mm.
-- Alle Druckteile werden auf Wandstärke an Bohrungen geprüft (mindestens 3 mm, `pruefung.txt`).
+- `pruefung.txt`: 0 Kollisionen (ohne die gewollten Klemmwege), alle Wände an Bohrungen ≥ 3 mm.
+- Drucklage aus `cad/druckbarkeit.txt` (alle Teile der Portalanbindung grün).

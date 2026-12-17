@@ -19,10 +19,10 @@ Erzeugt von `cad/normteile.py` (dort ändern, nicht hier). Anzahl und Längen si
 | ISO 4762 M3 × 35 | 2 | 4 |
 | ISO 4762 M3 × 60 | 2 | 4 |
 | ISO 4762 M4 × 8 | 5 | 7 |
-| ISO 4762 M4 × 10 | 8 | 10 |
+| ISO 4762 M4 × 10 | 9 | 11 |
 | ISO 4762 M4 × 12 | 32 | 36 |
 | ISO 4762 M4 × 16 | 71 | 79 |
-| ISO 4762 M4 × 18 | 19 | 21 |
+| ISO 4762 M4 × 18 | 11 | 13 |
 | ISO 4762 M4 × 20 | 12 | 14 |
 | ISO 4762 M4 × 25 | 6 | 8 |
 | ISO 4762 M4 × 30 | 10 | 12 |
@@ -31,21 +31,22 @@ Erzeugt von `cad/normteile.py` (dort ändern, nicht hier). Anzahl und Längen si
 | ISO 4762 M5 × 8 | 4 | 6 |
 | ISO 4762 M5 × 10 | 13 | 15 |
 | ISO 4762 M5 × 12 | 12 | 14 |
-| ISO 4762 M5 × 16 | 25 | 28 |
+| ISO 4762 M5 × 16 | 29 | 32 |
 | ISO 4762 M5 × 20 | 13 | 15 |
 | ISO 4762 M5 × 25 | 4 | 6 |
 | ISO 4762 M5 × 30 | 2 | 4 |
+| ISO 4762 M5 × 40 | 8 | 10 |
 | ISO 4762 M5 × 45 | 2 | 4 |
 | ISO 4762 M5 × 55 | 2 | 4 |
 | ISO 4762 M5 × 60 | 8 | 10 |
 | ISO 4762 M6 × 12 | 28 | 31 |
-| ISO 4762 M6 × 16 | 6 | 8 |
+| ISO 4762 M6 × 16 | 8 | 10 |
 | ISO 4762 M6 × 20 | 4 | 6 |
-| ISO 4762 M6 × 25 | 6 | 8 |
-| ISO 4762 M6 × 60 | 8 | 10 |
+| ISO 4762 M6 × 25 | 2 | 4 |
+| ISO 4762 M6 × 40 8.8 | 8 | 10 |
 | ISO 4762 M8 × 16 | 6 | 8 |
 
-Summe 362 Stück.
+Summe 365 Stück.
 
 ### Sechskantschrauben DIN 933
 
@@ -71,24 +72,24 @@ Summe 4 Stück.
 |---|---:|---:|
 | DIN 439 M16 | 4 | 6 |
 | ISO 4032 M3 | 44 | 49 |
-| ISO 4032 M4 | 46 | 51 |
+| ISO 4032 M4 | 47 | 52 |
 | ISO 4032 M5 | 41 | 46 |
-| ISO 4032 M6 | 16 | 18 |
+| ISO 4032 M6 | 4 | 6 |
 | ISO 4032 M8 | 4 | 6 |
 | ISO 4032 M16 | 8 | 10 |
 
-Summe 163 Stück.
+Summe 152 Stück.
 
 ### Nietmuttern
 
 | Artikel | Bedarf | Bestellen |
 |---|---:|---:|
 | Nietmutter M4 | 3 | 5 |
-| Nietmutter M5 | 29 | 32 |
+| Nietmutter M5 | 33 | 37 |
 | Nietmutter M6 | 36 | 40 |
 | Nietmutter M8 | 6 | 8 |
 
-Summe 74 Stück.
+Summe 78 Stück.
 
 ### Scheiben ISO 7089
 
@@ -132,14 +133,16 @@ Summe 24 Stück.
 | Verbindung | Normteile | Bemerkung |
 |---|---|---|
 | Flachstange auf Y-Wagen | 16× ISO 4762 M4 × 12 |  |
-| Winkel auf Flachstange | 8× ISO 4762 M4 × 18 |  |
-| Feste Y-Riemenklemme | 8× ISO 4762 M5 × 60 | nicht länger: Gewinde nur 12 tief |
+| Brücke an Flachstange (durch Druckplatte und Distanzstück) | 8× ISO 4762 M6 × 40 8.8 | von oben durch die Zugangslöcher Ø11 im Brückendeckel, Gewinde 12 in der Flachstange, nachspannbar |
+| Feste Y-Riemenklemme (Klemmturm) | 8× ISO 4762 M5 × 60 | nicht länger: Gewinde nur 12 tief |
+| Spannturm auf Flachstange | 8× ISO 4762 M5 × 40 | Köpfe im Schwalbenschwanzboden gesenkt |
 | Y-Spannschlitten, Klemmplatte | 8× ISO 4762 M3 × 12, 8× ISO 4032 M3 |  |
 | Y-Spannschraube | 2× DIN 933 M5 × 45, 2× ISO 4032 M5 |  |
-| X-Riemenklemme am Sattel | 8× ISO 4762 M3 × 16, 8× ISO 4032 M3 | nicht länger: dahinter liegt die Brücke |
-| Sattel an Brücke | 8× ISO 4762 M6 × 60, 8× ISO 4032 M6 |  |
+| X-Klemmblock an Brückenrückwand | 4× ISO 4762 M5 × 16, 4× Nietmutter M5 | Nietmutter für 4 mm Wand (Klemmbereich bis 4 mm) |
+| X-Riemenklemme am X-Klemmblock | 8× ISO 4762 M3 × 16, 8× ISO 4032 M3 | nicht länger: dahinter liegt die Brücke |
 | Kettenturm rechts an Einsteckteil | 4× ISO 4762 M6 × 20, 4× ISO 4032 M6 |  |
-| Platte links an Einsteckteil | 4× ISO 4762 M6 × 25, 4× ISO 4032 M6 |  |
+| Einsteckteil im Brückenrohr sichern | 1× ISO 4762 M4 × 10, 1× ISO 4032 M4 | von oben durch den Brückendeckel |
+| Platte links an Flachstange und Druckplatte | 2× ISO 4762 M6 × 16 | Gewinde 12 tief: nicht länger als 16 |
 | X-Schienen HGR15 | 22× ISO 4762 M4 × 16 | Gewinde in der 4-mm-Wand |
 | Halter Spritzschutz X an Flachstange | 4× ISO 4762 M4 × 10 |  |
 | Schutzstreifen X an Halter | 4× ISO 4762 M4 × 12, 4× ISO 4032 M4 |  |

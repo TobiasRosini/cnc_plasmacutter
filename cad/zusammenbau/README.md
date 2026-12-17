@@ -1,6 +1,6 @@
 # Zusammenbau
 
-Rahmen, Wanne und Portal (beide Y-Portalwinkel mit Wagen, Flachstange, Druckteilen) als Verknüpfungen auf die Einzelteil-Dokumente, dazu die Portalbrücke 80×40×4 in voller Länge.
+Rahmen, Wanne und Portal (beide Y-Portalanbindungen mit Wagen, Flachstange, Distanzstück, Druckplatte, Druckteilen) als Verknüpfungen auf die Einzelteil-Dokumente, dazu die Portalbrücke 80×40×4 in voller Länge.
 
 ```
 python3 cad/live.py cad/zusammenbau/zusammenbau.py

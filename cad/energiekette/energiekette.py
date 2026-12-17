@@ -98,8 +98,10 @@ P = dict(
     nietmutter_m6_d=9.0,
     nietmutter_m5_d=7.0,
     # Kettenturm (Alu-Flachmaterial 40x8) an der Stirn der rechts verlängerten Brücke.
-    # In der Brücke steckt ein Einsteckteil (Druck), das von den M6 des Sattels
-    # mit gehalten wird; der Turm ist mit 4x M6 in dessen Stirnseite geschraubt.
+    # Im verlängerten Rohrende steckt ein Einsteckteil (Druck), gesichert mit 1x M4 von oben
+    # durch den Brückendeckel; der Turm ist mit 4x M6 in dessen Stirnseite geschraubt.
+    # (Portalanbindung Konzept A, 17.12.2026: keine Quer-M6 mehr durch die Brücke; neben der
+    # Flachstange liegt im Rohr die Druckplatte der Brückenklemmung, x -20..20.)
     ausleger_b=40.0,
     ausleger_t=8.0,
     ausleger_y=(-20.0, 20.0),   # ab Portalmitte (= Brückentiefe)
@@ -107,13 +109,14 @@ P = dict(
     bruecke_z=(57.0, 137.0),    # Brücke über Rahmen-OK
     bruecke_wand=4.0,
     bruecke_tiefe=40.0,
-    m6_x=[-11.5, 11.5],         # M6 des Sattels (ab Schienenmitte)
-    m6_z=[75.0, 95.0],
-    einsteck_innen=38.0,        # Einsteckteil reicht bis hier (über die zweite M6)
-    turm_loecher=[(-8.0, 80.0), (8.0, 80.0), (-8.0, 118.0), (8.0, 118.0)],  # (y, z)
-    # links liegt die Sattelschraube M6 (z 75) nur 8,5 mm hinter der Stirn: die
-    # unteren Einsätze würden sie schneiden, deshalb beide Reihen über den Sattel-M6
-    turm_loecher_links=[(-8.0, 106.0), (8.0, 106.0), (-8.0, 124.0), (8.0, 124.0)],
+    einsteck_innen=-21.0,       # Einsteckteil endet 1 mm vor der Druckplatte (x -20)
+    einsteck_tiefe=14.0,        # M6 x 20 durch den Turm: 12 im Einsteckteil
+    einsteck_m4_x=-29.0,        # M4 x 10 von oben durch den Deckel in eine Mutter (Sicherung)
+    turm_loecher=[(-9.0, 80.0), (9.0, 80.0), (-9.0, 118.0), (9.0, 118.0)],  # (y, z)
+    # Linke Stirnplatte der X-Ablage: reicht bis zur Unterkante der Flachstange, 2x M6 in
+    # die Seitenfläche der Flachstange und in die Stirn der Druckplatte (beide y = 0)
+    stuetze_uk=28.0,            # Flachstange-UK (= Wagen-OK) über Rahmen-OK
+    stuetze_m6=[(0.0, 35.5), (0.0, 66.0)],      # (y, z)
 
     # X-Energiekette über der Brücke: igus 2400.03, R75, liegend auf einer Ablage,
     # die an der Kettenseite am Kettenturm und an der Gegenseite an einer Platte an der
@@ -1281,20 +1284,22 @@ def anschlussdose():
 
 
 def einsteckteil():
-    """Steckt in der Brücke (rechts), gehalten von den beiden M6 des Sattels;
-    Stirnseite mit 4x M6 für den Kettenturm (Muttern seitlich eingeschoben)."""
+    """Steckt im verlängerten rechten Brückenende (neben der Flachstange), gesichert mit
+    1x M4 von oben durch den Brückendeckel (Mutter oben eingepresst); Stirnseite mit 4x M6
+    für den Kettenturm (Muttern seitlich eingeschoben)."""
     g = geo()
     w, tb = P["bruecke_wand"], P["bruecke_tiefe"]
     za, zb = P["bruecke_z"]
     sp = 0.2
     x0, x1 = g["a_x1"], P["einsteck_innen"]
-    s = box(x0, x1, -tb / 2 + w + sp, tb / 2 - w - sp, za + w + sp, zb - w - sp)
-    for x in P["m6_x"]:
-        for z in P["m6_z"]:
-            s = s.cut(Part.makeCylinder(3.3, tb, V(x, -tb / 2, z), V(0, 1, 0)))
+    zo = zb - w - sp
+    s = box(x0, x1, -tb / 2 + w + sp, tb / 2 - w - sp, za + w + sp, zo)
     for y, z in P["turm_loecher"]:                     # M6, Mutter seitlich eingeschoben
-        s = s.cut(Part.makeCylinder(3.3, 20, V(x0 - 1, y, z), V(1, 0, 0)))
+        s = s.cut(Part.makeCylinder(3.3, P["einsteck_tiefe"] + 1, V(x0 - 1, y, z), V(1, 0, 0)))
         s = s.cut(fc_dok.mutter(6, V(x0 + 10, y, z), V(1, 0, 0), V(0, 1 if y > 0 else -1, 0), 9))
+    xm = P["einsteck_m4_x"]                            # Sicherung M4 von oben
+    s = s.cut(Part.makeCylinder(2.25, 13, V(xm, 0, zo - 12)))
+    s = s.cut(fc_dok.mutter(4, V(xm, 0, zo - fc_dok.MUTTER[4][1] / 2 + 0.01), V(0, 0, 1)))
     return s.removeSplitter()
 
 
@@ -1405,37 +1410,19 @@ def stopfen_x():
 
 
 def stuetze_x_links():
-    """Platte (Alu 8 mm) an der linken Brückenstirn: 4x M6 in das linke Einsteckteil,
+    """Platte (Alu 8 mm) an der linken Brückenstirn, bis zur Unterkante der Flachstange:
+    2x M6 in die Seitenfläche der Flachstange und in die Stirn der Druckplatte im Rohr,
     oben stößt die X-Ablage dagegen (2x M5 in den Stopfen)."""
     gx = geo_x()
     x0 = gx["x_re"]
     t = P["ausleger_t"]
     py0, py1 = P["ausleger_y"]
-    s = box(x0, x0 + t, py0, py1, P["bruecke_z"][0], gx["z_t0"] + P["traeger_h"])   # oben bündig mit der Ablage
-    for y, z in P["turm_loecher_links"]:
+    s = box(x0, x0 + t, py0, py1, P["stuetze_uk"], gx["z_t0"] + P["traeger_h"])   # oben bündig mit der Ablage
+    for y, z in P["stuetze_m6"]:
         s = s.cut(Part.makeCylinder(3.3, t + 2, V(x0 - 1, y, z), V(1, 0, 0)))
     for y, z in stopfen_loecher():
         s = s.cut(Part.makeCylinder(2.75, t + 2, V(x0 - 1, y, z), V(1, 0, 0)))
     return s
-
-
-def einsteckteil_links():
-    """Wie rechts, in der linken Brückenstirn (x ab Schienenmitte rechts)."""
-    gx = geo_x()
-    w, tb = P["bruecke_wand"], P["bruecke_tiefe"]
-    za, zb = P["bruecke_z"]
-    sp = 0.2
-    xr = gx["x_re"]
-    xm = xr - 20.0                                       # linke Schienenmitte
-    x0 = xm - P["einsteck_innen"]
-    s = box(x0, xr, -tb / 2 + w + sp, tb / 2 - w - sp, za + w + sp, zb - w - sp)
-    for x in P["m6_x"]:
-        for z in P["m6_z"]:
-            s = s.cut(Part.makeCylinder(3.3, tb, V(xm + x, -tb / 2, z), V(0, 1, 0)))
-    for y, z in P["turm_loecher_links"]:              # Mutter hinter der Sattelschraube
-        s = s.cut(Part.makeCylinder(3.3, 24, V(xr + 1, y, z), V(-1, 0, 0)))
-        s = s.cut(fc_dok.mutter(6, V(xr - 14, y, z), V(1, 0, 0), V(0, 1 if y > 0 else -1, 0), 9))
-    return s.removeSplitter()
 
 
 def halter_x():
@@ -1613,9 +1600,7 @@ def druckteile_roh(tr, ri, lb, uk, st, au, ei, xtr, xri, xst, xpf):
            "ekx_mastwinkel": (mastwinkel(), (0, 0, -1), LAGE_PORTAL),
            "ekx_anschlussdose": (anschlussdose()[0], (0, 0, -1), LAGE_PORTAL),
            "ekx_anschlussdose_deckel": (anschlussdose()[1], (0, 0, -1), LAGE_PORTAL),
-           "ek_einsteckteil": (ei, fc_dok.drucklage("ek_einsteckteil"), LAGE_PORTAL),
-           "ek_einsteckteil_links": (einsteckteil_links(), fc_dok.drucklage("ek_einsteckteil_links"),
-                                     LAGE_PORTAL)}
+           "ek_einsteckteil": (ei, fc_dok.drucklage("ek_einsteckteil"), LAGE_PORTAL)}
 
     def verschoben(f, lage):
         f = f.copy()
@@ -1653,7 +1638,7 @@ def main():
     pfad = os.path.join(OUT, "energiekette.FCStd")
     doc, offen = fc_dok.dokument(pfad)
     for alt in ("ekx_festhalter", "ek_leitungsclips", "Kette_20x38_R125", "Kette_X_20x38_R65",
-                "ek_leitungsbuegel"):  # ersetzt
+                "ek_leitungsbuegel", "ek_einsteckteil_links"):  # ersetzt
         if doc.getObject(alt):
             doc.removeObject(alt)
     fc_dok.teil(doc, "ek_traeger_40x20", tr, "stahl")
@@ -1673,8 +1658,7 @@ def main():
               "ekx_umlenkkopf": (uk, "druck"), "ek_verbindungsplatte": (sx["ek_verbindungsplatte"], "druck"),
               "ek_leitungsschellen": (Part.makeCompound(leitungsschellen(schellen)), "druck"),
               "ekx_leitungssockel": (Part.makeCompound(sx["ekx_leitungssockel"]), "druck"),
-              "ekx_stuetze_links": (xst, "alu"), "ekx_stopfen": (sx["ekx_stopfen"], "druck"),
-              "ek_einsteckteil_links": (sx["ek_einsteckteil_links"], "druck")}
+              "ekx_stuetze_links": (xst, "alu"), "ekx_stopfen": (sx["ekx_stopfen"], "druck")}
     for n, (shp, farbe) in portal.items():
         o = fc_dok.teil(doc, n, shp, farbe)
         o.Placement = App.Placement(LAGE_PORTAL, App.Rotation())  # Darstellung in Portalmitte
@@ -1689,7 +1673,7 @@ def main():
     for n, s in (("ek_ausleger", au), ("ek_rinne", ri), ("ek_einsteckteil", ei), ("ekx_halter", xpf),
                  ("ekx_rinne_hinten", rinne_hinten())):
         s.exportStep(os.path.join(OUT, n + ".step"))
-    druck = {"ek_einsteckteil": ei, "ek_einsteckteil_links": sx["ek_einsteckteil_links"],
+    druck = {"ek_einsteckteil": ei,
              "ek_halter_y": sx["ek_halter_y"], "ekx_ablagehalter": sx["ekx_ablagehalter"],
              "ekx_rinnenhalter": Part.makeCompound(sx["ekx_rinnenhalter"]), "ekx_stopfen": sx["ekx_stopfen"],
              "ekx_halter": xpf, "ek_stuetzen_kopf": sx["ek_stuetzen_kopf"],
@@ -1725,9 +1709,8 @@ def main():
                 % (sl.XMin, g["a_x1"]))
         f.write("\n".join(log) + "\n")
         fc_dok.schreibe_waende(f, "ek_einsteckteil", ei)
-        fc_dok.schreibe_waende(f, "ek_einsteckteil_links", sx["ek_einsteckteil_links"])
         for n, sh in druck.items():
-            if n not in ("ek_einsteckteil", "ek_einsteckteil_links"):
+            if n != "ek_einsteckteil":
                 fc_dok.schreibe_waende(f, n, sh)
         le = leitung()
         for n, sh in (("Turm", au), ("Halter Y", halter_y()), ("Ablagehalter X", ablagehalter_x()),

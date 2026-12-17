@@ -137,5 +137,12 @@
  "UT_Fussleiste": 136,
  "Antrieb_650": 137,
  "Antrieb_534": 138,
- "Antrieb_1364": 139
+ "Antrieb_1364": 139,
+ "distanzleiste_12x10": 140,
+ "distanzplatte_40x4": 141,
+ "druckplatte_30x10": 142,
+ "y_klemmturm": 143,
+ "y_spannturm": 144,
+ "x_klemmblock": 145,
+ "x_klemmblock_schalter": 146
 }

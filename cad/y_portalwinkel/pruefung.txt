@@ -1,59 +1,40 @@
-winkel_fest            gültig: True, 52.0 x 180.0 x 94.0 mm, PETG ca. 361 g (100 % Füllung)
-winkel_kasten          gültig: True, 52.0 x 180.0 x 118.0 mm, PETG ca. 369 g (100 % Füllung)
+y_klemmturm            gültig: True, 52.0 x 40.0 x 42.9 mm, PETG ca. 99 g (100 % Füllung)
+y_spannturm            gültig: True, 52.0 x 68.0 x 60.9 mm, PETG ca. 156 g (100 % Füllung)
+x_klemmblock           gültig: True, 40.0 x 10.0 x 69.0 mm, PETG ca. 32 g (100 % Füllung)
+x_klemmblock_schalter  gültig: True, 40.0 x 18.5 x 93.0 mm, PETG ca. 41 g (100 % Füllung)
 spannschlitten         gültig: True, 43.1 x 24.0 x 6.7 mm, PETG ca. 6 g (100 % Füllung)
 klemmplatte_fest       gültig: True, 48.0 x 40.0 x 6.0 mm, PETG ca. 14 g (100 % Füllung)
 klemmplatte_schlitten  gültig: True, 35.4 x 28.0 x 17.3 mm, PETG ca. 9 g (100 % Füllung)
 x_klemmplatte          gültig: True, 40.0 x 5.0 x 36.0 mm, PETG ca. 9 g (100 % Füllung)
 Flachstange gültig: True
+Distanzleisten gültig: True
+Distanzplatte gültig: True
+Druckplatte gültig: True
 
-Radien winkel_fest: R2 an 26 von 28 senkrechten Kanten, Fase an 71 von 89 waagerechten (136 s)
-Radien winkel_kasten: R2 an 32 von 34 senkrechten Kanten, Fase an 92 von 106 waagerechten (163 s)
-Radien spannschlitten: R2 an 4 von 4 senkrechten Kanten, Fase an 18 von 18 waagerechten (21 s)
-Radien klemmplatte_fest: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (3 s)
-Radien klemmplatte_schlitten: R2 an 6 von 6 senkrechten Kanten, Fase an 15 von 15 waagerechten (6 s)
-Radien x_klemmplatte: R2 an 4 von 4 senkrechten Kanten, Fase an 8 von 8 waagerechten (2 s)
+Radien y_klemmturm: R2 an 2 von 4 senkrechten Kanten, Fase an 12 von 12 waagerechten (6 s)
+Radien y_spannturm: R2 an 5 von 9 senkrechten Kanten, Fase an 27 von 27 waagerechten (11 s)
+Radien x_klemmblock: R2 an 4 von 4 senkrechten Kanten, Fase an 16 von 16 waagerechten (9 s)
+Radien x_klemmblock_schalter: R2 an 15 von 15 senkrechten Kanten, Fase an 17 von 17 waagerechten (15 s)
+Radien spannschlitten: R2 an 4 von 4 senkrechten Kanten, Fase an 18 von 18 waagerechten (14 s)
+Radien klemmplatte_fest: R2 an 4 von 4 senkrechten Kanten, Fase an 0 von 0 waagerechten (2 s)
+Radien klemmplatte_schlitten: R2 an 6 von 6 senkrechten Kanten, Fase an 15 von 15 waagerechten (4 s)
+Radien x_klemmplatte: R2 an 4 von 4 senkrechten Kanten, Fase an 8 von 8 waagerechten (1 s)
 
-Wand an Bohrungen winkel_fest: ok (>= 3.0 mm)
-Wand an Bohrungen winkel_kasten: ok (>= 3.0 mm)
+Wand an Bohrungen y_klemmturm: ok (>= 3.0 mm)
+Wand an Bohrungen y_spannturm: ok (>= 3.0 mm)
+Wand an Bohrungen x_klemmblock: ok (>= 3.0 mm)
+Wand an Bohrungen x_klemmblock_schalter: ok (>= 3.0 mm)
 Wand an Bohrungen spannschlitten: ok (>= 3.0 mm)
 Wand an Bohrungen klemmplatte_fest: ok (>= 3.0 mm)
 Wand an Bohrungen klemmplatte_schlitten: ok (>= 3.0 mm)
 Wand an Bohrungen x_klemmplatte: ok (>= 3.0 mm)
 Wand an Bohrungen flachstange: ok (>= 3.0 mm)
 
-Kollision Winkel Fest / Wagen_HGH15CA: 0.000 mm³
-Kollision Winkel Fest / Schiene_HGR15: 0.000 mm³
-Kollision Winkel Fest / Bruecke_80x40x4: 0.000 mm³
-Kollision Winkel Fest / Riemen_HTD5M_15: 0.000 mm³
-Kollision Winkel Fest / Riemen_Ruecktrum: 0.000 mm³
-Kollision Winkel Fest / Flachstange: 0.000 mm³
-Kollision Winkel Fest / Spannschlitten: 0.000 mm³
-Kollision Winkel Fest / Klemmplatte fest: 0.000 mm³
-Kollision Winkel Fest / Klemmplatte Schlitten: 0.000 mm³
-Kollision Winkel Fest / Riemen X: 0.000 mm³
-Kollision Winkel Kasten / Wagen_HGH15CA: 0.000 mm³
-Kollision Winkel Kasten / Schiene_HGR15: 0.000 mm³
-Kollision Winkel Kasten / Bruecke_80x40x4: 0.000 mm³
-Kollision Winkel Kasten / Riemen_HTD5M_15: 0.000 mm³
-Kollision Winkel Kasten / Riemen_Ruecktrum: 0.000 mm³
-Kollision Winkel Kasten / Flachstange: 0.000 mm³
-Kollision Winkel Kasten / Spannschlitten: 0.000 mm³
-Kollision Winkel Kasten / Klemmplatte fest: 0.000 mm³
-Kollision Winkel Kasten / Klemmplatte Schlitten: 0.000 mm³
-Kollision Winkel Kasten / Riemen X: 0.000 mm³
-Kollision Winkel Fest / X-Klemmplatte: 0.000 mm³
-Kollision Winkel Kasten / X-Klemmplatte: 0.000 mm³
-Kollision Riemen X / X-Klemmplatte: 288.750 mm³
-Kollision Riemen X / Spannschlitten: 0.000 mm³
-Kollision Riemen X / Klemmplatte Schlitten: 0.000 mm³
-Kollision Flachstange / Wagen: 0.000 mm³
-Kollision Spannschlitten / Riemen: 0.000 mm³
-(Klemmplatten liegen bewusst 0,7 mm auf dem Riemenrücken = Klemmweg)
-Höhen über Flachstange-Unterseite: Rücktrum UK 17.0, Kanalboden Obertrum 56.9, Turm OK 57.9, Widerlager OK 75.9, X-Riemen Mitte 90.0 (y -30.0)
-(X-Klemmplatte liegt bewusst 0,5 mm auf dem Riemenrücken = Klemmweg)
-Schlitten entspannt: Außenende y 88.2 (Winkelende 90.0)
-Winkel Fest quer: x -26.0 bis 26.0 (Schienenmitte = 0)
-Winkel Kasten quer: x -26.0 bis 26.0 (Schienenmitte = 0)
-Spannweg 20.0 mm (4 Zähne), Widerlager y 30.2..38.2, Lasche außen bis y 65.2 (entspannt)
-Lage 0: Kollision Winkel Fest/Klemmplatte+Lasche 0.000 mm³, Winkel Fest/Schlitten 0.000 mm³
-Lage 1: Kollision Winkel Fest/Klemmplatte+Lasche 0.000 mm³, Winkel Fest/Schlitten 0.000 mm³
+Kollisionen (beide Seiten, ohne gewollte Klemmwege): 0
+(Klemmplatten liegen bewusst 0,7 mm auf dem Riemenrücken Y, die X-Klemmplatte 0,5 mm auf dem Riemen X = Klemmweg)
+Höhen über Flachstange-Unterseite: Rücktrum 17.0..20.8 (Kanal im Distanzstück 15..25, 16 breit), Brücke UK 29.0, Kanalboden Obertrum 56.9, Turm OK 57.9, Widerlager OK 75.9, X-Riemen Mitte 90.0 (y -30.0)
+M6 x 40: Kopfauflage z 43.0, Ende z 3.0 über Flachstange-UK, Einschraubtiefe 12.0 mm
+Schlitten entspannt: Außenende y 85.0 (Flachstangenende 90.0)
+Spannweg 25.0 mm (5 Zähne), Widerlager y 22.0..30.0 (Brücke vorn bei 20.0)
+Lage 0: Kollision Spannturm/Klemmplatte+Lasche 0.000 mm³, Spannturm/Schlitten 0.000 mm³
+Lage 1: Kollision Spannturm/Klemmplatte+Lasche 0.000 mm³, Spannturm/Schlitten 0.000 mm³

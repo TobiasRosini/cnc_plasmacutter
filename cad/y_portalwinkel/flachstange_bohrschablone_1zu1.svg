@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="sans-serif">
 <rect width="297" height="210" fill="white"/>
-<text x="58.5" y="25" font-size="6">Bohrschablone Flachstange 40x15x180 (Y-Portalwinkel) – Maßstab 1:1</text>
-<text x="58.5" y="33" font-size="3.5">Ohne Skalierung drucken. Kontrollmaß: Strich unten muss 100 mm lang sein. Ansicht von oben (Senkseite).</text>
+<text x="58.5" y="25" font-size="6">Bohrschablone Flachstange 40x15x180 (Y-Portal) – Maßstab 1:1</text>
+<text x="58.5" y="33" font-size="3.5">Ohne Skalierung drucken. Kontrollmaß: Strich unten muss 100 mm lang sein. Ansicht von oben, hinten = links im Bild.</text>
 <rect x="58.5" y="70" width="180.0" height="40.0" fill="none" stroke="black" stroke-width="0.3"/>
 <circle cx="80.50" cy="103.00" r="4.00" fill="none" stroke="blue" stroke-width="0.25"/>
 <line x1="77.50" y1="103.00" x2="83.50" y2="103.00" stroke="black" stroke-width="0.15"/>
@@ -39,22 +39,36 @@
 <circle cx="92.50" cy="76.50" r="2.10" fill="none" stroke="red" stroke-width="0.25"/>
 <line x1="89.50" y1="76.50" x2="95.50" y2="76.50" stroke="black" stroke-width="0.15"/>
 <line x1="92.50" y1="73.50" x2="92.50" y2="79.50" stroke="black" stroke-width="0.15"/>
-<circle cx="138.50" cy="103.25" r="1.65" fill="none" stroke="green" stroke-width="0.25"/>
-<line x1="135.50" y1="103.25" x2="141.50" y2="103.25" stroke="black" stroke-width="0.15"/>
-<line x1="138.50" y1="100.25" x2="138.50" y2="106.25" stroke="black" stroke-width="0.15"/>
-<circle cx="158.50" cy="103.25" r="1.65" fill="none" stroke="green" stroke-width="0.25"/>
-<line x1="155.50" y1="103.25" x2="161.50" y2="103.25" stroke="black" stroke-width="0.15"/>
-<line x1="158.50" y1="100.25" x2="158.50" y2="106.25" stroke="black" stroke-width="0.15"/>
-<circle cx="138.50" cy="76.75" r="1.65" fill="none" stroke="green" stroke-width="0.25"/>
-<line x1="135.50" y1="76.75" x2="141.50" y2="76.75" stroke="black" stroke-width="0.15"/>
-<line x1="138.50" y1="73.75" x2="138.50" y2="79.75" stroke="black" stroke-width="0.15"/>
-<circle cx="158.50" cy="76.75" r="1.65" fill="none" stroke="green" stroke-width="0.25"/>
-<line x1="155.50" y1="76.75" x2="161.50" y2="76.75" stroke="black" stroke-width="0.15"/>
-<line x1="158.50" y1="73.75" x2="158.50" y2="79.75" stroke="black" stroke-width="0.15"/>
+<circle cx="204.50" cy="104.00" r="2.10" fill="none" stroke="red" stroke-width="0.25"/>
+<line x1="201.50" y1="104.00" x2="207.50" y2="104.00" stroke="black" stroke-width="0.15"/>
+<line x1="204.50" y1="101.00" x2="204.50" y2="107.00" stroke="black" stroke-width="0.15"/>
+<circle cx="228.50" cy="104.00" r="2.10" fill="none" stroke="red" stroke-width="0.25"/>
+<line x1="225.50" y1="104.00" x2="231.50" y2="104.00" stroke="black" stroke-width="0.15"/>
+<line x1="228.50" y1="101.00" x2="228.50" y2="107.00" stroke="black" stroke-width="0.15"/>
+<circle cx="204.50" cy="76.00" r="2.10" fill="none" stroke="red" stroke-width="0.25"/>
+<line x1="201.50" y1="76.00" x2="207.50" y2="76.00" stroke="black" stroke-width="0.15"/>
+<line x1="204.50" y1="73.00" x2="204.50" y2="79.00" stroke="black" stroke-width="0.15"/>
+<circle cx="228.50" cy="76.00" r="2.10" fill="none" stroke="red" stroke-width="0.25"/>
+<line x1="225.50" y1="76.00" x2="231.50" y2="76.00" stroke="black" stroke-width="0.15"/>
+<line x1="228.50" y1="73.00" x2="228.50" y2="79.00" stroke="black" stroke-width="0.15"/>
+<circle cx="139.50" cy="103.50" r="2.50" fill="none" stroke="green" stroke-width="0.25"/>
+<line x1="136.50" y1="103.50" x2="142.50" y2="103.50" stroke="black" stroke-width="0.15"/>
+<line x1="139.50" y1="100.50" x2="139.50" y2="106.50" stroke="black" stroke-width="0.15"/>
+<circle cx="157.50" cy="103.50" r="2.50" fill="none" stroke="green" stroke-width="0.25"/>
+<line x1="154.50" y1="103.50" x2="160.50" y2="103.50" stroke="black" stroke-width="0.15"/>
+<line x1="157.50" y1="100.50" x2="157.50" y2="106.50" stroke="black" stroke-width="0.15"/>
+<circle cx="139.50" cy="76.50" r="2.50" fill="none" stroke="green" stroke-width="0.25"/>
+<line x1="136.50" y1="76.50" x2="142.50" y2="76.50" stroke="black" stroke-width="0.15"/>
+<line x1="139.50" y1="73.50" x2="139.50" y2="79.50" stroke="black" stroke-width="0.15"/>
+<circle cx="157.50" cy="76.50" r="2.50" fill="none" stroke="green" stroke-width="0.25"/>
+<line x1="154.50" y1="76.50" x2="160.50" y2="76.50" stroke="black" stroke-width="0.15"/>
+<line x1="157.50" y1="73.50" x2="157.50" y2="79.50" stroke="black" stroke-width="0.15"/>
 <text x="58.5" y="120.0" font-size="3.5" fill="blue">blau: 8x Ø4,5 durch, Senkung Ø8 x 7,5 tief (ISO 4762 M4x12) – Wagen HGH15CA</text>
-<text x="58.5" y="126.0" font-size="3.5" fill="red">rot: 4x M5, Kernloch Ø4,2 x 12 tief – Riemenklemmung festes Ende; grün: 4x M4, Kernloch Ø3,3 x 10 tief – Winkel</text>
-<text x="58.5" y="67" font-size="3">Außenseite (+X, Energiekette)</text>
-<line x1="58.5" y1="138.0" x2="158.5" y2="138.0" stroke="black" stroke-width="0.4"/>
-<text x="58.5" y="144.0" font-size="3">100 mm</text>
-<text x="58.5" y="154.0" font-size="3">Koordinaten ab Stangenmitte (Länge / Breite), mm: M4: ±42 / ±68 längs, ±13 quer; M5 (längs/quer): -84/-13.5, -56/-13.5, -84/13.5, -56/13.5; M4: -10/-13.25, 10/-13.25, -10/13.25, 10/13.25</text>
+<text x="58.5" y="126.0" font-size="3.5" fill="red">rot: 8x M5, Kernloch Ø4,2 x 12 tief (NICHT durch, darunter die Wagen) – Riementürme</text>
+<text x="58.5" y="132.0" font-size="3.5" fill="green">grün: 4x M6 durch, Kernloch Ø5 – Brücke (M6x40 von oben)</text>
+<text x="58.5" y="138.0" font-size="3.2">Außenseite (oben im Bild): M6 Ø5 x 12 tief in Längsmitte, Höhe 7,5. Vordere Stirn (rechts im Bild): 2x M4 Ø3,3 x 10, quer ±10, Höhe 7,5.</text>
+<text x="58.5" y="67" font-size="3">Außenseite (+X)</text>
+<line x1="58.5" y1="146.0" x2="158.5" y2="146.0" stroke="black" stroke-width="0.4"/>
+<text x="58.5" y="152.0" font-size="3">100 mm</text>
+<text x="58.5" y="160.0" font-size="3">Koordinaten ab Stangenmitte (längs / quer), mm: M4: ±42 / ±68 längs, ±13 quer; M5: 56/-14, 80/-14, -84/-13.5, -56/-13.5, -84/13.5, -56/13.5, 56/14, 80/14; M6: -9/-13.5, 9/-13.5, -9/13.5, 9/13.5</text>
 </svg>
