@@ -52,11 +52,12 @@ XWAGEN_TEILE = ["x_wagenkoerper", "x_spritzschutz", "x_motorbock",
 
 # aus den Einzelteilen übernommen
 RAHMEN_TEILE_AUS = {"Dummy_Wanne"}
-GEMEINSAM = ["Flachstange_40x15", "spannschlitten", "klemmplatte_fest",
+GEMEINSAM = ["Flachstange_40x15", "distanzleisten", "distanzplatte_40x4", "druckplatte_30x10",
+             "y_klemmturm", "y_spannturm", "spannschlitten", "klemmplatte_fest",
              "klemmplatte_schlitten", "Wagen_HGH15CA"]
 # links einfache Seite, rechts Kastenseite (Energieketten)
-SEITEN_TEILE = {"links": ["winkel_fest", "x_klemmplatte", "y_ref_fahne", "x_schutz_halter"],
-                "rechts": ["winkel_kasten", "x_klemmplatte_rechts", "y_ref_fahne_rechts",
+SEITEN_TEILE = {"links": ["x_klemmblock", "x_klemmplatte", "y_ref_fahne", "x_schutz_halter"],
+                "rechts": ["x_klemmblock_schalter", "x_klemmplatte_rechts", "y_ref_fahne_rechts",
                           "Referenzschalter_X", "x_schutz_halter_rechts", "x_schutzstreifen"]}
 
 
@@ -185,7 +186,11 @@ def main():
     unten.rotate(V(0, 0, 0), V(1, 0, 0), 180)           # kopfüber unter der Brücke
     unten.translate(V(xs0, yc, z0))
     sch = fc_dok.fest(oben).fuse(fc_dok.fest(unten))
-    # Brücke: M4-Gewinde für die X-Schienen oben/unten, Ø6,6 für die M6 der Sättel
+    # Brücke: M4-Gewinde für die X-Schienen oben/unten; an den Enden die Bohrungen der
+    # Portalanbindung (Boden Ø6,6 / Deckel Ø11 für die M6 von oben, Rückwand Ø7 für die
+    # Nietmuttern des X-Klemmblocks, aus y_portalwinkel), rechts Ø4,5 im Deckel für die
+    # Sicherung des Einsteckteils (M4, energiekette einsteck_m4_x). Maße wie dort (m6_x/m6_y,
+    # deckel_loch, xb_m5_z - 29): ändern sie sich, hier nachziehen.
     br_l = br
     xl = 20.0
     while xl <= lx - 20.0 + 1e-6:
@@ -193,10 +198,15 @@ def main():
             br_l = br_l.cut(Part.makeCylinder(1.65, P["bruecke_wand"] + 2, V(xs0 + xl, yc, zz)))
         xl += 60.0
     for xs in sx:
-        for ddx in (-11.5, 11.5):
-            for ddz in (18.0, 38.0):
-                br_l = br_l.cut(Part.makeCylinder(3.3, (y1 - y0) + 2, V(xs + ddx, y0 - 1, z0 + ddz),
-                                                  V(0, 1, 0)))
+        for (ddx, ddy) in [(a * 13.5, b_ * 9.0) for a in (-1, 1) for b_ in (-1, 1)]:
+            br_l = br_l.cut(Part.makeCylinder(3.3, P["bruecke_wand"] + 2, V(xs + ddx, yc + ddy, z0 - 1)))
+            br_l = br_l.cut(Part.makeCylinder(5.5, P["bruecke_wand"] + 2,
+                                              V(xs + ddx, yc + ddy, z1 - P["bruecke_wand"] - 1)))
+        for ddz in (21.0, 37.0):
+            br_l = br_l.cut(Part.makeCylinder(3.5, P["bruecke_wand"] + 2, V(xs, y0 - 1, z0 + ddz),
+                                              V(0, 1, 0)))
+    br_l = br_l.cut(Part.makeCylinder(2.25, P["bruecke_wand"] + 2,
+                                      V(sx[0] - 29.0, yc, z1 - P["bruecke_wand"] - 1)))
     b.Shape = br_l
     br = br_l
     o = fc_dok.teil(doc, "X_Schienen_HGR15", sch, "dummy")
@@ -278,7 +288,7 @@ def main():
         link(doc, "EK_" + n, dek.getObject(n), pl_fest, g_e)
     pl_portal = App.Placement(V(sx[0], py, z_schiene_rahmen), App.Rotation())
     for n in ("ek_ausleger", "ek_einsteckteil", "ekx_traeger_40x20", "ekx_rinne",
-              "ekx_stuetze_links", "ekx_stopfen", "ek_einsteckteil_links",
+              "ekx_stuetze_links", "ekx_stopfen",
               "ek_halter_y", "ekx_ablagehalter", "ekx_rinne_hinten", "ekx_rinnenhalter", "ek_Leitung",
               "ek_leitungsbogen", "ekx_mast", "ekx_umlenkkopf", "ekx_distanzstueck", "ekx_mastwinkel",
               "ek_verbindungsplatte", "ek_leitungsschellen", "ekx_leitungssockel",

@@ -40,9 +40,11 @@ Geprüft mit `python3 cad/live.py cad/pruefe_montage.py`. Die Prüfung meldet je
 | Verbindung | Ausführung | Stand |
 |---|---|---|
 | Flachstange auf Y-Wagen | 4× M4 von oben, gesenkt | ok |
-| Y-Winkel (Druck) auf Flachstange | M4 gesenkt in Gewinde in der Flachstange, Riemenklemme M5×60 durch Turm und Basis in Gewinde | ok (lange Schraube, aber in Gewinde) |
-| Sattel ↔ Brücke | 4× M6×60 quer durch Sattel, Brücke und Einsteckteil, Muttern vorn eingepresst, Köpfe hinten | bleibt. Zugang geprüft: Muttern sind gefangen, die unteren Köpfe immer frei, die oberen liegen unter Y-Klemmplatte und Fahne → Brücke vor der Riemenklemme montieren |
-| Kettenturm / linke Platte an Einsteckteil | 4× M6 in Muttern, seitlich in Schlitze geschoben | links Löcher verlegt (schnitten die Sattel-M6) |
+| Brücke an Flachstange | 4× M6×40 8.8 je Seite von oben durch Deckelloch Ø11, Druckplatte Flachstahl 30 × 10 im Rohr, Brückenboden Ø6,6 und Distanzstück (Alu 12 × 10 + 40 × 4) in Gewinde 12 tief in der Flachstange | **neu** (17.12.2026), ganz aus Metall, nachspannbar von oben |
+| Riementürme Y auf Flachstange | Klemmturm 4× M5×60 durch Turm und Klemmplatte, Spannturm 4× M5×40 gesenkt, je in Gewinde 12 tief | **neu** |
+| X-Klemmblock an Brücke | 2× M5×16 gesenkt in Nietmuttern M5 in der Brückenrückwand; X-Klemmplatte 4× M3×16 in eingepresste Muttern | **neu** |
+| Kettenturm an Einsteckteil (rechts) | 4× M6 in Muttern, seitlich in Schlitze geschoben; Einsteckteil 1× M4×10 von oben durch den Deckel gesichert | **neu** gekürzt |
+| Linke Platte an Brückenende | 2× M6×16: in die Seitenfläche der Flachstange und in die Stirn der Druckplatte | **neu**, linkes Einsteckteil entfällt |
 | X-Schienen an Brücke | M4 in die 4-mm-Alu-Wand | ok |
 | X-Wagenkörper auf X-Wagen | 4× + 4× M4, gesenkt mit Scheibe | ok |
 | Z-Grundplatte an Wagenkörper | 6× M5 in Muttern, von der Seite eingeschoben | ok |
@@ -57,13 +59,14 @@ Keine Gewindeeinsätze mehr. Wo die Schraube die Mutter in eine Tasche an der Au
 
 | Teil | Muttern |
 |---|---|
-| y_portalwinkel (beide) | 4× M3 innen an der Sattelrückwand (X-Riemenklemme) |
+| x_klemmblock (beide) | 4× M3 auf der Brückenseite eingepresst (X-Riemenklemme) |
+| y_spannturm / spannschlitten | 4× M3 unten im Schlitten (Klemmplatte), Kopf der Spannschraube M5 in Tasche im Widerlager |
 | x_wagenkoerper | 4× M4 (Motorbock), 6× M5 (Z-Grundplatte), 4× M3 (Spritzschutz), alle seitlich |
 | z_kopf | 8× M4 unten (FK10, Motorhalter), 2× M5 von unten in Schlitze (Halter X-Kette) |
 | z_mutterblock | 4× M4 hinten |
 | z_halter_oben | 1× M12 eingepresst (Schalter Schwimmkopf); 2× M5 von oben in Gewinde im Schlitten |
 | z_traeger | Kegelschmiernippel M6 in Gewinde, im Druck geschnitten |
-| ek_einsteckteil rechts/links | je 4× M6 seitlich |
+| ek_einsteckteil (nur rechts) | 4× M6 seitlich, 1× M4 oben (Sicherung) |
 | ek_halter_y | 2× M5 oben (Kettenende), 2× M5 von oben in Schlitze (Turm) |
 | ekx_ablagehalter | 2× M5 von unten (Turm), 2× M5 seitlich im Zapfen |
 | ekx_rinnenhalter | je 2× M5 von unten in Nietmuttern der Ablage, 1× M4 seitlich (Ablage hinten); der dritte zusätzlich 1× M5 seitlich (hinteres M5 des festen X-Kettenendes) |

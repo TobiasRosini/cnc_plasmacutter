@@ -1,10 +1,9 @@
 Druckbarkeit (Überhang flacher als 45° = kritisch; schräge Stellen bis 6 mm und waagerechte bis 10 mm Spannweite gelten als druckbar)
 Lage: Modellachse, die beim Druck nach oben zeigt (Koordinaten wie im Teileskript)
-grün 41, gelb 7
+grün 45, gelb 5
 
 GRÜN  einpressmuster               Lage +Z oben, Auflage 5744 mm², Höhe 8 mm, 0 kleine Stellen
-GRÜN  ek_einsteckteil              Lage +Y oben, Auflage 7381 mm², Höhe 32 mm, 10 kleine Stellen
-GRÜN  ek_einsteckteil_links        Lage +Y oben, Auflage 3908 mm², Höhe 32 mm, 10 kleine Stellen
+GRÜN  ek_einsteckteil              Lage +Y oben, Auflage 3294 mm², Höhe 32 mm, 12 kleine Stellen
 GRÜN  ek_halter_y                  Lage +Z oben, Auflage 3379 mm², Höhe 20 mm, 4 kleine Stellen
 GRÜN  ek_leitungsbogen_a           Lage +X oben, Auflage 12686 mm², Höhe 28 mm, 11 kleine Stellen
 GRÜN  ek_leitungsbogen_b           Lage -X oben, Auflage 12397 mm², Höhe 29 mm, 11 kleine Stellen
@@ -23,6 +22,7 @@ GRÜN  ekx_rinnenhalter             Lage +Z oben, Auflage 10738 mm², Höhe 28 m
 GRÜN  ekx_schelle_einseitig        Lage +Z oben, Auflage 723 mm², Höhe 17 mm, 33 kleine Stellen
 GRÜN  ekx_stopfen                  Lage +Z oben, Auflage 872 mm², Höhe 16 mm, 6 kleine Stellen
 GRÜN  ekx_umlenkkopf               Lage -X oben, Auflage 10383 mm², Höhe 60 mm, 17 kleine Stellen
+GRÜN  schienenlehre                Lage +Y oben, Auflage 3158 mm², Höhe 30 mm, 4 kleine Stellen
 GRÜN  ub_ablauf_deckel             Lage +Z oben, Auflage 1465 mm², Höhe 18 mm, 0 kleine Stellen
 GRÜN  ub_ablauf_halter             Lage -X oben, Auflage 3899 mm², Höhe 50 mm, 12 kleine Stellen
 GRÜN  ub_abstand_hinten            Lage +X oben, Auflage 1233 mm², Höhe 20 mm, 1 kleine Stellen
@@ -48,12 +48,11 @@ GRÜN  y_umlenkhalter_l             Lage +Y oben, Auflage 2931 mm², Höhe 64 mm
 GRÜN  klemmplatte_fest             Lage +Z oben, Auflage 1822 mm², Höhe 6 mm, 0 kleine Stellen
 GRÜN  klemmplatte_schlitten        Lage +Z oben, Auflage 953 mm², Höhe 17 mm, 1 kleine Stellen
 GRÜN  spannschlitten               Lage +Z oben, Auflage 930 mm², Höhe 7 mm, 4 kleine Stellen
-GELB  winkel_fest                  Lage +Z oben, Auflage 5349 mm², Höhe 94 mm, 32 kleine Stellen, 1 größere:
-        waagerecht   2848 mm², Spannweite  16.5, Länge 178.0,   9.0 mm über dem Bett, Mitte (0, 0)
-GELB  winkel_kasten                Lage +Z oben, Auflage 5348 mm², Höhe 118 mm, 50 kleine Stellen, 2 größere:
-        waagerecht   2848 mm², Spannweite  16.5, Länge 178.0,   9.0 mm über dem Bett, Mitte (0, 0)
-        schräg        193 mm², Spannweite   8.7, Länge  20.0, 112.2 mm über dem Bett, Mitte (10, -25)
+GRÜN  x_klemmblock                 Lage -Y oben, Auflage 2604 mm², Höhe 10 mm, 4 kleine Stellen
+GRÜN  x_klemmblock_schalter        Lage -X oben, Auflage 1015 mm², Höhe 40 mm, 16 kleine Stellen
 GRÜN  x_klemmplatte                Lage +Y oben, Auflage 1400 mm², Höhe 5 mm, 0 kleine Stellen
+GRÜN  y_klemmturm                  Lage -Y oben, Auflage 2069 mm², Höhe 40 mm, 12 kleine Stellen
+GRÜN  y_spannturm                  Lage +Y oben, Auflage 2279 mm², Höhe 68 mm, 9 kleine Stellen
 GRÜN  z_halter                     Lage +Z oben, Auflage 2863 mm², Höhe 90 mm, 10 kleine Stellen
 GRÜN  z_halter_oben                Lage +Z oben, Auflage 3790 mm², Höhe 15 mm, 2 kleine Stellen
 GRÜN  z_klemmdeckel                Lage -Y oben, Auflage 4135 mm², Höhe 22 mm, 1 kleine Stellen
