@@ -18,7 +18,7 @@ Stand 18.12.2026, Konzept A (Brücke mit 4× M6 ganz aus Metall auf der Flachsta
 | 6 | Flach 40 × 8 | AlMgSi0,5 (6060) | 358 | 1 | 356,1 | Mast (096) | 7,17 |
 | 7 | Flach 40 × 8 | AlMgSi0,5 (6060) | 219 | 1 | 217 | Platte links (081), **neu 217 statt 188** | 4,83 |
 | 8 | Flach 40 × 4 | AlMgSi0,5 (6060) | 150 | 1 | 2× 65 × 33 | Halter Spritzschutz X (032), selbst sägen | 2,31 |
-| 9 | Flach 40 × 15 (Fräsrohling) | AlCuMgPb (2007) | 100 | 1 | 2× 40 × 40 × 14 | Distanzstück U unter der Brücke, aus dem Vollen (ersetzt 140 + 141) | 4,84 |
+| 9 | Flach 40 × 15 (Fräsrohling) | AlCuMgPb (2007) | 100 | 1 | 2× 40 × 40 × 14 | Distanzstück U unter der Brücke, aus dem Vollen (148) | 4,84 |
 | 10 | Vierkant 20 × 20 | AlMgSi0,5 (6060) | 222 | 2 | 220 | Z-Leisten (044) | 11,16 |
 | 11 | U-Profil 20 × 60 × 20 × 2 | AlMgSi0,5 (6060) | 865 | 1 | 862,8 | Rinne Y (073) | 9,81 |
 | 12 | U-Profil 20 × 60 × 20 × 2 | AlMgSi0,5 (6060) | 532 | 1 | 529,9 | Rinne X (080) | 6,59 |
@@ -32,7 +32,7 @@ Grundlage der Preise (Meterpreis / Sägekosten je Schnitt): RR 80 × 40 × 4 45,
 ## Hinweise
 
 - **Legierung:** Flach 40 × 15 trägt Gewinde (4× M6 für die Brücke, 8× M5, M4): dort AlCuMgPb (EN AW-2007) wählen, zerspant und hält Gewinde besser als 6060; Aufpreis 1,48 €. Die Platten in 5083, kein Reinaluminium. Der Rest in 6060 reicht.
-- **Distanzstück als U aus dem Vollen (Stand 18.12., im CAD noch 2 Leisten 12 × 10 + Platte 40 × 4):** Rohling Flach 40 × 15, die Breite 40 bleibt pressblank. Am ganzen 100er Stab von oben die Nut 16 breit, 10 tief mittig längs fräsen und die Höhe einseitig von 15 auf 14 planen, dann in 2 × 40 sägen und die Stirnseiten auf 40 planen. Die Nut ist der Kanal für das Rücktrum Y, Stege bleiben 12 breit; danach die 4× Ø6,6 für die M6 (x ±13,5 / y ±9, liegen in den Stegen). Die Höhe 14 bestimmt die Brückenlage; beide Teile in einer Aufspannung planen.
+- **Distanzstück als U aus dem Vollen:** Rohling Flach 40 × 15, die Breite 40 bleibt pressblank. Am ganzen 100er Stab von oben die Nut 16 breit, 10 tief mittig längs fräsen und die Höhe einseitig von 15 auf 14 planen, dann in 2 × 40 sägen und die Stirnseiten auf 40 planen. Die Nut ist der Kanal für das Rücktrum Y, Stege bleiben 12 breit; danach die 4× Ø6,6 für die M6 (x ±13,5 / y ±9, liegen in den Stegen). Die Höhe 14 bestimmt die Brückenlage; beide Teile in einer Aufspannung planen.
 - **Nicht hier bestellen:** Haube aus Alu-Blech 0,5 (Abwicklung 1966 × 1031, gekantet). alu-verkauf führt Blech erst ab 1,0 mm; besser beim Blechbearbeiter vor Ort zuschneiden und kanten lassen.
 - **Halter Spritzschutz X (032):** zwei 4-mm-Alu-Teile an der vorderen Stirn der Y-Flachstangen, innen mit einer Lasche nach unten, an der der Schutzstreifen (Flachstahl 50 × 3) der unteren X-Schiene hängt (Montage Schritt 12). Das Modell sieht sie „aus der Wand des Reststücks“ der Brücke vor; ein eigenes Rohrstück dafür lohnt nicht, die Kontur 65 × 33 passt ins Flach 40 × 4 (Pos. 8).
 - Nicht aus Alu, nur zur Abgrenzung: Druckplatte 30 × 10 in der Brücke ist Flachstahl (Stahlliste).

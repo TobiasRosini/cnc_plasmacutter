@@ -128,12 +128,11 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 134 | ekx_anschlussdose | 1 | Druck | 68 × 50 × 37 | Energieketten | energiekette/ekx_anschlussdose.step |  |
 | 135 | ekx_anschlussdose_deckel | 1 | Druck | 68 × 50 × 3 | Energieketten | energiekette/ekx_anschlussdose_deckel.step |  |
 | 136 | UT_Fussleiste | 4 | Stahl | 230 × 80 × 10 | Untertisch |  |  |
-| 140 | distanzleiste_12x10 | 4 | Alu | 40 × 12 × 10 | Portal | y_portalwinkel/distanzleiste_12x10.step |  |
-| 141 | distanzplatte_40x4 | 2 | Alu | 40 × 40 × 4 | Portal | y_portalwinkel/distanzplatte_40x4.step |  |
 | 142 | druckplatte_30x10 | 2 | Stahl | 40 × 30 × 10 | Portal | y_portalwinkel/druckplatte_30x10.step |  |
 | 143 | y_klemmturm | 2 | Druck | 52 × 43 × 40 | Portal | y_portalwinkel/y_klemmturm.step |  |
 | 144 | y_spannturm | 2 | Druck | 68 × 61 × 52 | Portal | y_portalwinkel/y_spannturm.step |  |
 | 145 | x_klemmblock | 2 | Druck | 69 × 40 × 10 | Portal | y_portalwinkel/x_klemmblock.step |  |
 | 147 | x_klemmplatte_schalter | 1 | Druck | 61 × 40 × 21 | Portal | y_portalwinkel/x_klemmplatte_schalter.step |  |
+| 148 | distanzstueck_40x40x14 | 2 | Alu | 40 × 40 × 14 | Portal | y_portalwinkel/distanzstueck_40x40x14.step |  |
 
-131 verschiedene Teile, 220 Stück.
+130 verschiedene Teile, 216 Stück.

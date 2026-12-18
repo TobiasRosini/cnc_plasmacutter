@@ -6,8 +6,8 @@ Ersetzt die gedruckten Winkel (winkel_fest / winkel_kasten) mit Sattel und Quer-
 
 Aufbau (von unten nach oben):
   HGR15-Schiene -> 2x HGH15CA-Wagen -> Alu-Flachstange 40x15 (gesenkte M4) ->
-  Distanzstück 14 hoch (2 Leisten Alu-Flach 12x10, dazwischen der Kanal für das
-  Rücktrum Y, darauf Platte Alu-Flach 40x4) -> Brückenboden -> Druckplatte Flachstahl
+  Distanzstück 14 hoch (Frästeil aus Alu-Flach 40x15, U nach unten offen: Nut 16 x 10
+  als Kanal für das Rücktrum Y, Stege 12, Deckel 4) -> Brückenboden -> Druckplatte Flachstahl
   30x10 im Rohr. 4x M6x40, durch das offene Rohrende eingeschoben, im Rohr aufgerichtet
   und durch Druckplatte und Boden gesteckt; Gewinde in der Flachstange, angezogen und
   nachgespannt von oben mit Inbus SW5 durch die Deckellöcher Ø8.
@@ -62,7 +62,7 @@ P = dict(
     fl_laenge=180.0,
     # Spritzschutz der unteren X-Schiene: Flachstahl 50 x 3 von Halter zu Halter, läuft
     # zwischen Z-Grundplatte und Brenner unter dem Z-Schlitten durch. Getragen von je einem
-    # Halter (Alu 4 mm, aus dem Reststück der Brücke) an der vorderen Stirn der Flachstange (2x M4 in Gewinde).
+    # Halter (Alu-Flach 40 × 4) an der vorderen Stirn der Flachstange (2x M4 in Gewinde).
     spur=680.0,                 # Schienenabstand Y (Mitte-Mitte)
     sh_t=4.0,
     sh_x=(-20.0, 45.0),         # Halter: oben über die Stirn der Flachstange bis innen
@@ -90,9 +90,8 @@ P = dict(
 
     # Distanzstück (Spalt Flachstange-OK bis Brücken-UK, Brücke und Wagen liegen fest)
     distanz_hoehe=14.0,
-    leiste_b=12.0,              # 2 Leisten Alu-Flach 12 x 10 an den Außenkanten
-    leiste_h=10.0,              # -> Kanal 16 breit, 10 hoch für das Rücktrum
-    dplatte_t=4.0,              # darauf Alu-Flach 40 x 4, 40 lang
+    leiste_b=12.0,              # Frästeil aus Alu-Flach 40 x 15, 40 lang: Stege 12 breit
+    leiste_h=10.0,              # -> Nut 16 breit, 10 tief für das Rücktrum (nach unten offen)
 
     # Klemmung Brücke: 4x M6 x 40 (8.8) von oben, Kopf auf der Druckplatte im Rohr,
     # Gewinde durchgehend in der Flachstange
@@ -279,29 +278,17 @@ def flachstange():
     return s
 
 
-def distanzleisten():
-    """Zwei Leisten Alu-Flach 12 x 10 (40 lang) an den Außenkanten der Flachstange;
-    dazwischen läuft das Rücktrum Y."""
-    z0, z1 = P["fl_dicke"], P["fl_dicke"] + P["leiste_h"]
-    b, lb, hb = P["fl_breite"] / 2, P["leiste_b"], P["br_breite"] / 2
-    res = []
-    for sx in (-1, 1):
-        x0, x1 = sorted((sx * (b - lb), sx * b))
-        s = box(x0, x1, -hb, hb, z0, z1)
-        for x, y in m6_punkte():
-            if x * sx > 0:
-                s = s.cut(zyl(P["m6_durchgang"], P["leiste_h"] + 2, x, y, z0 - 1))
-        res.append(s)
-    return Part.makeCompound(res)
-
-
-def distanzplatte():
-    """Platte Alu-Flach 40 x 4 (40 lang) auf den Leisten, unter der Brücke."""
-    z0 = P["fl_dicke"] + P["leiste_h"]
+def distanzstueck():
+    """Distanzstück 40 x 40 x 14, Frästeil aus Alu-Flach 40 x 15 (Breite 40 pressblank,
+    Höhe auf 14 geplant). Nach unten offenes U: Nut 16 breit, 10 tief für das Rücktrum Y,
+    Stege 12 breit an den Außenkanten, darin die 4x M6-Durchgänge."""
+    z0, z1 = P["fl_dicke"], P["fl_dicke"] + P["distanz_hoehe"]
     b, hb = P["fl_breite"] / 2, P["br_breite"] / 2
-    s = box(-b, b, -hb, hb, z0, z0 + P["dplatte_t"])
+    nb = b - P["leiste_b"]
+    s = box(-b, b, -hb, hb, z0, z1)
+    s = s.cut(box(-nb, nb, -hb - 1, hb + 1, z0 - 1, z0 + P["leiste_h"]))
     for x, y in m6_punkte():
-        s = s.cut(zyl(P["m6_durchgang"], P["dplatte_t"] + 2, x, y, z0 - 1))
+        s = s.cut(zyl(P["m6_durchgang"], P["distanz_hoehe"] + 2, x, y, z0 - 1))
     return s
 
 
@@ -786,8 +773,7 @@ def verschoben(shape, dx):
 def main():
     import Mesh
     fl = flachstange()
-    dl = distanzleisten()
-    dpl = distanzplatte()
+    dst = distanzstueck()
     drp = druckplatte()
     dm = dummies()
 
@@ -809,8 +795,7 @@ def main():
     druck = fc_dok.sexy(druck, pfad, log)
     doc, offen = fc_dok.dokument(pfad)
     fc_dok.teil(doc, "Flachstange_40x15", fl, "alu")
-    fc_dok.teil(doc, "distanzleisten", dl, "alu")
-    fc_dok.teil(doc, "distanzplatte_40x4", dpl, "alu")
+    fc_dok.teil(doc, "distanzstueck_40x40x14", dst, "alu")
     fc_dok.teil(doc, "druckplatte_30x10", drp, "stahl")
     for name, shp in druck.items():
         if name == "x_klemmplatte_schalter":
@@ -836,15 +821,13 @@ def main():
     fc_dok.speichern(doc, pfad, offen)
 
     fl.exportStep(os.path.join(OUT, "flachstange_40x15.step"))
-    max(dl.Solids, key=lambda s: s.BoundBox.XMin).exportStep(
-        os.path.join(OUT, "distanzleiste_12x10.step"))
-    dpl.exportStep(os.path.join(OUT, "distanzplatte_40x4.step"))
+    dst.exportStep(os.path.join(OUT, "distanzstueck_40x40x14.step"))
     drp.exportStep(os.path.join(OUT, "druckplatte_30x10.step"))
     for name, shp in druck.items():
         shp.exportStep(os.path.join(OUT, name + ".step"))
         Mesh.Mesh(shp.tessellate(0.05)).write(os.path.join(OUT, name + ".stl"))
     for alt in ("winkel_fest", "winkel_kasten", "winkel_druckteil", "winkel_motor",
-                "x_klemmblock_schalter"):
+                "x_klemmblock_schalter", "distanzleiste_12x10", "distanzplatte_40x4"):
         for end in (".step", ".stl"):
             if os.path.exists(os.path.join(OUT, alt + end)):
                 os.remove(os.path.join(OUT, alt + end))
@@ -861,7 +844,7 @@ def main():
             f.write("%-22s gültig: %s, %.1f x %.1f x %.1f mm, PETG ca. %.0f g (100 %% Füllung)\n"
                     % (name, shp.isValid(), bb.XLength, bb.YLength, bb.ZLength,
                        shp.Volume / 1000 * 1.27))
-        for name, shp in (("Flachstange", fl), ("Distanzleisten", dl), ("Distanzplatte", dpl),
+        for name, shp in (("Flachstange", fl), ("Distanzstück", dst),
                           ("Druckplatte", drp)):
             f.write("%s gültig: %s\n" % (name, shp.isValid()))
         f.write("\n" + "\n".join(log) + "\n\n")
@@ -870,7 +853,7 @@ def main():
         f.write("\n")
 
         # Alle Teile einer Seite paarweise (lokale Lage, rechts gespiegelt)
-        gemeinsam = {"Flachstange": fl, "Distanzleisten": dl, "Distanzplatte": dpl,
+        gemeinsam = {"Flachstange": fl, "Distanzstück": dst,
                      "Druckplatte": drp, "Klemmturm": druck["y_klemmturm"],
                      "Spannturm": druck["y_spannturm"], "Spannschlitten": druck["spannschlitten"],
                      "Klemmplatte fest": druck["klemmplatte_fest"],

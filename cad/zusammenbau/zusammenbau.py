@@ -52,7 +52,7 @@ XWAGEN_TEILE = ["x_wagenkoerper", "x_spritzschutz", "x_motorbock",
 
 # aus den Einzelteilen übernommen
 RAHMEN_TEILE_AUS = {"Dummy_Wanne"}
-GEMEINSAM = ["Flachstange_40x15", "distanzleisten", "distanzplatte_40x4", "druckplatte_30x10",
+GEMEINSAM = ["Flachstange_40x15", "distanzstueck_40x40x14", "druckplatte_30x10",
              "y_klemmturm", "y_spannturm", "spannschlitten", "klemmplatte_fest",
              "klemmplatte_schlitten", "Wagen_HGH15CA"]
 # links einfache Seite, rechts Kastenseite (Energieketten)
