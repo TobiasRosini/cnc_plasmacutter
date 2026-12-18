@@ -36,12 +36,10 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 034 | Schiene_HGR15_640 | 2 | Kaufteil | 640 × 15 × 15 | X-Achse |  |  |
 | 035 | x_wagenkoerper | 1 | Druck | 172 × 69 × 60 | X-Achse | x_wagen/x_wagenkoerper.step |  |
 | 036 | x_spritzschutz | 1 | Stahl | 69 × 60 × 1 | X-Achse | x_wagen/x_spritzschutz.step |  |
-| 037 | x_motorbock | 1 | Druck | 94 × 90 × 84 | X-Achse | x_wagen/x_motorbock.step |  |
+| 037 | x_motorbock | 1 | Druck | 98 × 94 × 94 | X-Achse | x_wagen/x_motorbock.step |  |
 | 038 | Riemenscheibe_HTD5M | 3 | Kaufteil | 44 × 44 × 27 | X-Achse, Y-Antrieb |  |  |
-| 039 | Umlenkrolle_22 | 2 | Kaufteil | 22 × 22 × 17 | X-Achse |  |  |
 | 040 | Motor_NEMA23_88 | 2 | Kaufteil | 88 × 79 × 56 | X-Achse, Z-Achse |  |  |
 | 041 | x_ref_stift | 1 | Stahl | 10 × 6 × 6 | X-Achse | x_wagen/x_ref_stift.step |  |
-| 042 | Riemen_HTD5M_15_294 | 2 | Kaufteil (Riemen) | 294 × 15 × 4 | X-Achse |  |  |
 | 043 | z_grundplatte | 1 | Alu | 308 × 104 × 12 | Z-Achse | z_achse/z_grundplatte.step |  |
 | 044 | z_leisten_20x20 | 2 | Alu | 220 × 20 × 20 | Z-Achse | z_achse/z_leisten_20x20.step |  |
 | 045 | z_schlitten | 1 | Alu | 120 × 100 × 12 | Z-Achse | z_achse/z_schlitten.step |  |
@@ -134,5 +132,7 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 145 | x_klemmblock | 2 | Druck | 69 × 40 × 10 | Portal | y_portalwinkel/x_klemmblock.step |  |
 | 147 | x_klemmplatte_schalter | 1 | Druck | 61 × 40 × 21 | Portal | y_portalwinkel/x_klemmplatte_schalter.step |  |
 | 148 | distanzstueck_40x40x14 | 2 | Alu | 40 × 40 × 14 | Portal | y_portalwinkel/distanzstueck_40x40x14.step |  |
+| 149 | Umlenkrolle_30 | 2 | Kaufteil | 30 × 30 × 17 | X-Achse |  |  |
+| 151 | Riemen_HTD5M_15_291 | 2 | Kaufteil (Riemen) | 291 × 15 × 4 | X-Achse |  |  |
 
 130 verschiedene Teile, 216 Stück.

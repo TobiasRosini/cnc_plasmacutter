@@ -2,17 +2,17 @@ Druckplatten (erzeugt von cad/druckplatten.py, nicht von Hand ändern)
 Bett x 0–217, y 11–220, Rand 4, Abstand 5 mm; Teile in Drucklage aus druckbarkeit.txt
 53 Teile auf 8 Platten (ASA 2, PETG 6)
 
-platte_01_asa.3mf  ASA, 4 Teile, max. Höhe 90 mm, Fläche 66 %
-     1 × x_motorbock                  -Y oben,  94 ×  84 ×  90 mm
+platte_01_asa.3mf  ASA, 3 Teile, max. Höhe 94 mm, Fläche 65 %
+     1 × x_motorbock                  -Y oben,  94 ×  98 ×  94 mm
      1 × x_wagenkoerper               -X oben,  69 × 172 ×  60 mm
      1 × z_kopf                       -Z oben, 110 ×  78 ×  20 mm
-     1 × z_mutterblock                +Z oben,  40 ×  46 ×  54 mm
 
-platte_02_asa.3mf  ASA, 5 Teile, max. Höhe 90 mm, Fläche 56 %
+platte_02_asa.3mf  ASA, 6 Teile, max. Höhe 90 mm, Fläche 60 %
      1 × z_halter                     +Z oben,  78 ×  50 ×  90 mm
      1 × z_halter_oben                +Z oben,  78 ×  72 ×  15 mm
      1 × z_klemmdeckel                -Y oben,  70 ×  60 ×  22 mm
      1 × z_motorhalter                -Z oben,  84 ×  64 ×  53 mm
+     1 × z_mutterblock                +Z oben,  40 ×  46 ×  54 mm
      1 × z_traeger                    +Y oben,  70 ×  92 ×  22 mm
 
 platte_03_petg.3mf  PETG, 4 Teile, max. Höhe 48 mm, Fläche 74 %

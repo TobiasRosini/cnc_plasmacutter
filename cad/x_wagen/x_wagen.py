@@ -85,9 +85,9 @@ P = dict(
     riemen_breite=15.0,
     riemen_dicke=3.8,
     # Omega
-    rolle_d=22.0,               # 608
-    rolle_h=17.0,               # 2x 608 + Bordscheiben
-    rolle_x=26.0,
+    rolle_d=30.0,               # gedreht, 2x 608 innen, Borde angedreht (Riemenrücken schonen)
+    rolle_h=17.0,               # 2x 608 + Borde
+    rolle_x=29.0,               # Riemen bleibt außen am Mittelsteg vorbei
     scheibe_abstand=44.0,       # Scheibenmitte hinter den Rollenmitten: auch ganz vorn bleiben
                                 # zwischen Motor und Flanschwand gut 10 mm für einen Hebel
     achse_d=8.4,
@@ -99,14 +99,14 @@ P = dict(
     # Motor NEMA23 kompakt
     motor_kante=57.0,
     motor_laenge=56.0,
-    motor_welle_d=8.0,
+    motor_welle_d=5.0,          # 23HS6430: Welle 5 mm rund (laut Tobi)
     motor_kabel=270.0,          # Kabelaustritt nach hinten
     motor_lochabstand=47.14,
     motor_zentrier_d=38.1,
     m5_mutter_sw=fc_dok.MUTTER[5][0],
     m5_mutter_tiefe=4.5,
     # Motorbock (Druck)
-    bock_x=42.0,                # halbe Breite hinten (begrenzt den X-Weg an den Sätteln)
+    bock_x=49.0,                # halbe Breite hinten (begrenzt den X-Weg an den Sätteln)
     bock_seite=4.0,             # Seitenwände (außen an den Rollen vorbei)
     bock_hinten=-100.0,         # Hinterkante Seitenwände / untere Platte
     bock_steg=9.0,              # halbe Breite Mittelsteg zwischen den Platten

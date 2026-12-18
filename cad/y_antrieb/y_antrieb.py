@@ -61,7 +61,7 @@ P = dict(
     ref_block=(-12.0, 14.0, -30.0, -14.0, 88.5, 107.5),  # x0, x1, y0, y1, z0, z1
     ref_steg_oben=97.0,
     ref_luft=6.0,               # Sensorfläche hinter dem Schienenende (Fahne steht 3 mm über)
-    motor_welle_d=8.0,
+    motor_welle_d=7.0,          # Welle 7 mm mit Planfläche (laut Tobi)
 )
 
 
