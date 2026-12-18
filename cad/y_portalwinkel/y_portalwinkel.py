@@ -187,7 +187,7 @@ P = dict(
     xk_dicke=5.0,               # M3 x 16 greift die volle Mutter und bleibt vor der Brücke
     xk_einsatz_x=15.0,          # 4x M3 durch den Block, Muttern auf der Brückenseite
     xk_einsatz_dz=13.0,         # über/unter Riemenmitte
-    xk_zaehne=4,                # Zahnlücken im Block (mittig, zwischen den Schrauben)
+    xk_zaehne=8,                # Zahnlücken im Block über die ganze Breite (40 / Teilung 5)
 )
 
 
@@ -443,12 +443,19 @@ def x_klemmblock(variante="links"):
     # Zahnlücken senkrecht in der Rückseite
     hb = P["riemen_breite"] / 2 + 1
     w, h = P["zahn_breite"], P["zahn_hoehe"] + 0.1
+    # über die ganze Blockbreite, damit die Klemmplatte den Riemen überall formschlüssig
+    # klemmt (die M3 liegen ober- und unterhalb des Riemens); bleibt am Rand nur ein
+    # Steg unter 1,5 mm, läuft die äußere Lücke seitlich offen aus
+    t = P["riemen_teilung"]
     n = P["xk_zaehne"]
     for i in range(n):
-        x = (i - (n - 1) / 2) * P["riemen_teilung"]
+        x = (i - (n - 1) / 2) * t
         s = s.cut(box(x - w / 2, x + w / 2, g["yw"] - 0.01, g["yw"] + h - w / 2,
                       g["zr"] - hb, g["zr"] + hb))
         s = s.cut(zyl(w, 2 * hb, x, g["yw"] + h - w / 2, g["zr"] - hb))
+        if b - abs(x) - w / 2 < 1.5:                      # Reststeg am Rand mit weg
+            xa, xe = sorted((x, math.copysign(b + 1, x)))
+            s = s.cut(box(xa, xe, g["yw"] - 0.01, g["yw"] + h, g["zr"] - hb, g["zr"] + hb))
     # 4x M3 für die Klemmplatte, Muttern auf der Brückenseite eingepresst
     for sx in (-1, 1):
         for sz in (-1, 1):
