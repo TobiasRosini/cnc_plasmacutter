@@ -17,12 +17,11 @@ Erzeugt von `cad/halbzeuge.py` aus der Stückliste (dort ändern, nicht hier). S
 | Flachstahl 80 × 10 | 0.92 m | 1 × 6000 mm | 5.8 kg |
 | Flachstahl 30 × 10 | 0.08 m | 1 × 1000 mm | 0.2 kg |
 | Gewindestange M16 | 0.80 m | 1 × 1000 mm | 1.0 kg |
-| Alu-Rechteckrohr 80 × 40 × 4 | 0.90 m | 1 × 1000 mm | 2.2 kg |
+| Alu-Rechteckrohr 80 × 40 × 4 | 0.77 m | 1 × 1000 mm | 1.9 kg |
 | Alu-Rechteckrohr 40 × 20 × 2 | 0.75 m | 1 × 1000 mm | 0.5 kg |
-| Alu-Flachstange 40 × 15 | 0.36 m | 1 × 500 mm | 0.6 kg |
+| Alu-Flachstange 40 × 15 | 0.44 m | 1 × 500 mm | 0.7 kg |
 | Alu-Flachstange 40 × 8 | 1.48 m | 1 × 2000 mm | 1.3 kg |
-| Alu-Flachstange 40 × 4 | 0.08 m | 1 × 1000 mm | 0.0 kg |
-| Alu-Flachstange 12 × 10 | 0.16 m | 1 × 1000 mm | 0.1 kg |
+| Alu-Flachstange 40 × 4 | 0.13 m | 1 × 1000 mm | 0.1 kg |
 | Alu-Vierkant 20 × 20 | 0.44 m | 1 × 500 mm | 0.5 kg |
 | Alu-U-Profil 20 × 60 × 20 × 2 | 1.39 m | 1 × 2000 mm | 0.7 kg |
 | PVC-Kabelkanal 40 × 40 | 0.58 m | 1 × 2000 mm | – |
@@ -174,11 +173,10 @@ Schnittplan (Schnitt 3 mm):
 | Teil | Länge mm | Stk | Bemerkung |
 |---|---:|---:|---|
 | Portalbruecke_80x40x4 | 768 | 1 |  |
-| x_schutz_halter | 65 | 2 | aus der Wand des Reststücks |
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 768 + 65 + 65, Rest 93
+- Stange 1: 768, Rest 229
 
 ### Alu-Rechteckrohr 40 × 20 × 2
 
@@ -195,10 +193,11 @@ Schnittplan (Schnitt 3 mm):
 | Teil | Länge mm | Stk | Bemerkung |
 |---|---:|---:|---|
 | flachstange_40x15 | 180 | 2 |  |
+| distanzstueck_40x40x14 | 40 | 2 | Frästeil: auf 14 planen, Nut 16 × 10 unten |
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 180 + 180, Rest 134
+- Stange 1: 180 + 180 + 40 + 40, Rest 48
 
 ### Alu-Flachstange 40 × 8
 
@@ -217,21 +216,11 @@ Schnittplan (Schnitt 3 mm):
 
 | Teil | Länge mm | Stk | Bemerkung |
 |---|---:|---:|---|
-| distanzplatte_40x4 | 40 | 2 | Distanzstück unter der Brücke |
+| x_schutz_halter | 65 | 2 | Kontur 65 × 33 aussägen |
 
 Schnittplan (Schnitt 3 mm):
 
-- Stange 1: 40 + 40, Rest 914
-
-### Alu-Flachstange 12 × 10
-
-| Teil | Länge mm | Stk | Bemerkung |
-|---|---:|---:|---|
-| distanzleiste_12x10 | 40 | 4 | Distanzstück unter der Brücke |
-
-Schnittplan (Schnitt 3 mm):
-
-- Stange 1: 40 + 40 + 40 + 40, Rest 828
+- Stange 1: 65 + 65, Rest 864
 
 ### Alu-Vierkant 20 × 20
 

@@ -14,8 +14,7 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 |---|---|
 | `y_portalwinkel.FCStd` | Baugruppe beider Seiten inkl. Dummy-Schiene, -Wagen, -Brücke, -Riemen |
 | `flachstange_40x15.step` | Alu-Flachstange 40 × 15, 180 lang |
-| `distanzleiste_12x10.step` | Alu-Flach 12 × 10, 40 lang (2 je Seite) |
-| `distanzplatte_40x4.step` | Alu-Flach 40 × 4, 40 lang |
+| `distanzstueck_40x40x14.step` | Frästeil aus Alu-Flach 40 × 15, 40 lang: U nach unten offen, Nut 16 × 10 |
 | `druckplatte_30x10.step` | Flachstahl 30 × 10, 40 lang, liegt im Brückenrohr |
 | `y_klemmturm.step/.stl` | festes Ende Y-Riemen (hinten), Druck |
 | `y_spannturm.step/.stl` | Spannende Y-Riemen (vorn) mit Schwalbenschwanz, Druck |
@@ -31,7 +30,7 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 
 1. **Wagen HGH15CA** (2 je Seite, 110 mm Mitte–Mitte) – Lage unverändert.
 2. **Flachstange 40 × 15**, 180 lang: 8× Ø4,5 mit Senkung Ø8 × 7,5 für **M4×12** (Wagen), 4× **M6-Gewinde** (Kernloch Ø5 durch) bei x ±13,5 / y ±9 für die Brücke, 8× M5-Gewinde 12 tief für die Riementürme, seitlich außen 1× M6 12 tief (Platte links), vorn 2× M4 (Halter Spritzschutz X).
-3. **Distanzstück 14 hoch**, aus Halbzeug ohne Fräsen: zwei Leisten Alu-Flach 12 × 10 an den Außenkanten (x ±8…±20), dazwischen der 16 breite Kanal für das Rücktrum Y; darauf Alu-Flach 40 × 4.
+3. **Distanzstück 14 hoch**, Frästeil aus Alu-Flach 40 × 15 (Breite 40 bleibt pressblank): Höhe auf 14 planen, von der Unterseite mittig die Nut 16 breit und 10 tief längs (Kanal für das Rücktrum Y), Stege 12 an den Außenkanten (x ±8…±20), Deckel 4 mm. Am besten am 100er Stab fräsen, dann in 2 × 40 sägen und die Stirnseiten planen.
 4. **Brücke** auf dem Distanzstück. Brückenboden 4× Ø6,6, Brückendeckel 4× Ø8 (nur Schlüssel: Inbus SW5, auch Kugelkopf; der Kopf Ø10 passt nicht durch).
 5. **Druckplatte** Flachstahl 30 × 10 im Rohr auf dem Brückenboden, 4× Ø6,6; verteilt die Schraubenkraft auf den 4-mm-Boden.
 6. **4× M6×40 8.8** je Seite durch das offene Rohrende ins Rohr (aufrecht, 46 hoch, über der Druckplatte 62 frei), durch Druckplatte, Brückenboden und Distanzstück in die Flachstange (12 mm Gewinde). Angezogen und nachgespannt von oben mit Inbus SW5 durch die Deckellöcher. Reihenfolge je Seite: Druckplatte, innere Schrauben, äußere Schrauben, dann rechts das Einsteckteil bzw. links die Platte (Montage Schritt 4).
