@@ -8,15 +8,16 @@ Aufbau (von unten nach oben):
   HGR15-Schiene -> 2x HGH15CA-Wagen -> Alu-Flachstange 40x15 (gesenkte M4) ->
   Distanzstück 14 hoch (2 Leisten Alu-Flach 12x10, dazwischen der Kanal für das
   Rücktrum Y, darauf Platte Alu-Flach 40x4) -> Brückenboden -> Druckplatte Flachstahl
-  30x10 im Rohr. 4x M6x40 von oben durch die Zugangslöcher im Brückendeckel, Gewinde
-  in der Flachstange (nachspannbar von oben).
+  30x10 im Rohr. 4x M6x40, durch das offene Rohrende eingeschoben, im Rohr aufgerichtet
+  und durch Druckplatte und Boden gesteckt; Gewinde in der Flachstange, angezogen und
+  nachgespannt von oben mit Inbus SW5 durch die Deckellöcher Ø8.
   Riemen HTD5M/15 genau über der Schienenmitte wie bisher: Obertrum an zwei kleinen
   Druckteilen an den Enden der Flachstange (hinten Klemmturm mit Zahnprofil, vorn
   Spannturm mit Schwalbenschwanz und Spannschlitten), Rücktrum unter der Brücke durch
   den Kanal im Distanzstück und die Tunnel der Türme.
   X-Riemen (Omega auf dem X-Wagen) hinten an einem X-Klemmblock, der mit 2x M5 in
   Nietmuttern an der Brückenrückwand sitzt (Lage wie bisher an der Sattelrückwand).
-  Rechts trägt der Block oben den Referenzschalter X.
+  Rechts trägt die X-Klemmplatte oben das Gehäuse für den Referenzschalter X.
 
 Koordinaten: Ursprung = Mitte Flachstange, Unterseite (= Oberkante Wagen).
   Y = Schienenrichtung (+Y vorn), +X = außen (vom Tisch weg), Z = oben.
@@ -99,7 +100,9 @@ P = dict(
     m6_y=9.0,
     m6_durchgang=6.6,
     m6_kern=5.0,
-    deckel_loch=11.0,           # Zugang im Brückendeckel (Kopf Ø10 fällt durch)
+    deckel_loch=8.0,            # Zugang im Brückendeckel nur für den Schlüssel: Inbus SW5
+                                # (Eckmaß 5,8) auch als Kugelkopf; Kopf Ø10 passt nicht durch,
+                                # die Schrauben kommen durch die offenen Rohrenden
     dp_breite=30.0,             # Druckplatte Flachstahl 30 x 10, 40 lang
     dp_dicke=10.0,
     m6_stirn_tiefe=12.0,        # M6 in Druckplatten-Stirn und Flachstangen-Seite (Platte links)
@@ -171,9 +174,13 @@ P = dict(
     xb_m5_z=[50.0, 66.0],       # unter der X-Klemmplatte (z 72..108)
     nietmutter_m5_d=7.0,
     m5_senk_xb=5.5,             # Senkung im Block (Ø9,5) -> M5 x 16
-    # Referenzschalter X (nur rechts): Block auf dem X-Klemmblock, Achse quer,
+    # Referenzschalter X (nur rechts): Gehäuse auf der X-Klemmplatte, Achse quer,
     # Sensorfläche innen (lokal -x), Ziel ist der Stahlstift im X-Wagen
-    xr_block=(-20.0, 0.0, -34.0, -15.5, 24.0),  # x0, x1, y0, y1, Höhe über Brücken-OK
+    # Gehäuse auf der rechten X-Klemmplatte (x0, x1, -, Vorderkante y, Oberkante über Brücken-OK);
+    # hinten eben mit der Klemmplatte, unten 0,3 Luft über Brücke und Klemmblock
+    xr_block=(-20.0, 0.0, None, -15.5, 24.0),
+    xr_luft=0.3,
+    xr_loch=12.1,
     xr_y=-24.75,
     xr_z=123.0,                 # (= X-Wagen-z 94)
     xr_flaeche=-38.0,           # Sensorfläche (lokal x): Stift berührt bei Wagen 78 mm, schaltet ab ca. 82
@@ -184,7 +191,7 @@ P = dict(
     xk_dicke=5.0,               # M3 x 16 greift die volle Mutter und bleibt vor der Brücke
     xk_einsatz_x=15.0,          # 4x M3 durch den Block, Muttern auf der Brückenseite
     xk_einsatz_dz=13.0,         # über/unter Riemenmitte
-    xk_zaehne=4,                # Zahnlücken im Block (mittig, zwischen den Schrauben)
+    xk_zaehne=8,                # Zahnlücken im Block über die ganze Breite (40 / Teilung 5)
 )
 
 
@@ -339,7 +346,7 @@ def schutzstreifen():
 
 def bruecke_bohrungen():
     """Bohrungen der Brücke an einem Ende (x ab Schienenmitte, wie links): Boden Ø6,6,
-    Deckel Ø11 (Zugang), Rückwand Ø7 für die Nietmuttern M5 des X-Klemmblocks."""
+    Deckel Ø8 (Schlüssel SW5), Rückwand Ø7 für die Nietmuttern M5 des X-Klemmblocks."""
     z0, h, w = z_basis(), P["br_hoehe"], P["br_wand"]
     hb = P["br_breite"] / 2
     res = []
@@ -425,27 +432,30 @@ def x_geo():
                 y_mitte=yw + P["zahn_hoehe"] - P["riemen_dicke"] / 2)
 
 
-def x_klemmblock(variante="links"):
-    """X-Riemenklemme hinten an der Brücke (Lage links, +x außen; 'rechts' mit dem Block
-    für den Referenzschalter X, wird danach gespiegelt)."""
+def x_klemmblock():
+    """X-Riemenklemme hinten an der Brücke (Lage links, +x außen; rechts dasselbe Teil
+    gespiegelt, der Block ist symmetrisch)."""
     g = x_geo()
     b = P["fl_breite"] / 2
     yb = g["yw"] + P["xb_dicke"]                          # Seite zur Brücke (0,2 Luft)
     zt = z_basis() + P["br_hoehe"]
     s = box(-b, b, g["yw"], yb, P["xb_z0"], zt)
-    if variante == "rechts":
-        x0, x1, y0, y1, h = P["xr_block"]
-        s = s.fuse(box(x0, x1, y0, y1, zt, zt + h))       # liegt auf der Brücke
-        s = s.cut(zyl(12.1, x1 - x0 + 2, x0 - 1, P["xr_y"], P["xr_z"], V(1, 0, 0)))
     # Zahnlücken senkrecht in der Rückseite
     hb = P["riemen_breite"] / 2 + 1
     w, h = P["zahn_breite"], P["zahn_hoehe"] + 0.1
+    # über die ganze Blockbreite, damit die Klemmplatte den Riemen überall formschlüssig
+    # klemmt (die M3 liegen ober- und unterhalb des Riemens); bleibt am Rand nur ein
+    # Steg unter 1,5 mm, läuft die äußere Lücke seitlich offen aus
+    t = P["riemen_teilung"]
     n = P["xk_zaehne"]
     for i in range(n):
-        x = (i - (n - 1) / 2) * P["riemen_teilung"]
+        x = (i - (n - 1) / 2) * t
         s = s.cut(box(x - w / 2, x + w / 2, g["yw"] - 0.01, g["yw"] + h - w / 2,
                       g["zr"] - hb, g["zr"] + hb))
         s = s.cut(zyl(w, 2 * hb, x, g["yw"] + h - w / 2, g["zr"] - hb))
+        if b - abs(x) - w / 2 < 1.5:                      # Reststeg am Rand mit weg
+            xa, xe = sorted((x, math.copysign(b + 1, x)))
+            s = s.cut(box(xa, xe, g["yw"] - 0.01, g["yw"] + h, g["zr"] - hb, g["zr"] + hb))
     # 4x M3 für die Klemmplatte, Muttern auf der Brückenseite eingepresst
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -486,13 +496,33 @@ def y_ref_fahne():
     return s.removeSplitter()
 
 
-def x_klemmplatte():
-    """Flache Klemmplatte für das X-Riemenende (links wie modelliert)."""
+def x_klemmplatte(variante="links"):
+    """Flache Klemmplatte für das X-Riemenende (Lage links wie modelliert). 'rechts' trägt
+    oben das Gehäuse des Referenzschalters X (wird danach gespiegelt): Rückseite eben mit
+    der Platte (Druckbett), Unterseite 0,3 über Brücke und Klemmblock."""
     g = x_geo()
     b = P["fl_breite"] / 2
     y1 = g["y_rueck"] + 0.5                    # 0,5 mm Klemmweg
-    s = box(-b, b, y1 - P["xk_dicke"], y1, g["zr"] - P["xk_hoehe"] / 2,
-            g["zr"] + P["xk_hoehe"] / 2)
+    y0 = y1 - P["xk_dicke"]
+    zo = g["zr"] + P["xk_hoehe"] / 2
+    s = box(-b, b, y0, y1, g["zr"] - P["xk_hoehe"] / 2, zo)
+    if variante == "rechts":
+        x0, x1, _, yv, h = P["xr_block"]
+        zt = z_basis() + P["br_hoehe"]
+        zu = zt + P["xr_luft"]
+        s = s.fuse(box(x0, x1, y0, y1, zo - 1, zu + 1))    # Steg Platte -> Gehäuse
+        s = s.fuse(box(x0, x1, y0, yv, zu, zt + h))
+        s = s.removeSplitter()
+        # M12-Bohrung quer, gedruckt liegend (Bett -Y): Tropfendach 45° nach +Y
+        r = P["xr_loch"] / 2
+        yc, zc = P["xr_y"], P["xr_z"]
+        dach = Part.Face(Part.makePolygon([V(x0 - 1, yc + r / math.sqrt(2), zc - r / math.sqrt(2)),
+                                           V(x0 - 1, yc + r * math.sqrt(2), zc),
+                                           V(x0 - 1, yc + r / math.sqrt(2), zc + r / math.sqrt(2)),
+                                           V(x0 - 1, yc, zc),
+                                           V(x0 - 1, yc + r / math.sqrt(2), zc - r / math.sqrt(2))]))
+        s = s.cut(zyl(P["xr_loch"], x1 - x0 + 2, x0 - 1, yc, zc, V(1, 0, 0))
+                  .fuse(dach.extrude(V(x1 - x0 + 2, 0, 0))))
     for sx in (-1, 1):
         for sz in (-1, 1):
             s = s.cut(zyl(P["m3_durchgang"], P["xk_dicke"] + 2, sx * P["xk_einsatz_x"],
@@ -762,8 +792,8 @@ def main():
     dm = dummies()
 
     druck = {"y_klemmturm": klemmturm(), "y_spannturm": spannturm(),
-             "x_klemmblock": x_klemmblock("links"),
-             "x_klemmblock_schalter": gespiegelt_rechts(x_klemmblock("rechts")),
+             "x_klemmblock": x_klemmblock(),
+             "x_klemmplatte_schalter": gespiegelt_rechts(x_klemmplatte("rechts")),
              "spannschlitten": spannschlitten(), "klemmplatte_fest": klemmplatte_fest(),
              "klemmplatte_schlitten": klemmplatte_schlitten(), "x_klemmplatte": x_klemmplatte()}
     yfa = y_ref_fahne()
@@ -783,7 +813,7 @@ def main():
     fc_dok.teil(doc, "distanzplatte_40x4", dpl, "alu")
     fc_dok.teil(doc, "druckplatte_30x10", drp, "stahl")
     for name, shp in druck.items():
-        if name == "x_klemmblock_schalter":
+        if name == "x_klemmplatte_schalter":
             shp = verschoben(shp, -ABSTAND)
         fc_dok.teil(doc, name, shp, "druck")
     farbe = {"Wagen_HGH15CA": "wagen", "Schiene_HGR15": "dummy",
@@ -797,7 +827,8 @@ def main():
     fc_dok.teil(doc, "Referenzschalter_X", verschoben(gespiegelt_rechts(x_ref_schalter()), -ABSTAND),
                 "zukauf")
     fc_dok.teil(doc, "y_ref_fahne_rechts", verschoben(gespiegelt_rechts(yfa), -ABSTAND), "stahl")
-    fc_dok.teil(doc, "x_klemmplatte_rechts", verschoben(gespiegelt_rechts(xk), -ABSTAND), "druck")
+    fc_dok.teil(doc, "x_klemmblock_rechts",
+                verschoben(gespiegelt_rechts(druck["x_klemmblock"]), -ABSTAND), "druck")
     fc_dok.teil(doc, "Riemen_X", xr, "riemen")
     fc_dok.teil(doc, "x_schutz_halter", sh, "alu")
     fc_dok.teil(doc, "x_schutz_halter_rechts", verschoben(gespiegelt_rechts(sh), -ABSTAND), "alu")
@@ -812,7 +843,8 @@ def main():
     for name, shp in druck.items():
         shp.exportStep(os.path.join(OUT, name + ".step"))
         Mesh.Mesh(shp.tessellate(0.05)).write(os.path.join(OUT, name + ".stl"))
-    for alt in ("winkel_fest", "winkel_kasten", "winkel_druckteil", "winkel_motor"):
+    for alt in ("winkel_fest", "winkel_kasten", "winkel_druckteil", "winkel_motor",
+                "x_klemmblock_schalter"):
         for end in (".step", ".stl"):
             if os.path.exists(os.path.join(OUT, alt + end)):
                 os.remove(os.path.join(OUT, alt + end))
@@ -849,8 +881,8 @@ def main():
         seiten = {"links": dict(gemeinsam, **{"X-Klemmblock": druck["x_klemmblock"],
                                                "X-Klemmplatte": xk, "Fahne": yfa,
                                                "Halter Spritzschutz": sh}),
-                  "rechts": dict(gemeinsam, **{"X-Klemmblock": druck["x_klemmblock_schalter"],
-                                                "X-Klemmplatte": gespiegelt_rechts(xk),
+                  "rechts": dict(gemeinsam, **{"X-Klemmblock": gespiegelt_rechts(druck["x_klemmblock"]),
+                                                "X-Klemmplatte": druck["x_klemmplatte_schalter"],
                                                 "Fahne": gespiegelt_rechts(yfa),
                                                 "Schalter X": gespiegelt_rechts(x_ref_schalter()),
                                                 "Halter Spritzschutz": gespiegelt_rechts(sh)})}

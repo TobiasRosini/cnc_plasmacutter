@@ -144,5 +144,6 @@
  "y_klemmturm": 143,
  "y_spannturm": 144,
  "x_klemmblock": 145,
- "x_klemmblock_schalter": 146
+ "x_klemmblock_schalter": 146,
+ "x_klemmplatte_schalter": 147
 }

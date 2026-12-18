@@ -20,9 +20,9 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 | `y_klemmturm.step/.stl` | festes Ende Y-Riemen (hinten), Druck |
 | `y_spannturm.step/.stl` | Spannende Y-Riemen (vorn) mit Schwalbenschwanz, Druck |
 | `spannschlitten`, `klemmplatte_fest`, `klemmplatte_schlitten` | Y-Riemenklemmung, Druck |
-| `x_klemmblock.step/.stl` | X-Riemenende links an der Brückenrückwand, Druck |
-| `x_klemmblock_schalter.step/.stl` | dasselbe rechts, mit Block für den Referenzschalter X |
-| `x_klemmplatte`, `x_klemmplatte_rechts` | X-Riemenklemmplatten, Druck |
+| `x_klemmblock.step/.stl` | X-Riemenende an der Brückenrückwand, links und rechts gleich (2×), Druck |
+| `x_klemmplatte` | X-Riemenklemmplatte links, Druck |
+| `x_klemmplatte_schalter.step/.stl` | X-Riemenklemmplatte rechts mit Gehäuse für den Referenzschalter X (Rückseite eben, liegend gedruckt, M12-Bohrung mit Tropfendach) |
 | `flachstange_bohrschablone_1zu1.svg` | Anreißschablone Flachstange, 1:1 drucken |
 | `bruecke_bohrbild.svg` | Bohrbild der Brückenenden (Boden, Deckel, Rückwand) |
 | `pruefung.txt` | Kollisionen, Wandstärken, Bauraum |
@@ -32,9 +32,9 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 1. **Wagen HGH15CA** (2 je Seite, 110 mm Mitte–Mitte) – Lage unverändert.
 2. **Flachstange 40 × 15**, 180 lang: 8× Ø4,5 mit Senkung Ø8 × 7,5 für **M4×12** (Wagen), 4× **M6-Gewinde** (Kernloch Ø5 durch) bei x ±13,5 / y ±9 für die Brücke, 8× M5-Gewinde 12 tief für die Riementürme, seitlich außen 1× M6 12 tief (Platte links), vorn 2× M4 (Halter Spritzschutz X).
 3. **Distanzstück 14 hoch**, aus Halbzeug ohne Fräsen: zwei Leisten Alu-Flach 12 × 10 an den Außenkanten (x ±8…±20), dazwischen der 16 breite Kanal für das Rücktrum Y; darauf Alu-Flach 40 × 4.
-4. **Brücke** auf dem Distanzstück. Brückenboden 4× Ø6,6, Brückendeckel 4× Ø11 (Zugang für Kopf und Schlüssel).
+4. **Brücke** auf dem Distanzstück. Brückenboden 4× Ø6,6, Brückendeckel 4× Ø8 (nur Schlüssel: Inbus SW5, auch Kugelkopf; der Kopf Ø10 passt nicht durch).
 5. **Druckplatte** Flachstahl 30 × 10 im Rohr auf dem Brückenboden, 4× Ø6,6; verteilt die Schraubenkraft auf den 4-mm-Boden.
-6. **4× M6×40 8.8** je Seite von oben durch Deckelloch, Druckplatte, Brückenboden und Distanzstück in die Flachstange (12 mm Gewinde). Nachspannbar von oben.
+6. **4× M6×40 8.8** je Seite durch das offene Rohrende ins Rohr (aufrecht, 46 hoch, über der Druckplatte 62 frei), durch Druckplatte, Brückenboden und Distanzstück in die Flachstange (12 mm Gewinde). Angezogen und nachgespannt von oben mit Inbus SW5 durch die Deckellöcher. Reihenfolge je Seite: Druckplatte, innere Schrauben, äußere Schrauben, dann rechts das Einsteckteil bzw. links die Platte (Montage Schritt 4).
 
 Riemen Y und Fahne Y liegen wie bisher; Lage der Wagen, des Brückenprofils und des X-Riemens unverändert.
 
@@ -49,7 +49,7 @@ Riemen Y und Fahne Y liegen wie bisher; Lage der Wagen, des Brückenprofils und 
 
 - X-Riemen (Omega auf dem X-Wagen) hinten an den **X-Klemmblöcken**: Zahnseite in der alten Lage der Sattelrückwand, Klemmplatte 40 × 36 mit 4× **M3×16** in eingepresste Muttern auf der Brückenseite.
 - Block mit 2× **M5×16** (Kopf gesenkt) in **Nietmuttern M5** in der Brückenrückwand (4 mm Wand: Klemmbereich beachten).
-- Rechts trägt der Block (`x_klemmblock_schalter`) oben den Referenzschalter X (Lage wie bisher, Ziel ist der Stahlstift im X-Wagen).
+- Der X-Klemmblock ist links und rechts dasselbe Teil (2×). Rechts trägt die Klemmplatte (`x_klemmplatte_schalter`) oben das Gehäuse des Referenzschalters X: Rückseite eben mit der Platte (Druckbett), Unterseite 0,3 über Brücke und Block, Schalterachse wie bisher (Ziel ist der Stahlstift im X-Wagen).
 
 ## Brückenenden und Energiekette
 

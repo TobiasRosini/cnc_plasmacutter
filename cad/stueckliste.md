@@ -26,7 +26,7 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 022 | klemmplatte_fest | 2 | Druck | 48 × 40 × 6 | Portal | y_portalwinkel/klemmplatte_fest.step |  |
 | 023 | klemmplatte_schlitten | 2 | Druck | 35 × 28 × 17 | Portal | y_portalwinkel/klemmplatte_schlitten.step |  |
 | 024 | Wagen_HGH15CA | 8 | Kaufteil | 61 × 34 × 24 | Portal, X-Achse, Z-Achse |  |  |
-| 026 | x_klemmplatte | 2 | Druck | 40 × 36 × 5 | Portal | y_portalwinkel/x_klemmplatte.step |  |
+| 026 | x_klemmplatte | 1 | Druck | 40 × 36 × 5 | Portal | y_portalwinkel/x_klemmplatte.step |  |
 | 027 | y_ref_fahne | 1 | Stahl | 46 × 32 × 15 | Portal |  | Spiegelteil zu 029 |
 | 029 | y_ref_fahne_rechts | 1 | Stahl | 46 × 32 × 15 | Portal |  | Spiegelteil zu 027 |
 | 030 | Naeherungsschalter_LJ12A3 | 5 | Kaufteil | 70 × 20 × 17 | Portal, Z-Achse, Y-Antrieb |  |  |
@@ -133,7 +133,7 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 142 | druckplatte_30x10 | 2 | Stahl | 40 × 30 × 10 | Portal | y_portalwinkel/druckplatte_30x10.step |  |
 | 143 | y_klemmturm | 2 | Druck | 52 × 43 × 40 | Portal | y_portalwinkel/y_klemmturm.step |  |
 | 144 | y_spannturm | 2 | Druck | 68 × 61 × 52 | Portal | y_portalwinkel/y_spannturm.step |  |
-| 145 | x_klemmblock | 1 | Druck | 69 × 40 × 10 | Portal | y_portalwinkel/x_klemmblock.step |  |
-| 146 | x_klemmblock_schalter | 1 | Druck | 93 × 40 × 18 | Portal | y_portalwinkel/x_klemmblock_schalter.step |  |
+| 145 | x_klemmblock | 2 | Druck | 69 × 40 × 10 | Portal | y_portalwinkel/x_klemmblock.step |  |
+| 147 | x_klemmplatte_schalter | 1 | Druck | 61 × 40 × 21 | Portal | y_portalwinkel/x_klemmplatte_schalter.step |  |
 
 131 verschiedene Teile, 220 Stück.

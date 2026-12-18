@@ -49,8 +49,8 @@ GRÜN  klemmplatte_fest             Lage +Z oben, Auflage 1822 mm², Höhe 6 mm,
 GRÜN  klemmplatte_schlitten        Lage +Z oben, Auflage 953 mm², Höhe 17 mm, 1 kleine Stellen
 GRÜN  spannschlitten               Lage +Z oben, Auflage 930 mm², Höhe 7 mm, 4 kleine Stellen
 GRÜN  x_klemmblock                 Lage -Y oben, Auflage 2604 mm², Höhe 10 mm, 4 kleine Stellen
-GRÜN  x_klemmblock_schalter        Lage -X oben, Auflage 1015 mm², Höhe 40 mm, 16 kleine Stellen
 GRÜN  x_klemmplatte                Lage +Y oben, Auflage 1400 mm², Höhe 5 mm, 0 kleine Stellen
+GRÜN  x_klemmplatte_schalter       Lage +Y oben, Auflage 1902 mm², Höhe 21 mm, 0 kleine Stellen
 GRÜN  y_klemmturm                  Lage -Y oben, Auflage 2069 mm², Höhe 40 mm, 12 kleine Stellen
 GRÜN  y_spannturm                  Lage +Y oben, Auflage 2279 mm², Höhe 68 mm, 9 kleine Stellen
 GRÜN  z_halter                     Lage +Z oben, Auflage 2863 mm², Höhe 90 mm, 10 kleine Stellen
