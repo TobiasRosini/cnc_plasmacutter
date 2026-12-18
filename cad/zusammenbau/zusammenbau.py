@@ -57,7 +57,7 @@ GEMEINSAM = ["Flachstange_40x15", "distanzleisten", "distanzplatte_40x4", "druck
              "klemmplatte_schlitten", "Wagen_HGH15CA"]
 # links einfache Seite, rechts Kastenseite (Energieketten)
 SEITEN_TEILE = {"links": ["x_klemmblock", "x_klemmplatte", "y_ref_fahne", "x_schutz_halter"],
-                "rechts": ["x_klemmblock_schalter", "x_klemmplatte_rechts", "y_ref_fahne_rechts",
+                "rechts": ["x_klemmblock_rechts", "x_klemmplatte_schalter", "y_ref_fahne_rechts",
                           "Referenzschalter_X", "x_schutz_halter_rechts", "x_schutzstreifen"]}
 
 

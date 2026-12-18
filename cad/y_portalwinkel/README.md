@@ -20,9 +20,9 @@ Ist FreeCAD offen (MCP-Addon, Port 9875), wird das offene Dokument live aktualis
 | `y_klemmturm.step/.stl` | festes Ende Y-Riemen (hinten), Druck |
 | `y_spannturm.step/.stl` | Spannende Y-Riemen (vorn) mit Schwalbenschwanz, Druck |
 | `spannschlitten`, `klemmplatte_fest`, `klemmplatte_schlitten` | Y-Riemenklemmung, Druck |
-| `x_klemmblock.step/.stl` | X-Riemenende links an der Brückenrückwand, Druck |
-| `x_klemmblock_schalter.step/.stl` | dasselbe rechts, mit Block für den Referenzschalter X |
-| `x_klemmplatte`, `x_klemmplatte_rechts` | X-Riemenklemmplatten, Druck |
+| `x_klemmblock.step/.stl` | X-Riemenende an der Brückenrückwand, links und rechts gleich (2×), Druck |
+| `x_klemmplatte` | X-Riemenklemmplatte links, Druck |
+| `x_klemmplatte_schalter.step/.stl` | X-Riemenklemmplatte rechts mit Gehäuse für den Referenzschalter X (Rückseite eben, liegend gedruckt, M12-Bohrung mit Tropfendach) |
 | `flachstange_bohrschablone_1zu1.svg` | Anreißschablone Flachstange, 1:1 drucken |
 | `bruecke_bohrbild.svg` | Bohrbild der Brückenenden (Boden, Deckel, Rückwand) |
 | `pruefung.txt` | Kollisionen, Wandstärken, Bauraum |
@@ -49,7 +49,7 @@ Riemen Y und Fahne Y liegen wie bisher; Lage der Wagen, des Brückenprofils und 
 
 - X-Riemen (Omega auf dem X-Wagen) hinten an den **X-Klemmblöcken**: Zahnseite in der alten Lage der Sattelrückwand, Klemmplatte 40 × 36 mit 4× **M3×16** in eingepresste Muttern auf der Brückenseite.
 - Block mit 2× **M5×16** (Kopf gesenkt) in **Nietmuttern M5** in der Brückenrückwand (4 mm Wand: Klemmbereich beachten).
-- Rechts trägt der Block (`x_klemmblock_schalter`) oben den Referenzschalter X (Lage wie bisher, Ziel ist der Stahlstift im X-Wagen).
+- Der X-Klemmblock ist links und rechts dasselbe Teil (2×). Rechts trägt die Klemmplatte (`x_klemmplatte_schalter`) oben das Gehäuse des Referenzschalters X: Rückseite eben mit der Platte (Druckbett), Unterseite 0,3 über Brücke und Block, Schalterachse wie bisher (Ziel ist der Stahlstift im X-Wagen).
 
 ## Brückenenden und Energiekette
 

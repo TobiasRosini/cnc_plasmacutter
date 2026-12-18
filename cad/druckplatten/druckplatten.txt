@@ -43,20 +43,21 @@ platte_06_petg.3mf  PETG, 7 Teile, max. Höhe 106 mm, Fläche 74 %
      1 × spannschlitten               +Z oben,  43 ×  24 ×   7 mm
      1 × y_umlenkhalter_l             +Y oben,  97 ×  48 ×  64 mm
 
-platte_07_petg.3mf  PETG, 17 Teile, max. Höhe 68 mm, Fläche 73 %
+platte_07_petg.3mf  PETG, 15 Teile, max. Höhe 68 mm, Fläche 71 %
      1 × ek_stuetzen_kopf             -Z oben,  40 ×  60 ×  40 mm
-     1 × ekx_ablagehalter             +X oben,  64 ×  22 ×  40 mm
      1 × ekx_anschlussdose_deckel     +Z oben,  50 ×  68 ×   3 mm
      2 × ekx_leitungssockel           -Z oben,  32 ×  57 ×  15 mm
      2 × klemmplatte_fest             +Z oben,  48 ×  40 ×   6 mm
      2 × klemmplatte_schlitten        +Z oben,  35 ×  28 ×  17 mm
      1 × spannschlitten               +Z oben,  43 ×  24 ×   7 mm
-     1 × x_klemmblock_schalter        -X oben,  18 ×  93 ×  40 mm
-     2 × x_klemmplatte                +Y oben,  36 ×  40 ×   5 mm
+     1 × x_klemmblock                 -Y oben,  69 ×  40 ×  10 mm
+     1 × x_klemmplatte_schalter       +Y oben,  61 ×  40 ×  21 mm
      2 × y_klemmturm                  -Y oben,  43 ×  52 ×  40 mm
      2 × y_spannturm                  +Y oben,  61 ×  52 ×  68 mm
 
-platte_08_petg.3mf  PETG, 7 Teile, max. Höhe 17 mm, Fläche 13 %
+platte_08_petg.3mf  PETG, 9 Teile, max. Höhe 40 mm, Fläche 19 %
      5 × ek_leitungsschelle           +Z oben,  57 ×  15 ×  17 mm
+     1 × ekx_ablagehalter             +X oben,  64 ×  22 ×  40 mm
      1 × ekx_schelle_einseitig        +Z oben,  53 ×  15 ×  17 mm
      1 × ekx_stopfen                  +Z oben,  25 ×  36 ×  16 mm
+     1 × x_klemmplatte                +Y oben,  36 ×  40 ×   5 mm
