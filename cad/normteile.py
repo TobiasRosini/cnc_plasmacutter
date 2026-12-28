@@ -27,7 +27,7 @@ V = [
     ("Rahmen", "Y-Schienen HGR15", [(ZS % "4 × 16", 44)], "Gewinde in der 3-mm-Wand"),
     ("Rahmen", "Y-Motor- und Umlenkhalter", [(ZS % "6 × 12", 16), (NM % 6, 16)], ""),
     ("Rahmen", "Y-Motoren", [(ZS % "5 × 16", 8), (MU % 5, 8)], ""),
-    ("Rahmen", "Y-Umlenkrollen (Achse)", [(SK % "8 × 30", 2), (MU % 8, 2), (SB % 8, 2)],
+    ("Rahmen", "Y-Umlenkrollen (Achse)", [(SK % "8 × 30", 2), (MU % 8, 2), (SB % 8, 2), ("Rillenkugellager 608-2RS", 4)],
      "Spalt 2,5 zwischen Halter und Rolle mit Scheibe ausgleichen"),
     ("Rahmen", "Spritzschutz Y an den Längsträgern", [("Blindniet Ø4 × 8 Stahl", 12)], ""),
     ("Rahmen", "Geräteboden auf untere Längsrohre", [(ZS % "6 × 16", 6), (NM % 6, 6)], ""),

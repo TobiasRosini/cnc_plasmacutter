@@ -105,10 +105,10 @@ Summe 15 Stück.
 | Artikel | Bedarf | Bestellen |
 |---|---:|---:|
 | Blindniet Ø4 × 8 Stahl | 12 | 14 |
-| Rillenkugellager 608-2RS | 4 | 6 |
+| Rillenkugellager 608-2RS | 8 | 10 |
 | Spax 3,5 × 8 | 8 | 10 |
 
-Summe 24 Stück.
+Summe 28 Stück.
 
 ## Je Verbindung
 
@@ -122,7 +122,7 @@ Summe 24 Stück.
 | Y-Schienen HGR15 | 44× ISO 4762 M4 × 16 | Gewinde in der 3-mm-Wand |
 | Y-Motor- und Umlenkhalter | 16× ISO 4762 M6 × 12, 16× Nietmutter M6 |  |
 | Y-Motoren | 8× ISO 4762 M5 × 16, 8× ISO 4032 M5 |  |
-| Y-Umlenkrollen (Achse) | 2× DIN 933 M8 × 30, 2× ISO 4032 M8, 2× ISO 7089 M8 | Spalt 2,5 zwischen Halter und Rolle mit Scheibe ausgleichen |
+| Y-Umlenkrollen (Achse) | 2× DIN 933 M8 × 30, 2× ISO 4032 M8, 2× ISO 7089 M8, 4× Rillenkugellager 608-2RS | Spalt 2,5 zwischen Halter und Rolle mit Scheibe ausgleichen |
 | Spritzschutz Y an den Längsträgern | 12× Blindniet Ø4 × 8 Stahl |  |
 | Geräteboden auf untere Längsrohre | 6× ISO 4762 M6 × 16, 6× Nietmutter M6 |  |
 | Lenkrollen an den Fußleisten | 16× DIN 933 M8 × 12 | Gewinde nur im Flacheisen 10: nicht länger als 12 (Längsrohr darüber) |
