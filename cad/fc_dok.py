@@ -173,14 +173,74 @@ def duenne_waende(shape, grenze=3.0, r_min=1.9):
     return sorted(funde.values())
 
 
+def duenne_stege(shape, grenze=2.0, last=100.0):
+    """Sucht tragende dünne Stege: Paare paralleler ebener Flächen mit Material dazwischen
+    und weniger als grenze mm Abstand. Ein Steg zählt nur, wenn ohne ihn (und alle anderen
+    dünnen Stege) ein Stück mit mehr als last mm³ vom Teil abfällt; Zahnprofile und
+    ähnliche dünne Rippen tragen nichts und bleiben still (Fall: Widerlager am Spannturm
+    hing nur an 2 Stegen 1,2 mm und brach beim Druck ab).
+    Gibt [(dicke, x, y, z, abgetrenntes Volumen)] zurück."""
+    def normale(fl):
+        u0, u1, v0, v1 = fl.ParameterRange
+        return fl.normalAt((u0 + u1) / 2, (v0 + v1) / 2)
+
+    eben = [(fl, normale(fl)) for fl in shape.Faces if "Plane" in fl.Surface.TypeId]
+    stege = []
+    for i, (a, na) in enumerate(eben):
+        bba = a.BoundBox
+        bba.enlarge(grenze)
+        for b, nb in eben[i + 1:]:
+            if na.dot(nb) > -0.9999 or not bba.intersect(b.BoundBox):
+                continue
+            d = (b.Vertexes[0].Point - a.Vertexes[0].Point).dot(nb)
+            if not 1e-3 < d < grenze:
+                continue                    # zu dick oder Luft (keine Wand) dazwischen
+            if abs(a.distToShape(b)[0] - d) > 1e-3:
+                continue
+            pa = a.copy()
+            pa.translate(nb * d)
+            try:
+                ueber = Part.makeCompound(pa.common(b).Faces)
+            except Exception:
+                continue
+            if not ueber.Faces or ueber.Area < 0.5:
+                continue
+            try:                            # 1 mm größer: Reste an Fasen und Radien mit weg
+                ueber = ueber.makeOffset2D(1.0, join=2)
+            except Exception:
+                pass
+            ueber.translate(nb * 0.01)
+            stege.append((d, ueber.extrude(nb * -(d + 0.02)), a.distToShape(b)[1][0][0]))
+    if not stege:
+        return []
+    rest = shape.cut(Part.makeCompound([s[1] for s in stege]))
+    teile = sorted(rest.Solids, key=lambda s: -s.Volume)[1:]
+    funde = []
+    for t in teile:
+        if t.Volume <= last:
+            continue
+        bb = t.BoundBox
+        bb.enlarge(0.05)
+        an = [s for s in stege if s[1].BoundBox.intersect(bb)]
+        d, _, p = min(an, key=lambda s: s[0]) if an else (0.0, None, t.CenterOfMass)
+        funde.append((d, p.x, p.y, p.z, t.Volume))
+    return funde
+
+
 def schreibe_waende(f, name, shape, grenze=3.0):
-    """Schreibt das Ergebnis von duenne_waende in die Prüfdatei."""
+    """Schreibt das Ergebnis von duenne_waende und duenne_stege in die Prüfdatei."""
     funde = duenne_waende(shape, grenze)
     if not funde:
         f.write("Wand an Bohrungen %s: ok (>= %.1f mm)\n" % (name, grenze))
     for d, x, y, z, typ in funde:
         f.write("DÜNN %s: %.2f mm bei (%.1f, %.1f, %.1f) zu %s\n" % (name, d, x, y, z, typ))
-    return len(funde)
+    stege = duenne_stege(shape)
+    if not stege:
+        f.write("Tragende Stege %s: ok (>= 2.0 mm)\n" % name)
+    for d, x, y, z, v in stege:
+        f.write("DÜNN %s: Steg %.2f mm bei (%.1f, %.1f, %.1f) trägt %.0f mm³\n"
+                % (name, d, x, y, z, v))
+    return len(funde) + len(stege)
 
 
 def fest(shape):

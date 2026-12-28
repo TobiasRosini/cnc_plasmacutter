@@ -96,28 +96,28 @@ Erzeugt von `cad/teilenummern.py` aus dem Zusammenbau (nicht von Hand ändern). 
 | 101 | ek_verbindungsplatte | 1 | Druck | 90 × 60 × 15 | Energieketten | energiekette/ek_verbindungsplatte.step |  |
 | 102 | ek_leitungsschelle | 5 | Druck | 57 × 17 × 15 | Energieketten | energiekette/ek_leitungsschelle.step |  |
 | 103 | ekx_leitungssockel | 2 | Druck | 57 × 32 × 15 | Energieketten | energiekette/ekx_leitungssockel.step |  |
-| 104 | ub_geraeteboden | 1 |  | 1031 × 720 × 9 | Unterbau | unterbau/ub_geraeteboden.step |  |
-| 106 | Plasmageraet_XPro_CUT_70CNC | 1 |  | 515 × 370 × 215 | Unterbau |  |  |
-| 107 | Druckluft_Einheit | 1 |  | 180 × 80 × 60 | Unterbau |  |  |
-| 108 | Schaltschrank_400x600x200 | 1 |  | 600 × 400 × 200 | Unterbau |  |  |
-| 109 | ub_kabelkanal_senkrecht | 1 |  | 250 × 60 × 25 | Unterbau |  |  |
-| 110 | ub_kabelkanal_quer | 1 |  | 305 × 60 × 25 | Unterbau |  |  |
-| 111 | ub_uebergang_unten | 1 |  | 64 × 53 × 53 | Unterbau | unterbau/ub_uebergang_unten.step |  |
-| 112 | ub_uebergang_unten_deckel | 1 |  | 53 × 53 × 3 | Unterbau | unterbau/ub_uebergang_unten_deckel.step |  |
-| 113 | ub_kanalknoten | 1 |  | 206 × 78 × 67 | Unterbau | unterbau/ub_kanalknoten.step |  |
+| 104 | ub_geraeteboden | 1 | Kaufteil | 1031 × 720 × 9 | Unterbau |  |  |
+| 106 | Plasmageraet_XPro_CUT_70CNC | 1 | Kaufteil | 515 × 370 × 215 | Unterbau |  |  |
+| 107 | Druckluft_Einheit | 1 | Kaufteil | 180 × 80 × 60 | Unterbau |  |  |
+| 108 | Schaltschrank_400x600x200 | 1 | Kaufteil | 600 × 400 × 200 | Unterbau |  |  |
+| 109 | ub_kabelkanal_senkrecht | 1 | Kaufteil | 250 × 60 × 25 | Unterbau |  |  |
+| 110 | ub_kabelkanal_quer | 1 | Kaufteil | 305 × 60 × 25 | Unterbau |  |  |
+| 111 | ub_uebergang_unten | 1 | Druck | 64 × 53 × 53 | Unterbau | unterbau/ub_uebergang_unten.step |  |
+| 112 | ub_uebergang_unten_deckel | 1 | Druck | 53 × 53 × 3 | Unterbau | unterbau/ub_uebergang_unten_deckel.step |  |
+| 113 | ub_kanalknoten | 1 | Druck | 206 × 78 × 67 | Unterbau | unterbau/ub_kanalknoten.step |  |
 | 114 | ekx_umlenkkopf | 1 | Druck | 152 × 117 × 60 | Energieketten | energiekette/ekx_umlenkkopf.step |  |
 | 115 | ekx_distanzstueck | 1 | Druck | 80 × 44 × 14 | Energieketten | energiekette/ekx_distanzstueck.step |  |
 | 116 | ekx_mastwinkel | 1 | Druck | 106 × 94 × 38 | Energieketten | energiekette/ekx_mastwinkel.step |  |
 | 117 | ekx_schelle_einseitig | 1 | Druck | 53 × 17 × 15 | Energieketten | energiekette/ekx_schelle_einseitig.step |  |
 | 118 | UT_Bein_4 | 1 | Stahl | 810 × 40 × 40 | Untertisch |  |  |
-| 119 | ub_haube | 1 |  | 1031 × 664 × 651 | Unterbau | unterbau/ub_haube.step |  |
-| 120 | Ablauf_Kugelhahn_Schlauch | 1 |  | 520 × 146 × 100 | Unterbau |  |  |
-| 121 | ub_rosette_kanal | 1 |  | 77 × 42 × 5 | Unterbau | unterbau/ub_rosette_kanal.step |  |
-| 123 | ub_abstand_hinten | 2 |  | 42 × 30 × 20 | Unterbau | unterbau/ub_abstand_hinten.step |  |
-| 124 | ub_abstand_vorn | 2 |  | 30 × 20 × 16 | Unterbau | unterbau/ub_abstand_vorn.step |  |
+| 119 | ub_haube | 1 | Alu | 1031 × 664 × 651 | Unterbau | unterbau/ub_haube.step |  |
+| 120 | Ablauf_Kugelhahn_Schlauch | 1 | Kaufteil | 520 × 146 × 100 | Unterbau |  |  |
+| 121 | ub_rosette_kanal | 1 | Druck | 77 × 42 × 5 | Unterbau | unterbau/ub_rosette_kanal.step |  |
+| 123 | ub_abstand_hinten | 2 | Druck | 42 × 30 × 20 | Unterbau | unterbau/ub_abstand_hinten.step |  |
+| 124 | ub_abstand_vorn | 2 | Druck | 30 × 20 × 16 | Unterbau | unterbau/ub_abstand_vorn.step |  |
 | 125 | UT_Querrohr_oben_V | 1 | Stahl | 640 × 40 × 40 | Untertisch |  |  |
-| 126 | ub_ablauf_halter | 1 |  | 155 × 148 × 50 | Unterbau | unterbau/ub_ablauf_halter.step |  |
-| 127 | ub_ablauf_deckel | 1 |  | 50 × 30 × 18 | Unterbau | unterbau/ub_ablauf_deckel.step |  |
+| 126 | ub_ablauf_halter | 1 | Druck | 155 × 148 × 50 | Unterbau | unterbau/ub_ablauf_halter.step |  |
+| 127 | ub_ablauf_deckel | 1 | Druck | 50 × 30 × 18 | Unterbau | unterbau/ub_ablauf_deckel.step |  |
 | 128 | Lenkrolle_125 | 4 | Kaufteil | 187 × 125 × 80 | Untertisch |  |  |
 | 130 | UT_Schweissmutter_M16 | 4 | Stahl | 28 × 24 × 13 | Untertisch |  |  |
 | 131 | UT_Stellfuss_M16 | 4 | Stahl | 215 × 50 × 50 | Untertisch |  |  |

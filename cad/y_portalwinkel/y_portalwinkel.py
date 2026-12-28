@@ -380,8 +380,11 @@ def spannturm():
     wb = P["widerlager_breite"] / 2
     yw0, yw1 = widerlager_y()
     s = s.fuse(box(-wb, wb, yw0, yw1, zt - 0.01, zt + P["lasche_hoehe"]))
+    # Riemenkanal erst hinter dem Widerlager: davor liegt kein Riemen (Obertrum endet im
+    # Schlitten). Lief er bis vorn durch, hing das Widerlager nur an 2 Stegen 1,2 x 1 mm
+    # und brach beim Druck ab (28.12.2026).
     nb = P["nut_breite"] / 2
-    s = s.cut(box(-nb, nb, ya - 1, l / 2 + 1, z_kanal(), zt + 1))
+    s = s.cut(box(-nb, nb, yw1, l / 2 + 1, z_kanal(), zt + 1))
     s = tunnel(s, ya, l / 2)
     t = P["sw_tiefe"]
     s = s.cut(schwalbe(0, P["sw_oeffnung"], t + 1, sw_start_y(), l / 2 + 1, zt - t))
