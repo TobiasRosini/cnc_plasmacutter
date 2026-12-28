@@ -107,6 +107,7 @@ def zusammenfassung():
                 (m and (m.group(2) != m.group(3) or m.group(4) != m.group(5)))
                 or "keine Drucklage" in z or "ohne Nachbarn" in z
                 or (z.startswith("Wand an Bohrungen") and ": ok" not in z)
+                or z.startswith("DÜNN")
                 or "gültig: False" in z
                 or (z.startswith("Kollisionen:") and z.split(":")[1].strip() != "0"))
             if warnung:
